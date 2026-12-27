@@ -315,8 +315,8 @@ export function ThreeScrollStage() {
     gelMesh.renderOrder = 2;
     rootGroup.add(gelMesh);
 
-    // Sculpted iridescent internal fluid knot refracted seamlessly inside the glass membrane
-    const plasmaGeo = new THREE.TorusKnotGeometry(0.46, 0.145, 84, 16, 2, 3);
+    // Soft glowing inner jelly core (no sci-fi knot or atom geometry)
+    const plasmaGeo = new THREE.SphereGeometry(0.44, 32, 32);
     const plasmaUniforms = {
       uTime: { value: 0 },
       uColorA: { value: new THREE.Color(initialPal.plasmaA) },

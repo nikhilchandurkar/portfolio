@@ -89,130 +89,37 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "oroshine-healthcare",
-    title: "Oroshine — Healthcare Appointment System",
-    tagline: "Django + PostgreSQL dental care backend with Google Calendar sync, Redis caching & rate limiting.",
-    category: ["Python / Django", "Backend & APIs"],
+    title: "Oroshine — Dental Clinic Website",
+    tagline: "Responsive dental care & appointment website with email notifications deployed on Cloudflare.",
+    category: ["Freelance & Web"],
     summary:
-      "REST API backend for a dental care appointment platform featuring slot scheduling, Google Calendar synchronization, SMTP email workflows, Redis caching, and endpoint rate limiting in a Dockerized setup.",
+      "Clean, responsive dental clinic website featuring service catalogs, doctor profiles, pricing, and appointment/contact email forms deployed on Cloudflare Pages.",
     context:
-      "Dental clinics and booking platforms need reliable appointment availability without double-booking, external calendar drift, or unthrottled public booking endpoints.",
-    role: "Backend Developer — designed PostgreSQL models, REST APIs, Redis caching, rate limiting, and Google Calendar sync.",
+      "Dental clinic needed a fast, approachable online presence where patients can browse treatments, doctors, and book appointments effortlessly.",
+    role: "Freelance Web Developer — built the responsive multi-page UI, appointment/contact email workflow, and Cloudflare deployment.",
     constraints: [
-      "Appointment slots must stay synchronized with external Google Calendar schedules.",
-      "Public-facing booking endpoints require protection against burst traffic and abuse."
+      "Fast static load times with reliable appointment and contact inquiry delivery."
     ],
     approach:
-      "Built a clean Django + PostgreSQL API layer paired with Redis for hot schedule reads and rate limiting, containerized with Docker Compose for reproducible setups.",
+      "Delivered a lightweight static multi-page clinic site with serverless email handling on Cloudflare Pages.",
     technicalHighlights: [
-      "Structured appointment scheduling and conflict checks backed by PostgreSQL.",
-      "Integrated Google Calendar synchronization and SMTP email confirmations.",
-      "Added Redis caching for low-latency availability lookups and rate limiting on booking routes.",
-      "Packaged the service with Docker for consistent local and server runs."
+      "Responsive multi-page dental clinic UI (Services, Doctors, Pricing, Before/After gallery).",
+      "Appointment & contact inquiry forms wired to serverless email delivery.",
+      "Deployed on Cloudflare Pages global edge."
     ],
     engineeringDecisions: [
-      "Used Redis for both caching and rate limiting to avoid adding extra infrastructure dependencies.",
-      "Kept business logic in focused Django modules rather than bloated views for easier testing."
+      "Removed heavy database/cache dependencies in favor of fast static edge delivery + serverless email."
     ],
-    stack: ["Python", "Django", "PostgreSQL", "Redis", "Docker", "Google Calendar API"],
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare Pages", "SMTP / Email API"],
     outcomes: [
-      "Publicly inspectable Django + Docker repository demonstrating appointment modeling, caching, and calendar integration."
+      "Live dental clinic website deployed on Cloudflare Pages."
     ],
     visibility: "public",
-    ownershipLabel: "Personal Project • Public Repo",
+    ownershipLabel: "Freelance Client Work • Live & Public Repo",
     links: {
-      repository: "https://github.com/nikhilchandurkar/oroshine"
+      repository: "https://github.com/nikhilchandurkar/oroshine",
+      demo: "https://oroshine-dental.pages.dev/"
     },
-    architectureFlow: [
-      { label: "Booking Client", detail: "Slot request" },
-      { label: "Django + Redis", detail: "Rate limit & cache" },
-      { label: "PostgreSQL", detail: "Atomic slot lock" },
-      { label: "Google Calendar", detail: "Calendar + SMTP sync" }
-    ],
-    featured: true
-  },
-  {
-    id: "central-kyc-data-platform",
-    title: "Central KYC & Financial Data API Platform",
-    tagline: "161+ Django/DRF APIs across 33 modules with multi-tenant routing, Litigation/BGV, billing & error tracking.",
-    category: ["Python / Django", "Backend & APIs", "AI / OCR"],
-    summary:
-      "Centralized backend gateway unifying 161+ identity, MCA/GST/EPF compliance, Litigation & BGV, credit bureau, OCR masking, eSign, and async analyzer APIs across 3–7 banks per endpoint.",
-    context:
-      "Lending apps integrated multiple external providers independently, causing timeout failures, duplicate API charges, and fragmented billing.",
-    role: "Associate Backend Engineer — owned 161+ REST endpoints across 33 URL modules, multi-tenant routing/failover, caching, dual-sided billing, error logging, and Dev/UAT/Prod testing UI.",
-    constraints: [
-      "Strict financial security: JWT auth, AES encryption, PII masking, and air-gapped on-premise UAT deployments.",
-      "Multiple banking tenants share single APIs while requiring isolated per-bank billing and vendor rules."
-    ],
-    approach:
-      "Built a multi-tenant client/bank header router with reference-ID retries and failover, cached responses by primary identifiers, and built a unified Dev/UAT/Prod testing & documentation platform.",
-    technicalHighlights: [
-      "161+ REST APIs across 33 Django URL modules (KYC, MCA/GST, AML/PEP, 18 Litigation & BGV endpoints with PDF/Excel reports, Credit Bureau, eSign, OCR, Forensics).",
-      "Multi-tenant routing with automatic failover and response caching cutting external vendor API spend by 20–40%.",
-      "Dual-sided billing across 3–7 banks per API, centralized error logging, automated weekly usage email reports, and PostgreSQL-to-MySQL + ORM migration."
-    ],
-    engineeringDecisions: [
-      "Keyed cached KYC records on primary identifiers so repeat checks avoid redundant vendor calls.",
-      "Returned secure file URLs rather than base64 payloads and added trace IDs for fast client issue resolution."
-    ],
-    stack: ["Python", "Django", "DRF", "MySQL", "Docker", "JWT", "AES"],
-    outcomes: [
-      "20–40% reduction in external vendor API costs via response reuse and automated weekly usage tracking.",
-      "Single API serving 3–7 banks with isolated per-bank billing and unified Dev/UAT/Prod testing."
-    ],
-    visibility: "sanitized",
-    confidentialityNote:
-      "Selected work completed as part of my role at Kalolytic Solution Pvt. Ltd.; client identities, internal repositories, and vendor specifics are generalized to respect confidentiality.",
-    ownershipLabel: "Selected Production Experience • Sanitized",
-    links: {},
-    architectureFlow: [
-      { label: "Client App", detail: "Verification request" },
-      { label: "Django / DRF", detail: "Gateway & cache" },
-      { label: "Smart Router", detail: "Auto failover" },
-      { label: "PaddleOCR", detail: "Document AI" }
-    ],
-    featured: true
-  },
-  {
-    id: "working-capital-risk-ews",
-    title: "Working Capital & Risk Intelligence / EWS",
-    tagline: "In-house 30-sheet Bank Statement Analyzer (100% reconciled across 18 PDFs), P&L/Balance Sheet OCR & EWS SQL rules.",
-    category: ["Python / Django", "Backend & APIs"],
-    summary:
-      "Backend pipelines for borrower financial assessment: in-house Bank Statement Analyzer (BSA), balance sheet & P&L OCR parsing, Celery/Redis async caching, and EWS SQL risk rules.",
-    context:
-      "Credit teams needed fast, structured Excel and JSON analytics from password-protected and multi-bank PDFs without blocking HTTP threads.",
-    role: "Associate Backend Engineer — built borrower workflow APIs, in-house BSA/Balance Sheet/P&L pipelines, Celery/Redis integration, and 3–4 EWS SQL rules.",
-    constraints: [
-      "Large multi-bank and password-protected PDFs cannot block synchronous HTTP request threads.",
-      "Generated financial reports must reconcile opening/closing balances accurately."
-    ],
-    approach:
-      "Offloaded OCR-to-analytics pipelines to Celery workers, cached reports in Redis, and authored targeted PostgreSQL SELECT/INSERT queries for EWS rules.",
-    technicalHighlights: [
-      "In-house BSA, balance sheet & P&L OCR pipeline generating 30-sheet Excel workbooks (ABB/EOD balances, cash flow, AML, UPI/NACH/cheque) and JSON within minutes.",
-      "Achieved 100% balance reconciliation across 18 benchmark multi-bank PDFs (13,801 transactions).",
-      "Asynchronous Celery execution with Redis caching and Python + SQL SELECT/INSERT logic for 3–4 EWS risk rules."
-    ],
-    engineeringDecisions: [
-      "Separated asynchronous extraction from cached reads via Celery + Redis to keep API responses fast.",
-      "Structured EWS rules as auditable SQL SELECT/INSERT queries aligned with banking schema constraints."
-    ],
-    stack: ["Python", "Django", "DRF", "Celery", "Redis", "PostgreSQL", "SQL", "Docker"],
-    outcomes: [
-      "100% balance reconciliation across 18/18 benchmark PDFs (13,801 transactions) and 3–4 production EWS SQL rules."
-    ],
-    visibility: "sanitized",
-    confidentialityNote:
-      "Selected work completed as part of my role at Kalolytic Solution Pvt. Ltd.; internal schemas, bank client names, and proprietary rule definitions are omitted to respect confidentiality.",
-    ownershipLabel: "Selected Production Experience • Sanitized",
-    links: {},
-    architectureFlow: [
-      { label: "Statements", detail: "PDFs & GST" },
-      { label: "Celery", detail: "Async workers" },
-      { label: "Redis + DRF", detail: "Analytics APIs" },
-      { label: "Risk Engine", detail: "Alert signals" }
-    ],
     featured: true
   },
   {

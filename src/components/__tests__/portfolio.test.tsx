@@ -45,18 +45,15 @@ describe("Portfolio UI sections", () => {
     ).toBeTruthy();
   });
 
-  it("displays generalized banking analytics platforms alongside public repositories", () => {
+  it("displays personal and freelance projects in showcase", () => {
     renderWithAtmosphere(<ProjectsSection />);
     expect(
-      screen.getAllByText(/Working Capital & Risk Intelligence \/ EWS/i).length
-    ).toBeGreaterThan(0);
-    const ewsTab = screen.getByRole("button", { name: /EWS Rules/i });
-    fireEvent.click(ewsTab);
-    expect(screen.getByText(/Repeated Cheque \/ NACH Returns/i)).toBeTruthy();
-    const chitchatCard = screen.getByRole("button", { name: /ChitChat/i });
-    fireEvent.click(chitchatCard);
-    expect(
       screen.getAllByText(/ChitChat — Real-Time Messaging Platform/i).length
+    ).toBeGreaterThan(0);
+    const oroshineCard = screen.getByRole("button", { name: /Oroshine/i });
+    fireEvent.click(oroshineCard);
+    expect(
+      screen.getAllByText(/Oroshine — Dental Clinic Website/i).length
     ).toBeGreaterThan(0);
   });
 
@@ -69,7 +66,7 @@ describe("Portfolio UI sections", () => {
     expect(freelanceFilter.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getAllByText(/Grace Ville/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Tushar T-Shirts/i).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/Oroshine/i)).toBeNull();
+    expect(screen.queryByText(/Plant Disease Classifier/i)).toBeNull();
   });
 
   it("renders interactive Plant Disease prediction preview and switches leaf sample", () => {

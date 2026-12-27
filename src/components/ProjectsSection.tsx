@@ -24,7 +24,7 @@ const CATEGORIES: ("All" | ProjectCategory)[] = [
  */
 export function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
-  const [selectedId, setSelectedId] = useState<string>("working-capital-risk-ews");
+  const [selectedId, setSelectedId] = useState<string>("realtime-chat-app");
 
   const filtered = useMemo(() => {
     if (selectedCategory === "All") return projects;
