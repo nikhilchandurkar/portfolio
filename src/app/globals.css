@@ -71,28 +71,30 @@
 /* Midnight Cosmos (Default): obsidian sky, hairline precision, cyan + sakura luminescence */
 [data-theme="night"] {
   color-scheme: dark;
-  --page-bg: #05070e;
-  --bg-glow: radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.16), transparent 52%),
-    radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.14), transparent 52%);
-  --surface: #0b101d;
-  --surface-raised: #0f1628;
-  --surface-muted: #162038;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --accent: #38bdf8;
-  --accent-contrast: #04111f;
-  --accent-soft: rgba(56, 189, 248, 0.15);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.19);
-  --focus-ring: #38bdf8;
-  --ink: #f8fafc;
-  --word: #05070e;
-  --jelly: #38bdf8;
-  --blob-gradient-a: #bae6fd;
-  --blob-gradient-b: #38bdf8;
-  --blob-gradient-c: #818cf8;
-  --blob-specular: rgba(255, 255, 255, 0.78);
-  --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --page-bg: #08090b;
+  --bg-glow: radial-gradient(ellipse 75% 50% at 75% 10%, rgba(167, 139, 250, 0.11), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 18% 85%, rgba(103, 232, 249, 0.08), transparent 55%);
+  --surface: #0d0f13;
+  --surface-raised: #13161b;
+  --surface-muted: #1a1e26;
+  --text-primary: #f4f5f7;
+  --text-secondary: #9ca3af;
+  --accent: #a78bfa;
+  --accent-cyan: #67e8f9;
+  --accent-success: #34d399;
+  --accent-contrast: #08090b;
+  --accent-soft: rgba(167, 139, 250, 0.12);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --focus-ring: #a78bfa;
+  --ink: #f4f5f7;
+  --word: #08090b;
+  --jelly: #a78bfa;
+  --blob-gradient-a: #c4b5fd;
+  --blob-gradient-b: #a78bfa;
+  --blob-gradient-c: #67e8f9;
+  --blob-specular: rgba(255, 255, 255, 0.72);
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme="forest"] {
@@ -528,13 +530,13 @@ code, pre, .font-mono {
 
 .container-shell {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.5vw, 2rem);
+  padding-inline: clamp(1rem, 3.5vw, 2.25rem);
 }
 
 .section-pad {
-  padding-block: clamp(4.25rem, 8.5vw, 7rem);
+  padding-block: clamp(5rem, 9vw, 8.25rem);
 }
 
 .skip-link {

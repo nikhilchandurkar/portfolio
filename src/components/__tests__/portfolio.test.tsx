@@ -30,18 +30,17 @@ function renderWithAtmosphere(ui: React.ReactElement) {
 }
 
 describe("Portfolio UI sections", () => {
-  it("renders hero headline, metrics, share button, CTAs, and interactive astrolabe core", () => {
+  it("renders hero identity, impact metrics, CTAs, and 3D backend architecture stack", () => {
     renderWithAtmosphere(<HeroSection />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toMatch(/Engineering calm, reliable systems/i);
-    expect(screen.getByText(/Nikhil Chandurkar/i)).toBeTruthy();
+    expect(h1.textContent).toMatch(/Nikhil Chandurkar/i);
+    expect(screen.getByText(/I build the systems behind financial applications/i)).toBeTruthy();
     expect(screen.getByText("161+")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Explore Work/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Share/i })).toBeTruthy();
-    const resumeLink = screen.getByRole("link", { name: /Resume PDF/i });
+    expect(screen.getByRole("link", { name: /Explore my work/i })).toBeTruthy();
+    const resumeLink = screen.getByRole("link", { name: /Download résumé/i });
     expect(resumeLink.getAttribute("href")).toBe("/Nikhil_Chandurkar_Resume.pdf");
     expect(
-      screen.getByRole("button", { name: /Squish the interactive gel blob/i })
+      screen.getByRole("button", { name: /Simulate Request/i })
     ).toBeTruthy();
   });
 

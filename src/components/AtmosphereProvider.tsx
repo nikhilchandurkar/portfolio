@@ -48,8 +48,8 @@ export const SERVER_SNAPSHOT: ClientStoreSnapshot = {
   themePreference: "night",
   qualityPreference: "auto",
   weatherEnabled: true,
-  weatherOverride: "sakura",
-  liveWeather: "sakura",
+  weatherOverride: "clear",
+  liveWeather: "clear",
   weatherCity: null,
   temperatureC: null,
   weatherLoading: false,
@@ -103,7 +103,7 @@ function initClientSnapshot(): ClientStoreSnapshot {
   let themePreference: ThemePreference = "night";
   let qualityPreference: QualityPreference = "auto";
   let weatherEnabled = true;
-  let weatherOverride: WeatherCondition | null = "sakura";
+  let weatherOverride: WeatherCondition | null = "clear";
   let weatherCity: string | null = getCoarseCityFromTimeZone();
 
   try {

@@ -2,275 +2,278 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Download, Share2, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
-import { sharePortfolioUrl } from "@/lib/share";
-import { GelBlob } from "./GelBlob";
+import { BackendArchitecture3D } from "./BackendArchitecture3D";
 import { AnimatedScoreCounter } from "./AnimatedScoreCounter";
-import { RevealText } from "./RevealText";
-import { triggerThreeGelImpulse } from "./ThreeScrollStage";
 
-const METRIC_TARGETS = ["#projects", "#projects", "#skills", "#writing"];
-const SIGNAL_INSIGHTS = [
-  "Unified KYC, credit, litigation & verification gateways",
-  "18/18 benchmark statements reconciled into Excel & JSON",
-  "Multi-provider failover routing & smart response caching",
-  "Production fintech, real-time chat & live client websites"
+const IMPACT_METRICS = [
+  {
+    value: "161+",
+    label: "Production APIs",
+    methodology: "161 documented endpoints across 33 Django URL modules covering KYC, MCA/GST, Litigation/BGV, Credit Bureau, and async analyzers."
+  },
+  {
+    value: "13,801",
+    label: "Transactions reconciled",
+    methodology: "Benchmark across 18 multi-bank & password-protected PDF statements processed by the in-house Bank Statement Analyzer with 100% balance reconciliation."
+  },
+  {
+    value: "20–40%",
+    label: "Vendor cost reduction",
+    methodology: "Achieved by caching verification responses keyed on primary identifiers and serving repeat lookups from the database instead of re-calling external providers."
+  },
+  {
+    value: "33",
+    label: "Django modules",
+    methodology: "Modular service architecture supporting 3–7 banks per shared API with isolated per-bank billing, trace logging, and UAT/Prod environment switching."
+  }
 ];
 
 export function HeroSection() {
   const [activeMetric, setActiveMetric] = useState<number | null>(null);
-  const [shared, setShared] = useState(false);
-  const showAvailability =
-    profile.availability.openToWork || profile.availability.openToFreelance;
-
-  const handleShare = async () => {
-    const res = await sharePortfolioUrl();
-    if (res !== "failed") {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
 
   return (
     <section id="top" aria-label="Introduction">
       <div className="container-shell">
-        <div className="hero-stage">
-          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.95rem, 2.2vw, 1.45rem)" }}>
-            {showAvailability && (
-              <div
-                className="font-mono"
+        <div
+          className="hero-stage"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+            alignItems: "center",
+            gap: "clamp(2rem, 5vw, 4rem)",
+            paddingTop: "clamp(2.5rem, 6vw, 4.5rem)",
+            paddingBottom: "clamp(2rem, 4vw, 3.5rem)"
+          }}
+        >
+          {/* Left Column: Identity & Clear Value Proposition */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+            <div
+              className="font-mono"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.55rem",
+                fontSize: "0.78rem",
+                color: "var(--text-secondary)",
+                width: "fit-content"
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "9999px",
+                  background: "#34d399",
+                  boxShadow: "0 0 10px rgba(52, 211, 153, 0.7)"
+                }}
+              />
+              <span>Available for backend engineering opportunities</span>
+            </div>
+
+            <div>
+              <h1
+                style={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "clamp(2.75rem, 6.2vw, 5.25rem)",
+                  fontWeight: 700,
+                  lineHeight: 0.98,
+                  letterSpacing: "-0.035em",
+                  color: "var(--text-primary)",
+                  margin: 0
+                }}
+              >
+                Nikhil Chandurkar.
+              </h1>
+              <p
+                style={{
+                  fontFamily: "var(--font-display), sans-serif",
+                  fontSize: "clamp(1.25rem, 2.3vw, 1.75rem)",
+                  fontWeight: 500,
+                  lineHeight: 1.25,
+                  letterSpacing: "-0.02em",
+                  color: "var(--accent)",
+                  margin: "0.65rem 0 0"
+                }}
+              >
+                I build the systems behind financial applications.
+              </p>
+            </div>
+
+            <p
+              style={{
+                fontSize: "clamp(1rem, 1.3vw, 1.12rem)",
+                lineHeight: 1.65,
+                color: "var(--text-secondary)",
+                maxWidth: "54ch",
+                margin: 0
+              }}
+            >
+              Backend engineer based in Pune, building Python and Django APIs, banking analytics platforms and intelligent document processing systems.
+            </p>
+
+            {/* Primary CTAs */}
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem", marginTop: "0.25rem" }}>
+              <Link
+                href="#featured-work"
+                className="btn-primary"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "0.55rem",
-                  fontSize: "0.76rem",
+                  gap: "0.45rem",
+                  padding: "0.72rem 1.3rem",
+                  borderRadius: "9999px",
                   fontWeight: 600,
-                  letterSpacing: "0.03em",
-                  color: "var(--text-secondary)",
-                  width: "fit-content"
+                  fontSize: "0.92rem",
+                  background: "var(--text-primary)",
+                  color: "var(--page-bg)",
+                  textDecoration: "none"
                 }}
               >
-                <span className="availability-dot" aria-hidden="true" />
-                <span>{profile.availability.badgeText}</span>
-              </div>
-            )}
-
-            <RevealText
-              as="h1"
-              text={profile.headline}
-              className="hero-title"
-              immediate
-              staggerMs={45}
-            />
-
-            <p className="hero-subtitle">
-              {profile.subheadline}
-            </p>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: "0.75rem 1.05rem",
-                marginTop: "0.15rem"
-              }}
-            >
-              <Link
-                href="#projects"
-                className="btn-jelly"
-                onMouseEnter={() => triggerThreeGelImpulse(0.9, -0.5, "curious")}
-              >
-                <span>Explore Work</span>
-                <span className="btn-icon-circle" aria-hidden="true">
-                  <ArrowRight size={15} />
-                </span>
+                <span>Explore my work</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
 
               <a
                 href={profile.links.resume}
                 download="Nikhil_Chandurkar_Resume.pdf"
-                className="inline-text-link"
+                className="btn-secondary"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.45rem",
+                  padding: "0.7rem 1.2rem",
+                  borderRadius: "9999px",
+                  fontWeight: 500,
+                  fontSize: "0.92rem",
+                  border: "1px solid var(--border-strong)",
+                  background: "var(--surface)",
+                  color: "var(--text-primary)",
+                  textDecoration: "none"
+                }}
               >
-                <Download size={15} aria-hidden="true" />
-                <span>Resume PDF</span>
+                <span>Download résumé</span>
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
-
-              <Link href="#contact" className="inline-text-link">
-                <span>Contact</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-
-              <button
-                type="button"
-                onClick={handleShare}
-                className="gel-chip"
-                style={{ cursor: "pointer", padding: "0.32rem 0.78rem", fontSize: "0.78rem" }}
-              >
-                {shared ? (
-                  <>
-                    <Check size={13} style={{ color: "#16a34a" }} aria-hidden="true" />
-                    <span>Link Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 size={13} aria-hidden="true" />
-                    <span>Share</span>
-                  </>
-                )}
-              </button>
             </div>
 
+            {/* Clean Social Row */}
             <div
+              className="font-mono"
               style={{
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
-                gap: "0.55rem 1.25rem",
-                paddingTop: "0.2rem",
-                fontSize: "0.86rem",
-                color: "var(--text-secondary)"
+                gap: "1.1rem",
+                fontSize: "0.8rem",
+                marginTop: "0.25rem"
               }}
             >
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="subtle-social-link"
-              >
-                GitHub ↗
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+                GitHub
               </a>
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="subtle-social-link"
-              >
-                LinkedIn ↗
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+                LinkedIn
               </a>
-              <a
-                href="https://medium.com/@nikhilchandurkar24"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="subtle-social-link"
-              >
-                Medium ↗
+              {profile.links.other?.[0] && (
+                <a href={profile.links.other[0].href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+                  Medium
+                </a>
+              )}
+              <a href={`mailto:${profile.email}`} style={{ color: "var(--text-secondary)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
+                <Mail size={13} aria-hidden="true" />
+                Email
               </a>
-              <span aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
-              <span>{profile.location}</span>
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              width: "100%"
-            }}
-          >
-            <GelBlob />
+          {/* Right Column: Interactive 3D Backend Architecture Stack */}
+          <div>
+            <BackendArchitecture3D />
           </div>
         </div>
 
-        {/* Architectural Signal Strip backed by production fintech analytics & shipped systems */}
+        {/* Section 4: Engineering Impact — Large Editorial Numbers with Click-to-Expand Methodology */}
         <div
-          aria-label="Key production engineering metrics"
-          onMouseLeave={() => setActiveMetric(null)}
           style={{
-            borderTop: "1px solid var(--border-strong)",
-            paddingTop: "1.2rem",
-            paddingBottom: "0.65rem"
+            marginTop: "clamp(1.5rem, 3vw, 2.5rem)",
+            borderTop: "1px solid var(--border)",
+            borderBottom: "1px solid var(--border)",
+            paddingBlock: "clamp(1.5rem, 3vw, 2.25rem)"
           }}
         >
           <div
             style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "0.5rem",
-              marginBottom: "1rem",
-              fontSize: "0.85rem",
-              color: "var(--text-secondary)"
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+              gap: "1.25rem"
             }}
           >
-            <span style={{ fontWeight: 500 }}>
-              Production fintech platforms, banking risk dashboards &amp; public engineering work.
-            </span>
-            <span className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent)", fontWeight: 700 }}>
-              {activeMetric !== null
-                ? SIGNAL_INSIGHTS[activeMetric]
-                : "Select any signal to inspect ↓"}
-            </span>
-          </div>
-
-          <div className="hero-score-strip">
-            {profile.highlights.map((item, idx) => {
-              const isSelected = activeMetric === idx;
+            {IMPACT_METRICS.map((item, idx) => {
+              const isOpen = activeMetric === idx;
               return (
                 <button
                   key={item.label}
                   type="button"
-                  className="hero-score-cell"
-                  onMouseEnter={() => {
-                    setActiveMetric(idx);
-                    triggerThreeGelImpulse(0.25, -0.35, "curious");
-                  }}
-                  onClick={() => {
-                    setActiveMetric(idx);
-                    triggerThreeGelImpulse(0.6, -1.1, "squish");
-                    const target = METRIC_TARGETS[idx];
-                    if (target?.startsWith("#")) {
-                      document
-                        .querySelector(target)
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }}
+                  onClick={() => setActiveMetric(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
                   style={{
-                    borderLeftColor: isSelected ? "var(--accent)" : undefined,
-                    background: isSelected
-                      ? "color-mix(in srgb, var(--accent-soft) 72%, transparent)"
-                      : undefined
+                    textAlign: "left",
+                    background: "transparent",
+                    border: "none",
+                    borderLeft: idx > 0 ? "1px solid var(--border)" : "none",
+                    paddingLeft: idx > 0 ? "1.25rem" : "0",
+                    cursor: "pointer",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.25rem"
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-                    <AnimatedScoreCounter value={item.value} delayMs={idx * 170} />
-                    <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)", opacity: 0.7 }}>
-                      0{idx + 1}
-                    </span>
-                  </div>
                   <div
                     style={{
-                      fontWeight: 700,
-                      fontSize: "0.93rem",
-                      marginTop: "0.22rem",
-                      color: "var(--text-primary)",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.35rem"
+                      fontFamily: "var(--font-display), sans-serif",
+                      fontSize: "clamp(2rem, 3.6vw, 2.85rem)",
+                      fontWeight: 500,
+                      letterSpacing: "-0.03em",
+                      color: isOpen ? "var(--accent)" : "var(--text-primary)",
+                      lineHeight: 1.05
                     }}
                   >
-                    <span>{item.label}</span>
-                    {isSelected && (
-                      <Sparkles size={13} aria-hidden="true" style={{ color: "var(--accent)" }} />
-                    )}
+                    <AnimatedScoreCounter value={item.value} delayMs={idx * 90} />
                   </div>
-                  <div
-                    style={{
-                      fontSize: "0.79rem",
-                      color: "var(--text-secondary)",
-                      marginTop: "0.14rem",
-                      lineHeight: 1.4
-                    }}
-                  >
-                    {item.context}
+                  <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>
+                    {item.label}
+                  </div>
+                  <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--text-secondary)" }}>
+                    {isOpen ? "Hide methodology −" : "Inspect methodology +"}
                   </div>
                 </button>
               );
             })}
           </div>
+
+          {activeMetric !== null && (
+            <div
+              className="spotlight-enter"
+              style={{
+                marginTop: "1.15rem",
+                padding: "0.85rem 1.1rem",
+                borderRadius: "12px",
+                border: "1px solid var(--border)",
+                background: "var(--surface)",
+                fontSize: "0.88rem",
+                color: "var(--text-secondary)",
+                lineHeight: 1.55
+              }}
+            >
+              <strong style={{ color: "var(--text-primary)" }}>
+                {IMPACT_METRICS[activeMetric].value} {IMPACT_METRICS[activeMetric].label}:
+              </strong>{" "}
+              {IMPACT_METRICS[activeMetric].methodology}
+            </div>
+          )}
         </div>
       </div>
     </section>

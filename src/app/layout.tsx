@@ -13,8 +13,6 @@ import { ShaderBackdrop } from "@/components/ShaderBackdrop";
 import { WeatherLayer } from "@/components/WeatherLayer";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ScrollGelCompanion } from "@/components/ScrollGelCompanion";
-import { ThreeScrollStage } from "@/components/ThreeScrollStage";
 import { CommandPalette } from "@/components/CommandPalette";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
 import { AtmosphereDock } from "@/components/AtmosphereDock";
@@ -122,10 +120,8 @@ export default function RootLayout({
         </a>
         <AtmosphereProvider>
           <ShaderBackdrop />
-          <ThreeScrollStage />
           <WeatherLayer />
           <CursorSpotlight />
-          <ScrollGelCompanion />
           <AtmosphereDock />
           <CommandPalette />
           <div className="site-content-layer">
