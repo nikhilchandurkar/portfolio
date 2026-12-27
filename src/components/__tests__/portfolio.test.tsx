@@ -33,7 +33,7 @@ describe("Portfolio UI sections", () => {
   it("renders hero headline, metrics, share button, CTAs, and interactive astrolabe core", () => {
     renderWithAtmosphere(<HeroSection />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toMatch(/Engineering banking analytics/i);
+    expect(h1.textContent).toMatch(/Engineering calm, reliable systems/i);
     expect(screen.getByText(/Nikhil Chandurkar/i)).toBeTruthy();
     expect(screen.getByText("161+")).toBeTruthy();
     expect(screen.getByRole("link", { name: /Explore Work/i })).toBeTruthy();

@@ -334,28 +334,40 @@ export function ThreeScrollStage() {
     plasmaMesh.renderOrder = 1;
     rootGroup.add(plasmaMesh);
 
-    // Precision tilted gyroscope astrolabe rings orbiting around the liquid-glass core
-    const astroGroup = new THREE.Group();
-    const orbitGeo = new THREE.TorusGeometry(1.56, 0.019, 14, 96);
-    const orbitMatA = new THREE.MeshBasicMaterial({
-      color: initialPal.auraColor,
+    // Cute squishy gel buddy face (glossy eyes + catchlights + soft blush, zero atom rings)
+    const buddyGroup = new THREE.Group();
+    const eyeGeo = new THREE.SphereGeometry(0.115, 20, 20);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: initialPal.eyeColor });
+    const sparkGeo = new THREE.SphereGeometry(0.038, 12, 12);
+    const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const cheekGeo = new THREE.SphereGeometry(0.11, 16, 16);
+    const cheekMat = new THREE.MeshBasicMaterial({
+      color: 0xfb7185,
       transparent: true,
-      opacity: 0.85
+      opacity: 0.42
     });
-    const orbitMatB = new THREE.MeshBasicMaterial({
-      color: initialPal.rimLight,
-      transparent: true,
-      opacity: 0.72
-    });
-    const ringA = new THREE.Mesh(orbitGeo, orbitMatA);
-    ringA.renderOrder = 3;
-    ringA.rotation.set(Math.PI / 3.1, 0.4, 0);
-    const ringB = new THREE.Mesh(orbitGeo, orbitMatB);
-    ringB.renderOrder = 3;
-    ringB.scale.setScalar(1.08);
-    ringB.rotation.set(-Math.PI / 3.4, -0.5, 0.35);
-    astroGroup.add(ringA, ringB);
-    rootGroup.add(astroGroup);
+
+    const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+    leftEye.position.set(-0.32, 0.14, 1.04);
+    leftEye.scale.set(0.85, 1.15, 0.55);
+    const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+    rightEye.position.set(0.32, 0.14, 1.04);
+    rightEye.scale.set(0.85, 1.15, 0.55);
+
+    const leftSpark = new THREE.Mesh(sparkGeo, sparkMat);
+    leftSpark.position.set(-0.285, 0.185, 1.095);
+    const rightSpark = new THREE.Mesh(sparkGeo, sparkMat);
+    rightSpark.position.set(0.355, 0.185, 1.095);
+
+    const leftCheek = new THREE.Mesh(cheekGeo, cheekMat);
+    leftCheek.position.set(-0.5, -0.05, 0.96);
+    leftCheek.scale.set(1.2, 0.65, 0.45);
+    const rightCheek = new THREE.Mesh(cheekGeo, cheekMat);
+    rightCheek.position.set(0.5, -0.05, 0.96);
+    rightCheek.scale.set(1.2, 0.65, 0.45);
+
+    buddyGroup.add(leftEye, rightEye, leftSpark, rightSpark, leftCheek, rightCheek);
+    rootGroup.add(buddyGroup);
 
     // Subtle click-only expanding wave ring (hidden cleanly when idle — no atom clutter)
     const shockGeo = new THREE.TorusGeometry(1.5, 0.024, 12, 72);
@@ -594,8 +606,7 @@ export function ThreeScrollStage() {
       plasmaUniforms.uColorA.value.lerp(new THREE.Color(pal.plasmaA), 0.08);
       plasmaUniforms.uColorB.value.lerp(new THREE.Color(pal.plasmaB), 0.08);
       shockMat.color.lerp(new THREE.Color(pal.auraColor), 0.14);
-      orbitMatA.color.lerp(new THREE.Color(pal.auraColor), 0.1);
-      orbitMatB.color.lerp(new THREE.Color(pal.rimLight), 0.1);
+      eyeMat.color.lerp(new THREE.Color(pal.eyeColor), 0.12);
       rimLight.color.lerp(new THREE.Color(pal.rimLight), 0.08);
 
       smoothPx += (pointerX - smoothPx) * 0.09;
@@ -702,9 +713,8 @@ export function ThreeScrollStage() {
       rootGroup.visible = gelMat.opacity > 0.02;
       plasmaMesh.visible = gelMat.opacity > 0.14;
       plasmaUniforms.uOpacity.value = gelMat.opacity;
-      astroGroup.visible = gelMat.opacity > 0.14;
-      orbitMatA.opacity = Math.min(0.85, gelMat.opacity * 0.85);
-      orbitMatB.opacity = Math.min(0.68, gelMat.opacity * 0.68);
+      buddyGroup.visible = gelMat.opacity > 0.14;
+      cheekMat.opacity = Math.min(0.45, gelMat.opacity * 0.45);
 
       if (shockProg > 0 && rootGroup.visible) {
         shockMesh.visible = true;
@@ -764,11 +774,16 @@ export function ThreeScrollStage() {
         plasmaMesh.rotation.x = t * 0.24 + dragRotX * 0.75;
         plasmaMesh.scale.setScalar(1 + Math.sin(t * 2.6) * 0.03 + Math.abs(squishSpring) * 0.14);
 
-        const spinBoost = 1 + (moodTimer > 0 && activeMood === "excited" ? 2.4 : hoverSquish * 0.65);
-        ringA.rotation.z += dt * 0.45 * spinBoost;
-        ringA.rotation.x = Math.PI / 3 + scrollProgress * 0.9;
-        ringB.rotation.z -= dt * 0.38 * spinBoost;
-        ringB.rotation.y = -0.5 + scrollProgress * 0.8;
+        // Cute periodic blink + subtle happy bounce on the gel buddy face
+        const blinkCycle = t % 4.2;
+        const blinkScale = blinkCycle > 4.02 ? 0.15 : 1;
+        const happyY = moodTimer > 0 && activeMood === "excited" ? 1.2 : 1;
+        leftEye.scale.set(0.85, 1.15 * blinkScale * happyY, 0.55);
+        rightEye.scale.set(0.85, 1.15 * blinkScale * happyY, 0.55);
+        leftSpark.visible = blinkScale > 0.5;
+        rightSpark.visible = blinkScale > 0.5;
+        buddyGroup.position.x = smoothPx * 0.08 + hoverX * 0.05 * hoverSquish;
+        buddyGroup.position.y = -smoothPy * 0.06 + hoverY * 0.05 * hoverSquish;
       }
 
       renderer.render(scene, camera);
@@ -790,9 +805,12 @@ export function ThreeScrollStage() {
       gelMat.dispose();
       plasmaGeo.dispose();
       plasmaMat.dispose();
-      orbitGeo.dispose();
-      orbitMatA.dispose();
-      orbitMatB.dispose();
+      eyeGeo.dispose();
+      eyeMat.dispose();
+      sparkGeo.dispose();
+      sparkMat.dispose();
+      cheekGeo.dispose();
+      cheekMat.dispose();
       shockGeo.dispose();
       shockMat.dispose();
       envTex.dispose();

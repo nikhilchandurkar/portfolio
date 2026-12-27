@@ -11,11 +11,11 @@ import {
 } from "./ThreeScrollStage";
 
 const GEL_QUIPS = [
-  "Astrolabe pulsed · 0ms overhead.",
+  "Boing! Soft & responsive.",
   "Hot-path cache warm · Zero lag.",
-  "Distributed workers nominal.",
-  "Liquid core synced to scroll.",
-  "Orbit calibrated."
+  "Happy gel, happy systems.",
+  "Squishy core synced to scroll.",
+  "Bouncy & ready."
 ];
 
 /**
@@ -218,28 +218,12 @@ export function GelBlob() {
               stroke="rgba(255,255,255,0.45)"
               strokeWidth="2"
             />
-            <ellipse
-              cx="160"
-              cy="160"
-              rx="142"
-              ry="48"
-              transform="rotate(-24 160 160)"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="2.5"
-              strokeOpacity="0.8"
-            />
-            <ellipse
-              cx="160"
-              cy="160"
-              rx="142"
-              ry="48"
-              transform="rotate(28 160 160)"
-              fill="none"
-              stroke="var(--ink)"
-              strokeWidth="1.5"
-              strokeOpacity="0.45"
-            />
+            <ellipse cx="128" cy="146" rx="11" ry="15" fill="#0f172a" />
+            <ellipse cx="192" cy="146" rx="11" ry="15" fill="#0f172a" />
+            <circle cx="132" cy="140" r="4" fill="#ffffff" />
+            <circle cx="196" cy="140" r="4" fill="#ffffff" />
+            <ellipse cx="108" cy="170" rx="14" ry="8" fill="#fb7185" fillOpacity="0.45" />
+            <ellipse cx="212" cy="170" rx="14" ry="8" fill="#fb7185" fillOpacity="0.45" />
           </svg>
         )}
       </div>

@@ -12,10 +12,10 @@ import { triggerThreeGelImpulse } from "./ThreeScrollStage";
 
 const METRIC_TARGETS = ["#projects", "#projects", "#skills", "#writing"];
 const SIGNAL_INSIGHTS = [
-  "33 Django URL modules: KYC, MCA, Litigation, BGV & Credit Bureau",
-  "18/18 benchmark PDFs (13,801 txns) reconciled into 30-sheet Excel + JSON",
-  "Multi-provider failover routing, retries & primary-identifier caching",
-  "Isolated per-bank billing, error tracking & weekly usage email automation"
+  "Unified KYC, credit, litigation & verification gateways",
+  "18/18 benchmark statements reconciled into Excel & JSON",
+  "Multi-provider failover routing & smart response caching",
+  "Production fintech, real-time chat & live client websites"
 ];
 
 export function HeroSection() {

@@ -8,50 +8,49 @@ export const profile: ProfileContent = {
   displayName: "Nikhil Chandurkar",
   shortName: "Nikhil",
   avatarUrl: "/nikhil-avatar.webp",
-  role: "Associate Backend Engineer",
-  headline: "Engineering banking analytics, API gateways & intelligent backends.",
+  role: "Backend & Systems Engineer",
+  headline: "Engineering calm, reliable systems.",
   subheadline:
-    "Nikhil Chandurkar — Associate Backend Engineer building 161+ Python/Django financial APIs, 30-sheet BSA pipelines, and real-time systems.",
+    "Nikhil Chandurkar — Python & Django engineer crafting financial APIs, document pipelines & real-time web apps.",
   githubBio:
     "Systems feel simple on the surface only when retries, caching, indexes, and failure modes are handled properly underneath.",
   summary: [
-    "Associate Backend Engineer (B.Tech in AI & Data Science) specializing in Python, Django, DRF, PostgreSQL, MySQL, Redis, and Celery.",
-    "Building 161+ financial gateway APIs, 30-sheet Bank Statement Analyzer pipelines, and real-time WebSocket architectures."
+    "Backend & Systems Engineer building high-reliability financial gateways, automated document analyzers, and real-time WebSocket apps.",
+    "Focused on clean API design, predictable performance under load, and shipping production web products."
   ],
-  location: "Pune, Maharashtra, India",
+  location: "Pune, India",
   email: "nikhilchandurkar24@gmail.com",
   phone: null,
   availability: {
     openToWork: true,
     openToFreelance: true,
-    badgeText: "Available for Software Engineering & Systems Builds",
+    badgeText: "Open to Backend Roles & Select Builds",
     engagementTypes: [
-      "Python / Django backend roles",
-      "Banking & financial analytics APIs",
-      "Document & OCR pipelines",
-      "WebSocket & web systems"
+      "Python / Django Backends",
+      "Fintech & Data Pipelines",
+      "Real-Time Web Systems"
     ]
   },
   highlights: [
     {
       value: "161+",
-      label: "Production APIs",
-      context: "33 Django modules: KYC, MCA, Litigation, BGV & Credit Bureau"
+      label: "Banking APIs",
+      context: "KYC, credit & verification gateways"
     },
     {
       value: "100%",
-      label: "BSA Reconciliation",
-      context: "18/18 PDFs (13,801 txns) into 30-sheet Excel + JSON"
+      label: "Statement Accuracy",
+      context: "Automated PDF-to-Excel financial parsing"
     },
     {
       value: "20–40%",
-      label: "API Cost Saved",
-      context: "Multi-provider failover & primary-identifier caching"
+      label: "Lower API Spend",
+      context: "Smart caching & multi-provider failover"
     },
     {
-      value: "3–7",
-      label: "Banks Per API",
-      context: "Isolated per-bank billing, error tracking & weekly reports"
+      value: "6",
+      label: "Shipped Products",
+      context: "Real-time chat, fintech & client web"
     }
   ],
   links: {
