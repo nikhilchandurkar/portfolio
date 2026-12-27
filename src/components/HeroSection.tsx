@@ -5,28 +5,27 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { BackendArchitecture3D } from "./BackendArchitecture3D";
-import { AnimatedScoreCounter } from "./AnimatedScoreCounter";
 
-const IMPACT_METRICS = [
+const IMPACT_ITEMS = [
   {
-    value: "161+",
-    label: "Gateway APIs",
-    methodology: "Modular Django/DRF endpoints unifying multiple external verification & data providers behind one canonical contract."
+    value: "ChitChat",
+    label: "Open-source real-time messaging",
+    methodology: "Inspectable Django Channels + MySQL + Outbox + Redis Streams codebase on GitHub."
   },
   {
-    value: "20–40%",
-    label: "Vendor cost reduction",
-    methodology: "Achieved by caching verification responses keyed on primary identifiers and serving repeat lookups from the database."
+    value: "Gateway",
+    label: "Multi-provider API routing",
+    methodology: "Professional work (private source): unified request/response normalization and response caching to reduce repeat provider calls."
   },
   {
-    value: "3–7",
-    label: "Client apps per API",
-    methodology: "Multi-tenant header routing allowing multiple client applications to share one gateway with isolated usage & billing."
+    value: "18 / 18",
+    label: "Benchmark PDFs reconciled",
+    methodology: "Balances reconciled on 18 of 18 benchmark PDFs covering 13,801 transactions (balance checks only, not overall OCR accuracy)."
   },
   {
-    value: "6",
-    label: "Public & client builds",
-    methodology: "Open-source real-time messaging, ML inference APIs, and live freelance web deployments on Cloudflare and Vercel."
+    value: "4 Live",
+    label: "Client websites deployed",
+    methodology: "Asha Infinity Global, OroShine Dental, Grace Ville, and VANDIL CLOTHS deployed on Cloudflare Pages and Vercel."
   }
 ];
 
@@ -48,14 +47,14 @@ export function HeroSection() {
           }}
         >
           {/* Left Column: Identity & Clear Value Proposition */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
             <div
               className="font-mono"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.55rem",
-                fontSize: "0.78rem",
+                fontSize: "0.8rem",
                 color: "var(--text-secondary)",
                 width: "fit-content"
               }}
@@ -66,52 +65,36 @@ export function HeroSection() {
                   width: "8px",
                   height: "8px",
                   borderRadius: "9999px",
-                  background: "#34d399",
-                  boxShadow: "0 0 10px rgba(52, 211, 153, 0.7)"
+                  background: "#34d399"
                 }}
               />
-              <span>Available for backend engineering opportunities</span>
+              <span>Python backend engineer · Pune, India</span>
             </div>
 
-            <div>
-              <h1
-                style={{
-                  fontFamily: "var(--font-display), sans-serif",
-                  fontSize: "clamp(2.75rem, 6.2vw, 5.25rem)",
-                  fontWeight: 700,
-                  lineHeight: 0.98,
-                  letterSpacing: "-0.035em",
-                  color: "var(--text-primary)",
-                  margin: 0
-                }}
-              >
-                Nikhil Chandurkar.
-              </h1>
-              <p
-                style={{
-                  fontFamily: "var(--font-display), sans-serif",
-                  fontSize: "clamp(1.25rem, 2.3vw, 1.75rem)",
-                  fontWeight: 500,
-                  lineHeight: 1.25,
-                  letterSpacing: "-0.02em",
-                  color: "var(--accent)",
-                  margin: "0.65rem 0 0"
-                }}
-              >
-                I build the systems behind financial applications.
-              </p>
-            </div>
-
-            <p
+            <h1
               style={{
-                fontSize: "clamp(1rem, 1.3vw, 1.12rem)",
-                lineHeight: 1.65,
-                color: "var(--text-secondary)",
-                maxWidth: "54ch",
+                fontFamily: "var(--font-display), sans-serif",
+                fontSize: "clamp(2.4rem, 5.8vw, 4.85rem)",
+                fontWeight: 700,
+                lineHeight: 1.02,
+                letterSpacing: "-0.035em",
+                color: "var(--text-primary)",
                 margin: 0
               }}
             >
-              Backend engineer based in Pune, building Python and Django APIs, banking analytics platforms and intelligent document processing systems.
+              Nikhil Chandurkar
+            </h1>
+
+            <p
+              style={{
+                fontSize: "clamp(1.05rem, 1.4vw, 1.2rem)",
+                lineHeight: 1.6,
+                color: "var(--text-secondary)",
+                maxWidth: "52ch",
+                margin: 0
+              }}
+            >
+              I build banking APIs, reconcile financial data and develop real-time messaging systems with Python and Django.
             </p>
 
             {/* Primary CTAs */}
@@ -132,7 +115,7 @@ export function HeroSection() {
                   textDecoration: "none"
                 }}
               >
-                <span>Explore my work</span>
+                <span>Explore work</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
 
@@ -159,7 +142,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Clean Social Row */}
+            {/* Quiet Text Links */}
             <div
               className="font-mono"
               style={{
@@ -168,7 +151,7 @@ export function HeroSection() {
                 alignItems: "center",
                 gap: "1.1rem",
                 fontSize: "0.8rem",
-                marginTop: "0.25rem"
+                marginTop: "0.2rem"
               }}
             >
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
@@ -195,13 +178,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Section 4: Engineering Impact — Large Editorial Numbers with Click-to-Expand Methodology */}
+        {/* Short Verifiable Impact Row */}
         <div
           style={{
-            marginTop: "clamp(1.5rem, 3vw, 2.5rem)",
+            marginTop: "clamp(1.25rem, 3vw, 2.25rem)",
             borderTop: "1px solid var(--border)",
             borderBottom: "1px solid var(--border)",
-            paddingBlock: "clamp(1.5rem, 3vw, 2.25rem)"
+            paddingBlock: "clamp(1.35rem, 2.5vw, 2rem)"
           }}
         >
           <div
@@ -211,7 +194,7 @@ export function HeroSection() {
               gap: "1.25rem"
             }}
           >
-            {IMPACT_METRICS.map((item, idx) => {
+            {IMPACT_ITEMS.map((item, idx) => {
               const isOpen = activeMetric === idx;
               return (
                 <button
@@ -234,20 +217,20 @@ export function HeroSection() {
                   <div
                     style={{
                       fontFamily: "var(--font-display), sans-serif",
-                      fontSize: "clamp(2rem, 3.6vw, 2.85rem)",
-                      fontWeight: 500,
-                      letterSpacing: "-0.03em",
+                      fontSize: "clamp(1.65rem, 2.8vw, 2.25rem)",
+                      fontWeight: 600,
+                      letterSpacing: "-0.025em",
                       color: isOpen ? "var(--accent)" : "var(--text-primary)",
-                      lineHeight: 1.05
+                      lineHeight: 1.1
                     }}
                   >
-                    <AnimatedScoreCounter value={item.value} delayMs={idx * 90} />
+                    {item.value}
                   </div>
-                  <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>
+                  <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--text-primary)" }}>
                     {item.label}
                   </div>
                   <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--text-secondary)" }}>
-                    {isOpen ? "Hide methodology −" : "Inspect methodology +"}
+                    {isOpen ? "Hide scope −" : "Verify scope +"}
                   </div>
                 </button>
               );
@@ -258,20 +241,20 @@ export function HeroSection() {
             <div
               className="spotlight-enter"
               style={{
-                marginTop: "1.15rem",
-                padding: "0.85rem 1.1rem",
+                marginTop: "1rem",
+                padding: "0.8rem 1rem",
                 borderRadius: "12px",
                 border: "1px solid var(--border)",
                 background: "var(--surface)",
-                fontSize: "0.88rem",
+                fontSize: "0.86rem",
                 color: "var(--text-secondary)",
                 lineHeight: 1.55
               }}
             >
               <strong style={{ color: "var(--text-primary)" }}>
-                {IMPACT_METRICS[activeMetric].value} {IMPACT_METRICS[activeMetric].label}:
+                {IMPACT_ITEMS[activeMetric].value} — {IMPACT_ITEMS[activeMetric].label}:
               </strong>{" "}
-              {IMPACT_METRICS[activeMetric].methodology}
+              {IMPACT_ITEMS[activeMetric].methodology}
             </div>
           )}
         </div>

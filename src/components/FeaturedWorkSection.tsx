@@ -2,59 +2,81 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Database, Play, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, Play, RotateCcw } from "lucide-react";
+
+type GatewayScenario = "normal" | "cache" | "timeout";
+
+const CHITCHAT_STEPS = [
+  "Client sends message with client_msg_id",
+  "Django Channels consumer checks room membership",
+  "Message saved in MySQL & outbox event recorded",
+  "Redis Streams + Celery deliver to recipient"
+];
 
 /**
  * Featured Engineering Work:
- * 01: Generalized Multi-Vendor API Gateway (connecting multiple client apps via one gateway).
- * 02: ChitChat — Real-Time Messaging Infrastructure (open-source Django ASGI + Outbox + Redis Streams).
+ * 1. ChitChat (Public source code — #1 Priority)
+ * 2. Financial Data API Gateway (Professional work · Private source — 3 local simulation scenarios)
  */
 export function FeaturedWorkSection() {
-  const [simulateFailover, setSimulateFailover] = useState(false);
-  const [enableCache, setEnableCache] = useState(false);
-  const [apiStatus, setApiStatus] = useState<"idle" | "running" | "done">("idle");
-  const [activeHop, setActiveHop] = useState<string>("Ready");
+  // ChitChat message lifecycle simulation
+  const [chatStep, setChatStep] = useState<number | null>(null);
+  const [retryMode, setRetryMode] = useState(false);
 
-  const runGatewaySimulation = () => {
-    setApiStatus("running");
-    setActiveHop("Gateway → Auth & Multi-Tenant Routing");
-    window.setTimeout(() => {
-      if (enableCache) {
-        setActiveHop("DB Cache HIT (primary identifier) → 200 OK");
-        setApiStatus("done");
+  // API Gateway 3-scenario local simulation
+  const [scenario, setScenario] = useState<GatewayScenario>("normal");
+
+  const runChatSimulation = (isRetry = false) => {
+    setRetryMode(isRetry);
+    setChatStep(0);
+    let step = 0;
+    const timer = window.setInterval(() => {
+      step += 1;
+      if (step >= CHITCHAT_STEPS.length) {
+        window.clearInterval(timer);
         return;
       }
-      if (simulateFailover) {
-        setActiveHop("Provider A Timeout → Retry by Reference ID → Provider B Failover → 200 OK");
-      } else {
-        setActiveHop("Provider A → Canonical Schema Map → 200 OK");
-      }
-      setApiStatus("done");
-    }, 420);
+      setChatStep(step);
+    }, 360);
   };
 
-  const responsePayload = enableCache
-    ? {
-        status: "success",
-        source: "db_identifier_cache",
-        vendor_cost_saved: true,
-        reference_id: "DEMO-1024",
-        data: { verified: true, schema: "canonical_v2" }
-      }
-    : simulateFailover
+  const gatewayView =
+    scenario === "cache"
       ? {
-          status: "success",
-          route: "provider_primary (timeout) -> provider_secondary (failover)",
-          retried_by_reference_id: true,
-          reference_id: "DEMO-1024",
-          data: { verified: true, schema: "canonical_v2" }
+          path: "Client → Gateway → Identifier Cache Hit → Normalized Response",
+          provider: "None (served from DB cache)",
+          note: "Cached eligible responses to reduce repeat provider calls. Stale data is avoided via TTL/refresh rules.",
+          json: {
+            status: "success",
+            source: "cache",
+            reference_id: "DEMO-1024",
+            data: { verified: true, schema: "canonical_v1" }
+          }
         }
-      : {
-          status: "success",
-          route: "provider_primary",
-          reference_id: "DEMO-1024",
-          data: { verified: true, schema: "canonical_v2" }
-        };
+      : scenario === "timeout"
+        ? {
+            path: "Client → Gateway → Provider A (Timeout) → Provider B (Fallback) → Normalized Response",
+            provider: "Provider B (secondary fallback)",
+            note: "Read/idempotent checks can retry by reference ID; mutating/payment operations are never retried blindly.",
+            json: {
+              status: "success",
+              provider_used: "provider_b",
+              fallback_triggered: true,
+              reference_id: "DEMO-1024",
+              data: { verified: true, schema: "canonical_v1" }
+            }
+          }
+        : {
+            path: "Client → Gateway → Provider A → Normalized Response",
+            provider: "Provider A (primary)",
+            note: "Normal request maps provider-specific fields into one consistent canonical response.",
+            json: {
+              status: "success",
+              provider_used: "provider_a",
+              reference_id: "DEMO-1024",
+              data: { verified: true, schema: "canonical_v1" }
+            }
+          };
 
   return (
     <section id="featured-work" className="section-pad" aria-labelledby="featured-work-heading">
@@ -73,14 +95,11 @@ export function FeaturedWorkSection() {
               margin: 0
             }}
           >
-            Architecture you can interact with.
+            Inspectable code &amp; system design.
           </h2>
-          <p style={{ color: "var(--text-secondary)", fontSize: "1rem", marginTop: "0.5rem", maxWidth: "60ch" }}>
-            Focused around my public builds and one generalized multi-vendor API gateway architecture connecting multiple client applications.
-          </p>
         </div>
 
-        {/* PROJECT 01: MULTI-VENDOR API GATEWAY (1 Generalized Startup Showcase) */}
+        {/* STORY 1: CHITCHAT (PUBLIC SOURCE) */}
         <div
           style={{
             display: "grid",
@@ -93,34 +112,66 @@ export function FeaturedWorkSection() {
             marginBottom: "1.75rem"
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.1rem" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              <div className="font-mono" style={{ fontSize: "0.74rem", color: "#67e8f9" }}>
-                01 · MULTI-VENDOR GATEWAY · SANITIZED ARCHITECTURE
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+              <div className="font-mono" style={{ fontSize: "0.74rem", color: "#34d399" }}>
+                01 · PUBLIC REPOSITORY · OPEN SOURCE
               </div>
               <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.65rem", margin: 0 }}>
-                Multi-Vendor API Gateway
+                ChitChat — Real-Time Messaging
               </h3>
-              <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.94rem", lineHeight: 1.6 }}>
-                Centralized Django/DRF gateway connecting multiple client applications to external verification and data providers through one unified API contract.
+              <p style={{ margin: 0, color: "var(--text-primary)", fontSize: "0.96rem", fontWeight: 500 }}>
+                What if the server saves a message, but the sender never receives the acknowledgement?
               </p>
-              <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "var(--text-secondary)", fontSize: "0.88rem", lineHeight: 1.6 }}>
-                <li>Header-based multi-tenant routing with reference-ID retries &amp; automatic vendor failover.</li>
-                <li>20–40% external API cost reduction via primary-identifier response caching.</li>
-                <li>Per-client &amp; per-provider billing, error logging, and unified Dev/UAT/Prod testing.</li>
-              </ul>
+              <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.55 }}>
+                Explore how the Django Channels consumer checks membership, checks <code className="font-mono">client_msg_id</code> deduplication, writes to MySQL, and records an outbox event for Redis Streams &amp; Celery delivery.
+              </p>
+              <div className="font-mono" style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.75rem" }}>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/realtime/consumers.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+                  consumers.py
+                </a>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/messages_app/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+                  messages_app/models.py
+                </a>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/outbox/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+                  outbox/models.py
+                </a>
+              </div>
             </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
-              {["Python", "Django", "DRF", "MySQL", "Docker", "JWT", "AES"].map((t) => (
-                <span key={t} className="gel-chip font-mono" style={{ fontSize: "0.72rem" }}>
-                  {t}
-                </span>
-              ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}>
+              <a
+                href="https://github.com/nikhilchandurkar/chat-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  padding: "0.56rem 1.05rem",
+                  borderRadius: "9999px",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  background: "var(--text-primary)",
+                  color: "var(--page-bg)",
+                  textDecoration: "none"
+                }}
+              >
+                Inspect the code
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <Link
+                href="/projects/realtime-chat-app"
+                className="gel-chip font-mono"
+                style={{ fontSize: "0.78rem", textDecoration: "none" }}
+              >
+                Case Study
+              </Link>
             </div>
           </div>
 
-          {/* Right: Miniature API Playground */}
+          {/* Interactive Message Lifecycle Simulation */}
           <div
             style={{
               borderRadius: "14px",
@@ -132,110 +183,178 @@ export function FeaturedWorkSection() {
               gap: "0.75rem"
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
               <span className="font-mono" style={{ fontSize: "0.72rem", color: "#67e8f9" }}>
-                POST /api/v2/verify · SANDBOX SIMULATION
+                WHAT HAPPENS WHEN A MESSAGE IS SENT?
               </span>
               <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
-                Synthetic data
+                Interactive simulation
               </span>
             </div>
-
-            <pre
-              className="font-mono"
-              style={{
-                margin: 0,
-                padding: "0.65rem 0.8rem",
-                borderRadius: "10px",
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                fontSize: "0.75rem",
-                color: "#f4f5f7",
-                overflowX: "auto"
-              }}
-            >
-              {`{\n  "service": "identity_verification",\n  "environment": "sandbox",\n  "reference_id": "DEMO-1024"\n}`}
-            </pre>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
               <button
                 type="button"
-                onClick={runGatewaySimulation}
+                onClick={() => runChatSimulation(false)}
                 className="font-mono"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.35rem",
-                  padding: "0.42rem 0.8rem",
+                  padding: "0.4rem 0.78rem",
                   borderRadius: "8px",
                   border: "none",
                   background: "var(--accent)",
                   color: "#08090b",
                   fontWeight: 700,
-                  fontSize: "0.75rem",
+                  fontSize: "0.74rem",
                   cursor: "pointer"
                 }}
               >
                 <Play size={12} />
-                Send Request
+                Send sample message
               </button>
-
               <button
                 type="button"
-                onClick={() => setSimulateFailover((v) => !v)}
-                aria-pressed={simulateFailover}
+                onClick={() => runChatSimulation(true)}
                 className="font-mono"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.35rem",
-                  padding: "0.4rem 0.72rem",
+                  padding: "0.38rem 0.72rem",
                   borderRadius: "8px",
-                  border: `1px solid ${simulateFailover ? "#f59e0b" : "var(--border-strong)"}`,
-                  background: simulateFailover ? "rgba(245, 158, 11, 0.14)" : "var(--surface)",
+                  border: "1px solid var(--border-strong)",
+                  background: "var(--surface)",
                   color: "var(--text-primary)",
                   fontSize: "0.73rem",
                   cursor: "pointer"
                 }}
               >
-                <ShieldAlert size={12} />
-                Simulate Failover
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setEnableCache((v) => !v)}
-                aria-pressed={enableCache}
-                className="font-mono"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  padding: "0.4rem 0.72rem",
-                  borderRadius: "8px",
-                  border: `1px solid ${enableCache ? "#34d399" : "var(--border-strong)"}`,
-                  background: enableCache ? "rgba(52, 211, 153, 0.14)" : "var(--surface)",
-                  color: "var(--text-primary)",
-                  fontSize: "0.73rem",
-                  cursor: "pointer"
-                }}
-              >
-                <Database size={12} />
-                Enable Cache
+                <RotateCcw size={12} />
+                Simulate Retry (same ID)
               </button>
             </div>
 
-            <div
-              className="font-mono"
-              style={{
-                fontSize: "0.73rem",
-                color: apiStatus === "done" ? "#34d399" : "#67e8f9",
-                padding: "0.42rem 0.65rem",
-                borderRadius: "8px",
-                background: "var(--surface)"
-              }}
-            >
-              Flow: {activeHop}
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+              {CHITCHAT_STEPS.map((label, idx) => {
+                const active = chatStep !== null && idx <= chatStep;
+                const display =
+                  retryMode && idx === 2
+                    ? "Deduplication check finds existing client_msg_id — skips duplicate insert"
+                    : label;
+                return (
+                  <div
+                    key={label}
+                    className="font-mono"
+                    style={{
+                      padding: "0.48rem 0.7rem",
+                      borderRadius: "8px",
+                      border: `1px solid ${active ? "#67e8f9" : "var(--border)"}`,
+                      background: active ? "rgba(103, 232, 249, 0.08)" : "var(--surface)",
+                      color: active ? "var(--text-primary)" : "var(--text-secondary)",
+                      fontSize: "0.74rem"
+                    }}
+                  >
+                    {idx + 1}. {display}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* STORY 2: FINANCIAL DATA API GATEWAY (PROFESSIONAL WORK · PRIVATE SOURCE) */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
+            gap: "1.75rem",
+            padding: "clamp(1.35rem, 3vw, 2.25rem)",
+            borderRadius: "20px",
+            border: "1px solid var(--border)",
+            background: "var(--surface)"
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+              <div className="font-mono" style={{ fontSize: "0.74rem", color: "#a78bfa" }}>
+                02 · PROFESSIONAL WORK · PRIVATE SOURCE
+              </div>
+              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.65rem", margin: 0 }}>
+                Financial Data API Gateway
+              </h3>
+              <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                Connects multiple client applications to external verification providers through one consistent schema. My contribution focused on endpoint routing, timeout fallback, response caching, and billing/error logging.
+              </p>
+              <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", lineHeight: 1.55 }}>
+                <strong style={{ color: "var(--text-primary)" }}>Trade-offs:</strong> Cached eligible responses to reduce repeat provider calls, while avoiding automatic retries on mutating operations.
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+              {["Python", "Django", "DRF", "MySQL", "Docker", "JWT"].map((t) => (
+                <span key={t} className="gel-chip font-mono" style={{ fontSize: "0.72rem" }}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              borderRadius: "14px",
+              border: "1px solid var(--border-strong)",
+              background: "#08090b",
+              padding: "1rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.75rem"
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+              <span className="font-mono" style={{ fontSize: "0.72rem", color: "#67e8f9" }}>
+                EXPLORE A SIMULATED REQUEST
+              </span>
+              <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
+                Illustrative simulation · Synthetic data
+              </span>
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+              {(
+                [
+                  { id: "normal", label: "Normal Request" },
+                  { id: "cache", label: "Cache Hit" },
+                  { id: "timeout", label: "Provider Timeout" }
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setScenario(tab.id)}
+                  aria-pressed={scenario === tab.id}
+                  className="font-mono"
+                  style={{
+                    padding: "0.38rem 0.72rem",
+                    borderRadius: "8px",
+                    border: `1px solid ${scenario === tab.id ? "var(--accent)" : "var(--border-strong)"}`,
+                    background: scenario === tab.id ? "var(--accent-soft)" : "var(--surface)",
+                    color: "var(--text-primary)",
+                    fontSize: "0.73rem",
+                    cursor: "pointer"
+                  }}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="font-mono" style={{ fontSize: "0.73rem", color: "#67e8f9", padding: "0.45rem 0.65rem", borderRadius: "8px", background: "var(--surface)" }}>
+              Path: {gatewayView.path}
+            </div>
+            <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+              <strong style={{ color: "var(--text-primary)" }}>Provider:</strong> {gatewayView.provider} — {gatewayView.note}
             </div>
 
             <pre
@@ -251,95 +370,8 @@ export function FeaturedWorkSection() {
                 overflowX: "auto"
               }}
             >
-              {JSON.stringify(responsePayload, null, 2)}
+              {JSON.stringify(gatewayView.json, null, 2)}
             </pre>
-          </div>
-        </div>
-
-        {/* PROJECT 02: CHITCHAT — REAL-TIME MESSAGING INFRASTRUCTURE */}
-        <div
-          style={{
-            padding: "clamp(1.35rem, 3vw, 2.25rem)",
-            borderRadius: "20px",
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.1rem"
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
-            <div style={{ maxWidth: "66ch" }}>
-              <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--accent)", marginBottom: "0.3rem" }}>
-                02 · OPEN-SOURCE REAL-TIME SYSTEMS · CHITCHAT
-              </div>
-              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.55rem", margin: 0 }}>
-                ChitChat — Real-Time Messaging Infrastructure
-              </h3>
-              <p style={{ margin: "0.45rem 0 0", color: "var(--text-secondary)", fontSize: "0.94rem", lineHeight: 1.55 }}>
-                Django-based messaging architecture exploring reliable event delivery: Daphne ASGI WebSockets, conversation membership checks, client message ID deduplication, transactional outbox events, Redis Streams, and Celery push workers.
-              </p>
-            </div>
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              <a
-                href="https://github.com/nikhilchandurkar/chat-app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gel-chip font-mono"
-                style={{ fontSize: "0.76rem", textDecoration: "none" }}
-              >
-                Inspect Source
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-              <Link
-                href="/projects/realtime-chat-app"
-                className="gel-chip font-mono"
-                style={{ fontSize: "0.76rem", textDecoration: "none" }}
-              >
-                Case Study
-              </Link>
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "0.45rem",
-              padding: "0.85rem 1rem",
-              borderRadius: "12px",
-              border: "1px solid var(--border-strong)",
-              background: "#08090b"
-            }}
-          >
-            {[
-              "Web & Mobile Clients",
-              "Daphne ASGI",
-              "Django Channels",
-              "Message Service",
-              "MySQL + Transactional Outbox",
-              "Redis Streams",
-              "Celery Workers",
-              "WS & Push Delivery"
-            ].map((node, i) => (
-              <React.Fragment key={node}>
-                {i > 0 && <span className="font-mono" style={{ color: "var(--text-secondary)", fontSize: "0.75rem" }}>→</span>}
-                <span
-                  className="font-mono"
-                  style={{
-                    fontSize: "0.72rem",
-                    padding: "0.26rem 0.58rem",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border)",
-                    background: "var(--surface)",
-                    color: i === 4 || i === 5 ? "#67e8f9" : "var(--text-primary)"
-                  }}
-                >
-                  {node}
-                </span>
-              </React.Fragment>
-            ))}
           </div>
         </div>
       </div>

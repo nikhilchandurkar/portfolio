@@ -27,16 +27,18 @@ export function ProjectsSection() {
   const [selectedId, setSelectedId] = useState<string>("realtime-chat-app");
 
   const filtered = useMemo(() => {
-    if (selectedCategory === "All") return projects;
-    return projects.filter((p) => p.category.includes(selectedCategory));
+    const clientAndPublic = projects.filter((p) => p.id !== "plant-disease-classifier");
+    if (selectedCategory === "All") return clientAndPublic;
+    return clientAndPublic.filter((p) => p.category.includes(selectedCategory));
   }, [selectedCategory]);
 
   const activeProject =
     filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? projects[0];
 
   const countFor = (cat: "All" | ProjectCategory) => {
-    if (cat === "All") return projects.length;
-    return projects.filter((p) => p.category.includes(cat)).length;
+    const clientAndPublic = projects.filter((p) => p.id !== "plant-disease-classifier");
+    if (cat === "All") return clientAndPublic.length;
+    return clientAndPublic.filter((p) => p.category.includes(cat)).length;
   };
 
   return (

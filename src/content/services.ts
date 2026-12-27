@@ -3,58 +3,44 @@ import type { ServiceItem } from "./types";
 export const services: ServiceItem[] = [
   {
     id: "python-django-apis",
-    title: "Banking & Analytical API Systems",
+    title: "Python & Django Backend APIs",
     problemSolved:
-      "High-volume Django REST platforms turning complex financial statements, transactions, and multi-filter queries into sub-second dashboard APIs.",
+      "Structured Django REST Framework services with clean validation, idempotent patterns, and multi-provider integration.",
     deliverables: [
-      "50+ filter analytical & reporting endpoints",
-      "Multi-provider API failover, retries & response reuse",
-      "Tuned PostgreSQL, MySQL & Redis read-through caching"
+      "RESTful APIs with canonical request/response schemas",
+      "Multi-provider routing, retries & response caching",
+      "PostgreSQL & MySQL schema design and query tuning"
     ],
-    evidenceLabel: "Working Capital Analytics & 208 API routes",
-    evidenceProjectId: "working-capital-risk-ews",
-    stack: ["Python", "Django", "DRF", "PostgreSQL", "Redis"]
-  },
-  {
-    id: "ocr-async-pipelines",
-    title: "Document AI, OCR & Async Workers",
-    problemSolved:
-      "Convert scanned PDFs, bank statements, and KYC records into structured, PII-masked data without blocking request threads.",
-    deliverables: [
-      "Parallel PaddleOCR & PyMuPDF worker pools (~10x faster)",
-      "PyTorch image classification & REST inference services",
-      "Celery + Redis job queues & threshold alerting"
-    ],
-    evidenceLabel: "Central KYC Gateway & PyTorch CNN API",
-    evidenceProjectId: "central-kyc-data-platform",
-    stack: ["PaddleOCR", "PyTorch", "Celery", "Redis", "Multiprocessing"]
+    evidenceLabel: "ChitChat & Multi-Provider Gateway",
+    evidenceProjectId: "realtime-chat-app",
+    stack: ["Python", "Django", "DRF", "PostgreSQL", "MySQL"]
   },
   {
     id: "realtime-docker-web",
-    title: "Real-Time WebSockets & Full-Stack Builds",
+    title: "Real-Time WebSockets & Async Workers",
     problemSolved:
-      "Event-driven interactive interfaces connected cleanly to Django Channels WebSockets, persistent databases, and rapid deploys.",
+      "Event-driven messaging and background processing built with Django Channels, Redis Streams, and Celery.",
     deliverables: [
-      "Django Channels ASGI WebSockets & Redis Streams",
-      "Interactive React clients & responsive storefronts",
-      "Containerized Docker setups & live Vercel launches"
+      "Daphne ASGI WebSockets with membership checks",
+      "Redis Streams fan-out & Celery background tasks",
+      "Dockerized services & automated CI workflows"
     ],
-    evidenceLabel: "ChitChat WebSockets & Grace Ville Platform",
+    evidenceLabel: "ChitChat Real-Time Infrastructure",
     evidenceProjectId: "realtime-chat-app",
-    stack: ["WebSockets", "Django Channels", "React", "MySQL", "Docker"]
+    stack: ["Django Channels", "Redis", "Celery", "WebSockets", "Docker"]
   },
   {
-    id: "vendor-integrations",
-    title: "Security, CI/CD & Production Reliability",
+    id: "client-websites-seo",
+    title: "Client Websites, Deployment & SEO",
     problemSolved:
-      "Hardened production delivery with automated testing, encryption, PII redaction, and predictable Linux rollouts.",
+      "Fast, responsive business websites with custom domain DNS/SSL, contact/booking email forms, and technical SEO.",
     deliverables: [
-      "GitHub Actions CI gates & security workflows",
-      "JWT auth, AES payload security & file-URL isolation",
-      "Air-gapped UAT & containerized Linux deployments"
+      "Production deployments on Cloudflare Pages & Vercel",
+      "Custom domain DNS, SSL & technical SEO metadata",
+      "Serverless email & WhatsApp inquiry routing"
     ],
-    evidenceLabel: "Automated CI/CD & UAT delivery pipelines",
-    evidenceProjectId: "oroshine-healthcare",
-    stack: ["Docker", "Linux", "GitHub Actions", "JWT", "AES"]
+    evidenceLabel: "Asha Infinity Global & OroShine",
+    evidenceProjectId: "asha-infinity-global",
+    stack: ["Next.js", "HTML/CSS", "Cloudflare Pages", "Technical SEO"]
   }
 ];

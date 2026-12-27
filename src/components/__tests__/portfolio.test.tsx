@@ -34,9 +34,9 @@ describe("Portfolio UI sections", () => {
     renderWithAtmosphere(<HeroSection />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toMatch(/Nikhil Chandurkar/i);
-    expect(screen.getByText(/I build the systems behind financial applications/i)).toBeTruthy();
-    expect(screen.getByText("161+")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Explore my work/i })).toBeTruthy();
+    expect(screen.getByText(/I build banking APIs, reconcile financial data/i)).toBeTruthy();
+    expect(screen.getByText("ChitChat")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Explore work/i })).toBeTruthy();
     const resumeLink = screen.getByRole("link", { name: /Download résumé/i });
     expect(resumeLink.getAttribute("href")).toBe("/Nikhil_Chandurkar_Resume.pdf");
     expect(
