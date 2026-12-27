@@ -447,6 +447,94 @@ export function FeaturedWorkSection() {
             </div>
           </div>
         </div>
+
+        {/* PROJECT 03: CHITCHAT — REAL-TIME MESSAGING INFRASTRUCTURE */}
+        <div
+          style={{
+            marginTop: "1.75rem",
+            padding: "clamp(1.35rem, 3vw, 2.25rem)",
+            borderRadius: "20px",
+            border: "1px solid var(--border)",
+            background: "var(--surface)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.1rem"
+          }}
+        >
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
+            <div style={{ maxWidth: "66ch" }}>
+              <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--accent)", marginBottom: "0.3rem" }}>
+                03 · OPEN-SOURCE REAL-TIME SYSTEMS · CHITCHAT
+              </div>
+              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.55rem", margin: 0 }}>
+                ChitChat — Real-Time Messaging Infrastructure
+              </h3>
+              <p style={{ margin: "0.45rem 0 0", color: "var(--text-secondary)", fontSize: "0.94rem", lineHeight: 1.55 }}>
+                Django-based messaging architecture exploring reliable event delivery: Daphne ASGI WebSockets, conversation membership checks, client message ID deduplication, transactional outbox events, Redis Streams, and Celery push workers.
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+              <a
+                href="https://github.com/nikhilchandurkar/chat-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gel-chip font-mono"
+                style={{ fontSize: "0.76rem", textDecoration: "none" }}
+              >
+                Inspect Source
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <Link
+                href="/projects/realtime-chat-app"
+                className="gel-chip font-mono"
+                style={{ fontSize: "0.76rem", textDecoration: "none" }}
+              >
+                Case Study
+              </Link>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "0.45rem",
+              padding: "0.85rem 1rem",
+              borderRadius: "12px",
+              border: "1px solid var(--border-strong)",
+              background: "#08090b"
+            }}
+          >
+            {[
+              "Web & Mobile Clients",
+              "Daphne ASGI",
+              "Django Channels",
+              "Message Service",
+              "MySQL + Transactional Outbox",
+              "Redis Streams",
+              "Celery Workers",
+              "WS & Push Delivery"
+            ].map((node, i) => (
+              <React.Fragment key={node}>
+                {i > 0 && <span className="font-mono" style={{ color: "var(--text-secondary)", fontSize: "0.75rem" }}>→</span>}
+                <span
+                  className="font-mono"
+                  style={{
+                    fontSize: "0.72rem",
+                    padding: "0.26rem 0.58rem",
+                    borderRadius: "8px",
+                    border: "1px solid var(--border)",
+                    background: "var(--surface)",
+                    color: i === 4 || i === 5 ? "#67e8f9" : "var(--text-primary)"
+                  }}
+                >
+                  {node}
+                </span>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

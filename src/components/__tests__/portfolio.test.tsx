@@ -47,7 +47,7 @@ describe("Portfolio UI sections", () => {
   it("displays personal and freelance projects in showcase", () => {
     renderWithAtmosphere(<ProjectsSection />);
     expect(
-      screen.getAllByText(/ChitChat — Real-Time Messaging Platform/i).length
+      screen.getAllByText(/ChitChat — Real-Time Messaging Infrastructure/i).length
     ).toBeGreaterThan(0);
     const oroshineCard = screen.getByRole("button", { name: /Oroshine/i });
     fireEvent.click(oroshineCard);

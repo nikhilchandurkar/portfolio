@@ -3,11 +3,11 @@ import type { ProjectItem } from "./types";
 export const projects: ProjectItem[] = [
   {
     id: "realtime-chat-app",
-    title: "ChitChat — Real-Time Messaging Platform",
-    tagline: "Django 5.1 ASGI & Channels WebSocket backend with MySQL 8, Redis Streams, Celery, React 18 & CI/CD.",
+    title: "ChitChat — Real-Time Messaging Infrastructure",
+    tagline: "Django ASGI + Channels WebSocket system with MySQL transactional outbox, Redis Streams, Celery & push delivery.",
     category: ["Python / Django", "Backend & APIs"],
     summary:
-      "End-to-end real-time messaging platform powered by a Django Daphne ASGI backend, native WebSockets via Django Channels, MySQL 8 persistence, Redis 7 Streams, Celery notifications, React 18 web UI, and GitHub Actions CI + Security VAPT pipelines.",
+      "Real-time messaging infrastructure exploring reliable event delivery: Daphne ASGI, Django Channels WebSockets, MySQL persistence with transactional outbox, Redis Streams fan-out, Celery workers, and React/mobile clients.",
     context:
       "Started as a MERN prototype and re-architected onto a unified Python/Django ASGI stack for privacy, strict object-level authorization, low-latency messaging, and reliable multi-client delivery.",
     role: "Creator & Full-Stack Backend Engineer — architected the Django Channels WebSocket server, JWT auth, Celery workers, Docker/Nginx setup, React frontend, and CI/VAPT workflows.",
@@ -18,10 +18,9 @@ export const projects: ProjectItem[] = [
     approach:
       "Paired Django 5.1 + DRF with Daphne ASGI and Django Channels for WebSockets at `/ws/chat/`, MySQL 8 (`utf8mb4`) for persistent history, Redis 7 as broker/stream store, and automated GitHub Actions CI + security scanning.",
     technicalHighlights: [
-      "Django 5.1 + Daphne 4.1 ASGI + Django Channels 4.2 WebSocket routing.",
-      "MySQL 8.0 persistent message storage with Redis 7 Streams and Celery 5.4 workers.",
-      "React 18 + TypeScript + Vite web interface alongside Capacitor / React Native mobile support.",
-      "Automated GitHub Actions CI pipeline and Security VAPT scan workflows."
+      "Daphne ASGI + Django Channels WebSocket consumers with conversation membership validation & user blocking.",
+      "MySQL 8 persistence with client message ID deduplication checks, outbox event creation, read receipts, and disappearing messages.",
+      "Redis Streams fan-out, Celery event workers, React 18 web UI, Android APK support & GitHub Actions CI/VAPT workflows."
     ],
     engineeringDecisions: [
       "Migrated from MERN to Django ASGI to consolidate REST, WebSockets, and Celery workers in Python.",
