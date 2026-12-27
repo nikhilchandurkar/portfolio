@@ -1,20 +1,14 @@
 export type TimeBand =
-  | "night"
-  | "morning"
-  | "day"
-  | "evening"
-  | "amber"
-  | "emerald"
-  | "matcha"
-  | "coral"
-  | "violet"
-  | "forest"
-  | "graphite"
-  | "blueprint"
-  | "dusk"
-  | "sandstone"
-  | "deepsea"
-  | "ink";
+  | "swiss-grid"
+  | "night-transit"
+  | "newsprint"
+  | "ultramarine"
+  | "industrial"
+  | "bauhaus"
+  | "soft-studio"
+  | "copper"
+  | "monospace-doc"
+  | "mountain-lodge";
 
 export type ThemePreference = "auto" | TimeBand;
 
@@ -34,19 +28,222 @@ export type ResolvedQualityTier = "high" | "balanced" | "low";
 
 export interface TimeBandConfig {
   id: TimeBand;
+  num: string;
   label: string;
-  windowLabel: string;
+  styleNote: string;
   isDark: boolean;
-  swatch: string;
   bgHex: string;
   surfaceHex: string;
   textHex: string;
-  materialLabel: string;
+  secondaryHex: string;
+  swatch: string;
+  buttonTextHex: string;
+  radiusPx: number;
+  layoutVariant:
+    | "grid-12"
+    | "transit-left"
+    | "masthead-editorial"
+    | "poster-blocks"
+    | "workshop-plates"
+    | "bauhaus-asymmetric"
+    | "centered-studio"
+    | "gallery-copper"
+    | "docs-sidebar"
+    | "lodge-wide";
   tagline: string;
 }
 
 export const ALL_THEMES: TimeBand[] = [
+  "swiss-grid",
+  "night-transit",
+  "newsprint",
+  "ultramarine",
+  "industrial",
+  "bauhaus",
+  "soft-studio",
+  "copper",
+  "monospace-doc",
+  "mountain-lodge"
+];
+
+export const DEFAULT_THEME: TimeBand = "swiss-grid";
+
+export const TIME_BANDS: Record<TimeBand, TimeBandConfig> = {
+  "swiss-grid": {
+    id: "swiss-grid",
+    num: "01",
+    label: "Swiss Grid",
+    styleNote: "Modernist grid · Architectural restraint",
+    isDark: false,
+    bgHex: "#F6F5F0",
+    surfaceHex: "#FFFFFF",
+    textHex: "#161616",
+    secondaryHex: "#525252",
+    swatch: "#C42328",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 0,
+    layoutVariant: "grid-12",
+    tagline: "12-column modernist grid, red rule & 3-outcome branching diagram"
+  },
+  "night-transit": {
+    id: "night-transit",
+    num: "02",
+    label: "Night Transit",
+    styleNote: "Wayfinding · Illuminated routes",
+    isDark: true,
+    bgHex: "#10151D",
+    surfaceHex: "#1C2632",
+    textHex: "#F3F7FB",
+    secondaryHex: "#B0BFCC",
+    swatch: "#FFD166",
+    buttonTextHex: "#10151D",
+    radiusPx: 6,
+    layoutVariant: "transit-left",
+    tagline: "Continuous transit route, station markers & amber path pulses"
+  },
+  newsprint: {
+    id: "newsprint",
+    num: "03",
+    label: "Newsprint",
+    styleNote: "Engineering journal · Masthead",
+    isDark: false,
+    bgHex: "#F8F5ED",
+    surfaceHex: "#FFFDF8",
+    textHex: "#25211D",
+    secondaryHex: "#5E554B",
+    swatch: "#635032",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 2,
+    layoutVariant: "masthead-editorial",
+    tagline: "Fraunces serif masthead, editorial columns & ruled feature plates"
+  },
+  ultramarine: {
+    id: "ultramarine",
+    num: "04",
+    label: "Ultramarine",
+    styleNote: "Digital poster · Saturated blue",
+    isDark: true,
+    bgHex: "#1736C7",
+    surfaceHex: "#102A9D",
+    textHex: "#FFFFFF",
+    secondaryHex: "#DFE5FF",
+    swatch: "#FFFFFF",
+    buttonTextHex: "#1736C7",
+    radiusPx: 0,
+    layoutVariant: "poster-blocks",
+    tagline: "Full-bleed cobalt poster, alternating warm-white chapters & geometric forms"
+  },
+  industrial: {
+    id: "industrial",
+    num: "05",
+    label: "Industrial Workshop",
+    styleNote: "Precision drawings · Exploded plates",
+    isDark: false,
+    bgHex: "#E7E5DF",
+    surfaceHex: "#F8F7F2",
+    textHex: "#202622",
+    secondaryHex: "#4F5851",
+    swatch: "#B54718",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 2,
+    layoutVariant: "workshop-plates",
+    tagline: "Exploded 3-plate diagram, schematic junctions & component assembly"
+  },
+  bauhaus: {
+    id: "bauhaus",
+    num: "06",
+    label: "Bauhaus Blocks",
+    styleNote: "Primary geometry · Asymmetric grid",
+    isDark: false,
+    bgHex: "#F4F0E5",
+    surfaceHex: "#FFFFFF",
+    textHex: "#202020",
+    secondaryHex: "#55524A",
+    swatch: "#B82F24",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 0,
+    layoutVariant: "bauhaus-asymmetric",
+    tagline: "Red circle, cobalt block & yellow accent mapped to system flows"
+  },
+  "soft-studio": {
+    id: "soft-studio",
+    num: "07",
+    label: "Soft Product Studio",
+    styleNote: "Tactile modules · Stepped tabs",
+    isDark: false,
+    bgHex: "#FFF7F3",
+    surfaceHex: "#FFFFFF",
+    textHex: "#292325",
+    secondaryHex: "#63585D",
+    swatch: "#873C54",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 16,
+    layoutVariant: "centered-studio",
+    tagline: "Centered editorial framing, tactile control modules & stepped path"
+  },
+  copper: {
+    id: "copper",
+    num: "08",
+    label: "Copper on Charcoal",
+    styleNote: "Material exhibition · Brushed metal",
+    isDark: true,
+    bgHex: "#1C1917",
+    surfaceHex: "#292524",
+    textHex: "#F6F0EB",
+    secondaryHex: "#C6B9AD",
+    swatch: "#F1B184",
+    buttonTextHex: "#1C1917",
+    radiusPx: 8,
+    layoutVariant: "gallery-copper",
+    tagline: "Gallery margins, brushed sculptural copper loop & ruled ledger"
+  },
+  "monospace-doc": {
+    id: "monospace-doc",
+    num: "09",
+    label: "Monospace Document",
+    styleNote: "Technical docs · Persistent sidebar",
+    isDark: true,
+    bgHex: "#181A23",
+    surfaceHex: "#242734",
+    textHex: "#F3F4F6",
+    secondaryHex: "#B3B7C9",
+    swatch: "#C4B7FF",
+    buttonTextHex: "#181A23",
+    radiusPx: 6,
+    layoutVariant: "docs-sidebar",
+    tagline: "Docs sidebar, live request/response header & vertical chapter bracket"
+  },
+  "mountain-lodge": {
+    id: "mountain-lodge",
+    num: "10",
+    label: "Mountain Lodge",
+    styleNote: "Natural materials · Contour route",
+    isDark: false,
+    bgHex: "#F3F0E8",
+    surfaceHex: "#FCFAF4",
+    textHex: "#253230",
+    secondaryHex: "#58635D",
+    swatch: "#285A54",
+    buttonTextHex: "#FFFFFF",
+    radiusPx: 10,
+    layoutVariant: "lodge-wide",
+    tagline: "Topographical contour artwork & meandering route through chapters"
+  }
+};
+
+const LEGACY_DARK_IDS = new Set([
   "night",
+  "forest",
+  "graphite",
+  "blueprint",
+  "dusk",
+  "deepsea",
+  "obsidian",
+  "nordic",
+  "oxblood"
+]);
+
+const LEGACY_LIGHT_IDS = new Set([
   "morning",
   "day",
   "evening",
@@ -55,209 +252,22 @@ export const ALL_THEMES: TimeBand[] = [
   "matcha",
   "coral",
   "violet",
-  "forest",
-  "graphite",
-  "blueprint",
-  "dusk",
   "sandstone",
-  "deepsea",
-  "ink"
-];
+  "ink",
+  "paper"
+]);
 
-export const TIME_BANDS: Record<TimeBand, TimeBandConfig> = {
-  night: {
-    id: "night",
-    label: "Cosmos",
-    windowLabel: "21:00 – 04:59",
-    isDark: true,
-    swatch: "#69D9FF",
-    bgHex: "#080B14",
-    surfaceHex: "#111827",
-    textHex: "#F3F7FF",
-    materialLabel: "Cosmic glass",
-    tagline: "Blue glass loop, rose reflection and orbital dots"
-  },
-  morning: {
-    id: "morning",
-    label: "Glacier",
-    windowLabel: "05:00 – 10:59",
-    isDark: false,
-    swatch: "#006B78",
-    bgHex: "#EFF8FA",
-    surfaceHex: "#FFFFFF",
-    textHex: "#102E39",
-    materialLabel: "Frosted crystal",
-    tagline: "Frosted facets and thin contour paths"
-  },
-  day: {
-    id: "day",
-    label: "Cobalt",
-    windowLabel: "11:00 – 16:59",
-    isDark: false,
-    swatch: "#214ADB",
-    bgHex: "#F5F7FF",
-    surfaceHex: "#FFFFFF",
-    textHex: "#101D3B",
-    materialLabel: "Blue acrylic",
-    tagline: "Blue acrylic and precise drafting marks"
-  },
-  evening: {
-    id: "evening",
-    label: "Orange",
-    windowLabel: "17:00 – 20:59",
-    isDark: false,
-    swatch: "#A83B0B",
-    bgHex: "#FFF4EA",
-    surfaceHex: "#FFFCF8",
-    textHex: "#352018",
-    materialLabel: "Brushed copper",
-    tagline: "Brushed copper and bold chapter numerals"
-  },
-  amber: {
-    id: "amber",
-    label: "Solar",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#805000",
-    bgHex: "#FFFAE5",
-    surfaceHex: "#FFFDF7",
-    textHex: "#2E250F",
-    materialLabel: "Amber lens",
-    tagline: "Amber lens, crescent shadows and circular junctions"
-  },
-  emerald: {
-    id: "emerald",
-    label: "Emerald",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#00664C",
-    bgHex: "#ECF7F2",
-    surfaceHex: "#FFFFFF",
-    textHex: "#0D3027",
-    materialLabel: "Polished jade",
-    tagline: "Polished jade and branching veins"
-  },
-  matcha: {
-    id: "matcha",
-    label: "Matcha",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#456128",
-    bgHex: "#F3F4E8",
-    surfaceHex: "#FCFCF5",
-    textHex: "#27331F",
-    materialLabel: "Sage ceramic",
-    tagline: "Sage ceramic and soft paper separators"
-  },
-  coral: {
-    id: "coral",
-    label: "Sakura",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#A41D50",
-    bgHex: "#FFF4F6",
-    surfaceHex: "#FFFCFD",
-    textHex: "#391D2B",
-    materialLabel: "Rose quartz",
-    tagline: "Rose quartz with single petal markers"
-  },
-  violet: {
-    id: "violet",
-    label: "Indigo",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#5534B8",
-    bgHex: "#F5F3FF",
-    surfaceHex: "#FFFFFF",
-    textHex: "#241C43",
-    materialLabel: "Violet glass",
-    tagline: "Layered violet glass and wave contours"
-  },
-  forest: {
-    id: "forest",
-    label: "Matrix",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#6EF5AB",
-    bgHex: "#07110F",
-    surfaceHex: "#10211C",
-    textHex: "#E2FAEF",
-    materialLabel: "Etched glass",
-    tagline: "Etched black glass and stepped traces"
-  },
-  graphite: {
-    id: "graphite",
-    label: "Graphite",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#E5E5E5",
-    bgHex: "#121212",
-    surfaceHex: "#202020",
-    textHex: "#F5F5F5",
-    materialLabel: "Brushed aluminium",
-    tagline: "Brushed aluminium and engraved ticks"
-  },
-  blueprint: {
-    id: "blueprint",
-    label: "Blueprint",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#87CEFF",
-    bgHex: "#071C39",
-    surfaceHex: "#102C51",
-    textHex: "#F1F7FF",
-    materialLabel: "Hollow wireframe",
-    tagline: "Hollow wireframe, faint grid and dimension arrows"
-  },
-  dusk: {
-    id: "dusk",
-    label: "Dusk",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#FFAD89",
-    bgHex: "#21142B",
-    surfaceHex: "#32203E",
-    textHex: "#FFF4FC",
-    materialLabel: "Plum glass",
-    tagline: "Plum glass, peach edge light and sweeping arcs"
-  },
-  sandstone: {
-    id: "sandstone",
-    label: "Sandstone",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#804222",
-    bgHex: "#FAF3E7",
-    surfaceHex: "#FFFDF8",
-    textHex: "#32281E",
-    materialLabel: "Carved stone",
-    tagline: "Carved stone, fine grain and stamped numbers"
-  },
-  deepsea: {
-    id: "deepsea",
-    label: "Deep Sea",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#60E9D9",
-    bgHex: "#031F29",
-    surfaceHex: "#0D323E",
-    textHex: "#E8FFFF",
-    materialLabel: "Turquoise refraction",
-    tagline: "Turquoise refraction and gently curved depth lines"
-  },
-  ink: {
-    id: "ink",
-    label: "Ink",
-    windowLabel: "Preset",
-    isDark: false,
-    swatch: "#191919",
-    bgHex: "#FCFCFA",
-    surfaceHex: "#FFFFFF",
-    textHex: "#151515",
-    materialLabel: "Black ink outline",
-    tagline: "Black ink outline, editorial serif titles and ruled margins"
-  }
-};
+/**
+ * Migrates any legacy theme ID gracefully to Swiss Grid (light) or Night Transit (dark).
+ */
+export function migrateThemeId(raw: string | null | undefined): ThemePreference | null {
+  if (!raw) return null;
+  if (raw === "auto" || raw === "system") return "auto";
+  if ((ALL_THEMES as string[]).includes(raw)) return raw as TimeBand;
+  if (LEGACY_DARK_IDS.has(raw)) return "night-transit";
+  if (LEGACY_LIGHT_IDS.has(raw)) return "swiss-grid";
+  return null;
+}
 
 export function isDarkTheme(band: TimeBand): boolean {
   return TIME_BANDS[band]?.isDark ?? false;
@@ -275,12 +285,18 @@ export const WEATHER_LABELS: Record<WeatherCondition, string> = {
   unknown: "Off"
 };
 
+/**
+ * Maps System preference (dark vs light) to Night Transit or Swiss Grid.
+ * Also supports hour-based fallback if called directly.
+ */
+export function getSystemTheme(prefersDark: boolean): TimeBand {
+  return prefersDark ? "night-transit" : "swiss-grid";
+}
+
 export function getTimeBandForHour(hour: number): TimeBand {
   const normalized = ((Math.floor(hour) % 24) + 24) % 24;
-  if (normalized >= 5 && normalized <= 10) return "morning";
-  if (normalized >= 11 && normalized <= 16) return "day";
-  if (normalized >= 17 && normalized <= 20) return "evening";
-  return "night";
+  if (normalized >= 6 && normalized <= 18) return "swiss-grid";
+  return "night-transit";
 }
 
 export function getDailyVariationIndex(date: Date = new Date()): 0 | 1 | 2 {
@@ -294,6 +310,7 @@ export function getDailyVariationIndex(date: Date = new Date()): 0 | 1 | 2 {
 
 export interface DeviceCapabilitySignals {
   prefersReducedMotion: boolean;
+  prefersDarkColorScheme?: boolean;
   saveData?: boolean;
   deviceMemoryGb?: number;
   hardwareConcurrency?: number;
@@ -353,9 +370,13 @@ export function composeAtmosphereState(params: {
   qualityPreference: QualityPreference;
   signals: DeviceCapabilitySignals;
 }): AtmosphereState {
-  const autoBand = getTimeBandForHour(params.hour);
+  const systemBand =
+    typeof params.signals.prefersDarkColorScheme === "boolean"
+      ? getSystemTheme(params.signals.prefersDarkColorScheme)
+      : getTimeBandForHour(params.hour);
+
   const timeBand =
-    params.themePreference === "auto" ? autoBand : params.themePreference;
+    params.themePreference === "auto" ? systemBand : params.themePreference;
 
   let weather: WeatherCondition = "unknown";
   let weatherSource: AtmosphereState["weatherSource"] = "off";

@@ -82,14 +82,10 @@ export function CommandPalette() {
 
     const themeCommands: PaletteCommand[] = ALL_THEMES.map((id) => {
       const cfg = TIME_BANDS[id];
-      const label =
-        id === "emerald"
-          ? "Switch to Emerald Green Theme"
-          : `Switch to ${cfg.label} (${cfg.materialLabel})`;
       return {
         id: `thm-${id}`,
         group: "Themes",
-        label,
+        label: `Switch to ${cfg.label} (${cfg.styleNote})`,
         hint: cfg.isDark ? "Dark" : "Light",
         isDarkThemeCmd: cfg.isDark,
         run: () => {

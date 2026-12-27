@@ -45,13 +45,21 @@ export function Header() {
   ];
 
   const activeBand = TIME_BANDS[atmosphere.timeBand];
+  const isNewsprint = atmosphere.timeBand === "newsprint";
+  const isCenteredNav = atmosphere.timeBand === "soft-studio";
 
   return (
     <>
-      <header className="site-header">
-        <div className="container-shell header-inner">
+      <header className={`site-header header-variant-${atmosphere.timeBand}`}>
+        <div className={`container-shell header-inner ${isCenteredNav ? "is-centered" : ""}`}>
           <Link href="/" className="brand-link" aria-label={`${profile.displayName} home`}>
-            <span>{profile.displayName}</span>
+            {isNewsprint ? (
+              <span style={{ fontFamily: "var(--font-serif), serif", fontWeight: 600 }}>
+                {profile.displayName} · Journal
+              </span>
+            ) : (
+              <span>{profile.displayName}</span>
+            )}
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -76,7 +84,7 @@ export function Header() {
             <button
               ref={appearanceBtnRef}
               type="button"
-              className="gel-chip"
+              className="gel-chip appearance-trigger-btn"
               onClick={() => setAppearanceOpen(true)}
               aria-expanded={appearanceOpen}
               aria-label="Appearance"
@@ -87,7 +95,7 @@ export function Header() {
                 style={{
                   width: "12px",
                   height: "12px",
-                  borderRadius: "4px",
+                  borderRadius: `${Math.min(4, activeBand.radiusPx)}px`,
                   background: `linear-gradient(135deg, ${activeBand.bgHex} 45%, ${activeBand.swatch} 55%)`,
                   border: "1px solid var(--border-strong)",
                   flexShrink: 0
@@ -116,9 +124,8 @@ export function Header() {
             className="gel-surface"
             style={{
               pointerEvents: "auto",
-              maxWidth: "1200px",
+              maxWidth: "1280px",
               margin: "0.45rem auto 0",
-              borderRadius: "14px",
               padding: "0.75rem 1rem",
               display: "flex",
               flexDirection: "column",

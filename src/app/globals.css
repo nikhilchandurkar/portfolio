@@ -1,8 +1,7 @@
 /* ==========================================================================
-   16-Theme Editorial & Studio Design System (Cosmos Default, Effects Off)
-   Exact palette tokens for page, panel, text, and primary button.
-   Button text uses page color on dark themes and white on light themes.
-   220ms color crossfade without layout shift.
+   10 Distinct Portfolio Design Directions
+   Each theme defines complete semantic colours, radii, typography & layout tokens.
+   220ms deliberate crossfade without layout shift.
    ========================================================================== */
 
 *,
@@ -12,344 +11,259 @@
 }
 
 :root {
+  color-scheme: light;
+  --page-bg: #F6F5F0;
+  --surface: #ECEAE2;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #E4E2D8;
+  --text-primary: #161616;
+  --text-secondary: #525252;
+  --accent: #C42328;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(196, 35, 40, 0.1);
+  --border: rgba(22, 22, 22, 0.14);
+  --border-strong: rgba(22, 22, 22, 0.3);
+  --focus-ring: #C42328;
+  --ink: #C42328;
+  --word: #FFFFFF;
+  --deco-blue: #2349B5;
+  --deco-yellow: #E9B63E;
+  --shadow-soft: none;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
+}
+
+/* 01 — Swiss Grid (Default Light) */
+[data-theme="swiss-grid"] {
+  color-scheme: light;
+  --page-bg: #F6F5F0;
+  --surface: #EFECE3;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #E5E2D7;
+  --text-primary: #161616;
+  --text-secondary: #525252;
+  --accent: #C42328;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(196, 35, 40, 0.09);
+  --border: rgba(22, 22, 22, 0.14);
+  --border-strong: rgba(22, 22, 22, 0.3);
+  --focus-ring: #C42328;
+  --ink: #C42328;
+  --word: #FFFFFF;
+  --shadow-soft: none;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
+}
+
+/* 02 — Night Transit (Dark System Default) */
+[data-theme="night-transit"] {
   color-scheme: dark;
-  --page-bg: #080B14;
-  --surface: #0D1220;
-  --surface-raised: #111827;
-  --surface-muted: #182134;
-  --text-primary: #F3F7FF;
-  --text-secondary: #A4B2CC;
-  --accent: #69D9FF;
-  --accent-contrast: #080B14;
-  --accent-soft: rgba(105, 217, 255, 0.14);
-  --border: rgba(243, 247, 255, 0.1);
-  --border-strong: rgba(243, 247, 255, 0.2);
-  --focus-ring: #69D9FF;
-  --ink: #69D9FF;
-  --word: #080B14;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --radius-card: 16px;
+  --page-bg: #10151D;
+  --surface: #161F2A;
+  --surface-raised: #1C2632;
+  --surface-muted: #243140;
+  --text-primary: #F3F7FB;
+  --text-secondary: #B0BFCC;
+  --accent: #FFD166;
+  --accent-contrast: #10151D;
+  --accent-soft: rgba(255, 209, 102, 0.14);
+  --border: rgba(243, 247, 251, 0.14);
+  --border-strong: rgba(243, 247, 251, 0.28);
+  --focus-ring: #FFD166;
+  --ink: #FFD166;
+  --word: #10151D;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius-card: 8px;
+  --radius-control: 6px;
   --radius-pill: 9999px;
 }
 
-/* 1. Cosmos (Default Dark) */
-[data-theme="night"] {
-  color-scheme: dark;
-  --page-bg: #080B14;
-  --surface: #0D1321;
-  --surface-raised: #111827;
-  --surface-muted: #1A2336;
-  --text-primary: #F3F7FF;
-  --text-secondary: #9FB0CC;
-  --accent: #69D9FF;
-  --accent-contrast: #080B14;
-  --accent-soft: rgba(105, 217, 255, 0.14);
-  --border: rgba(243, 247, 255, 0.1);
-  --border-strong: rgba(243, 247, 255, 0.2);
-  --focus-ring: #69D9FF;
-  --ink: #69D9FF;
-  --word: #080B14;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* 2. Glacier (Light) */
-[data-theme="morning"] {
+/* 03 — Newsprint (Light Editorial) */
+[data-theme="newsprint"] {
   color-scheme: light;
-  --page-bg: #EFF8FA;
-  --surface: #F7FCFD;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #DFEFF3;
-  --text-primary: #102E39;
-  --text-secondary: #3E606D;
-  --accent: #006B78;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(0, 107, 120, 0.1);
-  --border: rgba(16, 46, 57, 0.12);
-  --border-strong: rgba(16, 46, 57, 0.24);
-  --focus-ring: #006B78;
-  --ink: #006B78;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(16, 46, 57, 0.06);
-}
-
-/* 3. Cobalt (Light) */
-[data-theme="day"] {
-  color-scheme: light;
-  --page-bg: #F5F7FF;
-  --surface: #FAFBFD;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #E6ECFA;
-  --text-primary: #101D3B;
-  --text-secondary: #435378;
-  --accent: #214ADB;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(33, 74, 219, 0.1);
-  --border: rgba(16, 29, 59, 0.12);
-  --border-strong: rgba(16, 29, 59, 0.24);
-  --focus-ring: #214ADB;
-  --ink: #214ADB;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(16, 29, 59, 0.06);
-}
-
-/* 4. Orange (Light) */
-[data-theme="evening"] {
-  color-scheme: light;
-  --page-bg: #FFF4EA;
-  --surface: #FFF9F3;
-  --surface-raised: #FFFCF8;
-  --surface-muted: #F6E5D6;
-  --text-primary: #352018;
-  --text-secondary: #68493D;
-  --accent: #A83B0B;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(168, 59, 11, 0.1);
-  --border: rgba(53, 32, 24, 0.12);
-  --border-strong: rgba(53, 32, 24, 0.24);
-  --focus-ring: #A83B0B;
-  --ink: #A83B0B;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(53, 32, 24, 0.06);
-}
-
-/* 5. Solar (Light) */
-[data-theme="amber"] {
-  color-scheme: light;
-  --page-bg: #FFFAE5;
-  --surface: #FFFCEF;
-  --surface-raised: #FFFDF7;
-  --surface-muted: #F5ECCB;
-  --text-primary: #2E250F;
-  --text-secondary: #62532B;
-  --accent: #805000;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(128, 80, 0, 0.1);
-  --border: rgba(46, 37, 15, 0.12);
-  --border-strong: rgba(46, 37, 15, 0.24);
-  --focus-ring: #805000;
-  --ink: #805000;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(46, 37, 15, 0.06);
-}
-
-/* 6. Emerald (Light) */
-[data-theme="emerald"] {
-  color-scheme: light;
-  --page-bg: #ECF7F2;
-  --surface: #F5FBF8;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #D8EDE3;
-  --text-primary: #0D3027;
-  --text-secondary: #375E54;
-  --accent: #00664C;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(0, 102, 76, 0.1);
-  --border: rgba(13, 48, 39, 0.12);
-  --border-strong: rgba(13, 48, 39, 0.24);
-  --focus-ring: #00664C;
-  --ink: #00664C;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(13, 48, 39, 0.06);
-}
-
-/* 7. Matcha (Light) */
-[data-theme="matcha"] {
-  color-scheme: light;
-  --page-bg: #F3F4E8;
-  --surface: #F8F9F0;
-  --surface-raised: #FCFCF5;
-  --surface-muted: #E5E8D5;
-  --text-primary: #27331F;
-  --text-secondary: #516147;
-  --accent: #456128;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(69, 97, 40, 0.1);
-  --border: rgba(39, 51, 31, 0.12);
-  --border-strong: rgba(39, 51, 31, 0.24);
-  --focus-ring: #456128;
-  --ink: #456128;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(39, 51, 31, 0.06);
-}
-
-/* 8. Sakura (Light) */
-[data-theme="coral"] {
-  color-scheme: light;
-  --page-bg: #FFF4F6;
-  --surface: #FFF9FA;
-  --surface-raised: #FFFCFD;
-  --surface-muted: #F9E3E8;
-  --text-primary: #391D2B;
-  --text-secondary: #6C4759;
-  --accent: #A41D50;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(164, 29, 80, 0.1);
-  --border: rgba(57, 29, 43, 0.12);
-  --border-strong: rgba(57, 29, 43, 0.24);
-  --focus-ring: #A41D50;
-  --ink: #A41D50;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(57, 29, 43, 0.06);
-}
-
-/* 9. Indigo (Light) */
-[data-theme="violet"] {
-  color-scheme: light;
-  --page-bg: #F5F3FF;
-  --surface: #FAF9FF;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #E9E4FA;
-  --text-primary: #241C43;
-  --text-secondary: #544A7B;
-  --accent: #5534B8;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(85, 52, 184, 0.1);
-  --border: rgba(36, 28, 67, 0.12);
-  --border-strong: rgba(36, 28, 67, 0.24);
-  --focus-ring: #5534B8;
-  --ink: #5534B8;
-  --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(36, 28, 67, 0.06);
-}
-
-/* 10. Matrix (Dark) */
-[data-theme="forest"] {
-  color-scheme: dark;
-  --page-bg: #07110F;
-  --surface: #0B1916;
-  --surface-raised: #10211C;
-  --surface-muted: #162E27;
-  --text-primary: #E2FAEF;
-  --text-secondary: #92C2AF;
-  --accent: #6EF5AB;
-  --accent-contrast: #07110F;
-  --accent-soft: rgba(110, 245, 171, 0.14);
-  --border: rgba(226, 250, 239, 0.11);
-  --border-strong: rgba(226, 250, 239, 0.22);
-  --focus-ring: #6EF5AB;
-  --ink: #6EF5AB;
-  --word: #07110F;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-/* 11. Graphite (New Dark) */
-[data-theme="graphite"] {
-  color-scheme: dark;
-  --page-bg: #121212;
-  --surface: #191919;
-  --surface-raised: #202020;
-  --surface-muted: #2A2A2A;
-  --text-primary: #F5F5F5;
-  --text-secondary: #A6A6A6;
-  --accent: #E5E5E5;
-  --accent-contrast: #121212;
-  --accent-soft: rgba(229, 229, 229, 0.14);
-  --border: rgba(245, 245, 245, 0.11);
-  --border-strong: rgba(245, 245, 245, 0.22);
-  --focus-ring: #E5E5E5;
-  --ink: #E5E5E5;
-  --word: #121212;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* 12. Blueprint (New Dark) */
-[data-theme="blueprint"] {
-  color-scheme: dark;
-  --page-bg: #071C39;
-  --surface: #0B2446;
-  --surface-raised: #102C51;
-  --surface-muted: #163865;
-  --text-primary: #F1F7FF;
-  --text-secondary: #9AC2EE;
-  --accent: #87CEFF;
-  --accent-contrast: #071C39;
-  --accent-soft: rgba(135, 206, 255, 0.15);
-  --border: rgba(241, 247, 255, 0.13);
-  --border-strong: rgba(241, 247, 255, 0.24);
-  --focus-ring: #87CEFF;
-  --ink: #87CEFF;
-  --word: #071C39;
-  --shadow-soft: 0 10px 30px rgba(3, 12, 26, 0.5);
-}
-
-/* 13. Dusk (New Dark) */
-[data-theme="dusk"] {
-  color-scheme: dark;
-  --page-bg: #21142B;
-  --surface: #2A1A36;
-  --surface-raised: #32203E;
-  --surface-muted: #3F294D;
-  --text-primary: #FFF4FC;
-  --text-secondary: #D4B7D6;
-  --accent: #FFAD89;
-  --accent-contrast: #21142B;
-  --accent-soft: rgba(255, 173, 137, 0.15);
-  --border: rgba(255, 244, 252, 0.12);
-  --border-strong: rgba(255, 244, 252, 0.24);
-  --focus-ring: #FFAD89;
-  --ink: #FFAD89;
-  --word: #21142B;
-  --shadow-soft: 0 10px 30px rgba(14, 7, 20, 0.5);
-}
-
-/* 14. Sandstone (New Light) */
-[data-theme="sandstone"] {
-  color-scheme: light;
-  --page-bg: #FAF3E7;
-  --surface: #FDF8F0;
+  --page-bg: #F8F5ED;
+  --surface: #F2EEE3;
   --surface-raised: #FFFDF8;
-  --surface-muted: #EFE4D1;
-  --text-primary: #32281E;
-  --text-secondary: #645342;
-  --accent: #804222;
+  --surface-muted: #EAE4D5;
+  --text-primary: #25211D;
+  --text-secondary: #5E554B;
+  --accent: #635032;
   --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(128, 66, 34, 0.1);
-  --border: rgba(50, 40, 30, 0.12);
-  --border-strong: rgba(50, 40, 30, 0.24);
-  --focus-ring: #804222;
-  --ink: #804222;
+  --accent-soft: rgba(99, 80, 50, 0.1);
+  --border: rgba(37, 33, 29, 0.16);
+  --border-strong: rgba(37, 33, 29, 0.34);
+  --focus-ring: #635032;
+  --ink: #635032;
   --word: #FFFFFF;
-  --shadow-soft: 0 6px 20px rgba(50, 40, 30, 0.06);
+  --shadow-soft: none;
+  --radius-card: 2px;
+  --radius-control: 2px;
+  --radius-pill: 2px;
 }
 
-/* 15. Deep Sea (New Dark) */
-[data-theme="deepsea"] {
+/* 04 — Ultramarine (Saturated Poster Dark) */
+[data-theme="ultramarine"] {
   color-scheme: dark;
-  --page-bg: #031F29;
-  --surface: #072834;
-  --surface-raised: #0D323E;
-  --surface-muted: #144150;
-  --text-primary: #E8FFFF;
-  --text-secondary: #98CBD0;
-  --accent: #60E9D9;
-  --accent-contrast: #031F29;
-  --accent-soft: rgba(96, 233, 217, 0.15);
-  --border: rgba(232, 255, 255, 0.12);
-  --border-strong: rgba(232, 255, 255, 0.24);
-  --focus-ring: #60E9D9;
-  --ink: #60E9D9;
-  --word: #031F29;
-  --shadow-soft: 0 10px 30px rgba(1, 14, 19, 0.55);
+  --page-bg: #1736C7;
+  --surface: #122DB0;
+  --surface-raised: #102A9D;
+  --surface-muted: #0D2280;
+  --text-primary: #FFFFFF;
+  --text-secondary: #DFE5FF;
+  --accent: #FFFFFF;
+  --accent-contrast: #1736C7;
+  --accent-soft: rgba(255, 255, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.24);
+  --border-strong: rgba(255, 255, 255, 0.48);
+  --focus-ring: #FFFFFF;
+  --ink: #FFFFFF;
+  --word: #1736C7;
+  --shadow-soft: none;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
 }
 
-/* 16. Ink (New Light) */
-[data-theme="ink"] {
+/* 05 — Industrial Workshop (Light) */
+[data-theme="industrial"] {
   color-scheme: light;
-  --page-bg: #FCFCFA;
-  --surface: #F7F7F3;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #ECECE6;
-  --text-primary: #151515;
-  --text-secondary: #525252;
-  --accent: #191919;
+  --page-bg: #E7E5DF;
+  --surface: #DFDDD6;
+  --surface-raised: #F8F7F2;
+  --surface-muted: #D5D2C9;
+  --text-primary: #202622;
+  --text-secondary: #4F5851;
+  --accent: #B54718;
   --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(25, 25, 25, 0.08);
-  --border: rgba(21, 21, 21, 0.14);
-  --border-strong: rgba(21, 21, 21, 0.28);
-  --focus-ring: #191919;
-  --ink: #191919;
+  --accent-soft: rgba(181, 71, 24, 0.11);
+  --border: rgba(32, 38, 34, 0.18);
+  --border-strong: rgba(32, 38, 34, 0.36);
+  --focus-ring: #B54718;
+  --ink: #B54718;
   --word: #FFFFFF;
-  --shadow-soft: 0 4px 16px rgba(21, 21, 21, 0.05);
+  --shadow-soft: 0 2px 0 rgba(32, 38, 34, 0.08);
+  --radius-card: 2px;
+  --radius-control: 2px;
+  --radius-pill: 2px;
+}
+
+/* 06 — Bauhaus Blocks (Light) */
+[data-theme="bauhaus"] {
+  color-scheme: light;
+  --page-bg: #F4F0E5;
+  --surface: #EAE5D7;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #E2DCCB;
+  --text-primary: #202020;
+  --text-secondary: #55524A;
+  --accent: #B82F24;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(184, 47, 36, 0.12);
+  --border: rgba(32, 32, 32, 0.22);
+  --border-strong: #202020;
+  --focus-ring: #2349B5;
+  --ink: #B82F24;
+  --word: #FFFFFF;
+  --deco-blue: #2349B5;
+  --deco-yellow: #E9B63E;
+  --shadow-soft: 4px 4px 0 #202020;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
+}
+
+/* 07 — Soft Product Studio (Light) */
+[data-theme="soft-studio"] {
+  color-scheme: light;
+  --page-bg: #FFF7F3;
+  --surface: #F9ECE7;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #F2E1DA;
+  --text-primary: #292325;
+  --text-secondary: #63585D;
+  --accent: #873C54;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(135, 60, 84, 0.1);
+  --border: rgba(41, 35, 37, 0.12);
+  --border-strong: rgba(41, 35, 37, 0.24);
+  --focus-ring: #873C54;
+  --ink: #873C54;
+  --word: #FFFFFF;
+  --shadow-soft: 0 12px 32px rgba(41, 35, 37, 0.06);
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+}
+
+/* 08 — Copper on Charcoal (Dark) */
+[data-theme="copper"] {
+  color-scheme: dark;
+  --page-bg: #1C1917;
+  --surface: #24201E;
+  --surface-raised: #292524;
+  --surface-muted: #342F2D;
+  --text-primary: #F6F0EB;
+  --text-secondary: #C6B9AD;
+  --accent: #F1B184;
+  --accent-contrast: #1C1917;
+  --accent-soft: rgba(241, 177, 132, 0.14);
+  --border: rgba(246, 240, 235, 0.14);
+  --border-strong: rgba(241, 177, 132, 0.34);
+  --focus-ring: #F1B184;
+  --ink: #F1B184;
+  --word: #1C1917;
+  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-pill: 6px;
+}
+
+/* 09 — Monospace Document (Dark) */
+[data-theme="monospace-doc"] {
+  color-scheme: dark;
+  --page-bg: #181A23;
+  --surface: #1E212D;
+  --surface-raised: #242734;
+  --surface-muted: #2D3142;
+  --text-primary: #F3F4F6;
+  --text-secondary: #B3B7C9;
+  --accent: #C4B7FF;
+  --accent-contrast: #181A23;
+  --accent-soft: rgba(196, 183, 255, 0.14);
+  --border: rgba(243, 244, 246, 0.12);
+  --border-strong: rgba(196, 183, 255, 0.32);
+  --focus-ring: #C4B7FF;
+  --ink: #C4B7FF;
+  --word: #181A23;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius-card: 6px;
+  --radius-control: 6px;
+  --radius-pill: 6px;
+}
+
+/* 10 — Mountain Lodge (Light) */
+[data-theme="mountain-lodge"] {
+  color-scheme: light;
+  --page-bg: #F3F0E8;
+  --surface: #EAE6DC;
+  --surface-raised: #FCFAF4;
+  --surface-muted: #E1DDD1;
+  --text-primary: #253230;
+  --text-secondary: #58635D;
+  --accent: #285A54;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(40, 90, 84, 0.1);
+  --border: rgba(37, 50, 48, 0.14);
+  --border-strong: rgba(37, 50, 48, 0.28);
+  --focus-ring: #285A54;
+  --ink: #285A54;
+  --word: #FFFFFF;
+  --shadow-soft: 0 8px 24px rgba(37, 50, 48, 0.05);
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
 }
 
 body {
@@ -376,15 +290,15 @@ h1, h2 {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.06;
+  line-height: 1.04;
   text-wrap: balance;
   margin: 0;
 }
 
-[data-theme="ink"] h1,
-[data-theme="ink"] h2 {
+[data-theme="newsprint"] h1,
+[data-theme="newsprint"] h2 {
   font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -413,7 +327,7 @@ code, pre, .font-mono {
   position: relative;
   background: var(--surface-raised);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
   transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
@@ -431,7 +345,7 @@ code, pre, .font-mono {
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.3;
-  transition: border-color 160ms ease, background-color 220ms ease, color 220ms ease;
+  transition: border-color 180ms ease, background-color 220ms ease, color 220ms ease;
 }
 
 .gel-chip:hover {
@@ -440,7 +354,7 @@ code, pre, .font-mono {
 
 .container-shell {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin-inline: auto;
   padding-inline: clamp(1rem, 3.5vw, 2rem);
 }
@@ -455,7 +369,7 @@ code, pre, .font-mono {
   left: 1rem;
   z-index: 100;
   padding: 0.65rem 1.1rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--accent);
   color: var(--accent-contrast);
   font-weight: 600;
@@ -464,22 +378,6 @@ code, pre, .font-mono {
 }
 .skip-link:focus {
   top: 1rem;
-}
-
-.scroll-reveal {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.scroll-reveal.reveal-hidden {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-}
-
-.scroll-reveal.reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {

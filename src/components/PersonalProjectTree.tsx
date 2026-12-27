@@ -94,9 +94,8 @@ function ChitChatRetryDemo() {
         </div>
       </div>
 
-      {/* Two Small Original Chat Panes */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "0.75rem" }}>
-        <div style={{ padding: "0.85rem", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--surface)" }}>
+        <div style={{ padding: "0.85rem", borderRadius: "var(--radius-control)", border: "1px solid var(--border)", background: "var(--surface)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.55rem" }}>
             <strong>Aarav (Sender)</strong>
             <span className="font-mono" style={{ color: phase === "lost_ack" ? "var(--accent)" : "var(--text-secondary)", fontSize: "0.7rem" }}>
@@ -106,7 +105,7 @@ function ChitChatRetryDemo() {
           <div
             style={{
               padding: "0.55rem 0.75rem",
-              borderRadius: "10px",
+              borderRadius: "var(--radius-control)",
               background: phase === "idle" ? "var(--surface-raised)" : "var(--accent-soft)",
               border: `1px solid ${phase === "idle" ? "var(--border)" : "var(--accent)"}`,
               fontSize: "0.86rem"
@@ -119,7 +118,7 @@ function ChitChatRetryDemo() {
           </div>
         </div>
 
-        <div style={{ padding: "0.85rem", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--surface)" }}>
+        <div style={{ padding: "0.85rem", borderRadius: "var(--radius-control)", border: "1px solid var(--border)", background: "var(--surface)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.55rem" }}>
             <strong>Meera (Recipient)</strong>
             <span className="font-mono" style={{ color: "var(--text-secondary)", fontSize: "0.7rem" }}>
@@ -130,7 +129,7 @@ function ChitChatRetryDemo() {
             <div
               style={{
                 padding: "0.55rem 0.75rem",
-                borderRadius: "10px",
+                borderRadius: "var(--radius-control)",
                 background: "var(--surface-raised)",
                 border: "1px solid var(--border-strong)",
                 fontSize: "0.86rem"
@@ -149,7 +148,6 @@ function ChitChatRetryDemo() {
         </div>
       </div>
 
-      {/* Sequential Event List */}
       <ol
         style={{
           margin: 0,
@@ -166,7 +164,7 @@ function ChitChatRetryDemo() {
             className="font-mono"
             style={{
               padding: "0.48rem 0.72rem",
-              borderRadius: "8px",
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border)",
               background: "var(--surface)",
               fontSize: "0.75rem",
@@ -267,7 +265,7 @@ function PortfolioEngineComparison() {
 
       <div
         style={{
-          borderRadius: "12px",
+          borderRadius: "var(--radius-control)",
           border: "1px solid var(--border)",
           background: "var(--surface)",
           overflow: "hidden"
@@ -295,6 +293,9 @@ interface TreeChapter {
 }
 
 export function PersonalProjectTree() {
+  const { atmosphere } = useAtmosphere();
+  const band = atmosphere.timeBand;
+
   const chapters = useMemo<TreeChapter[]>(
     () => [
       {
@@ -380,14 +381,16 @@ export function PersonalProjectTree() {
   const progressPct =
     chapters.length > 1 ? Math.round((activeIndex / (chapters.length - 1)) * 100) : 100;
 
+  const isHorizontalIndexTheme = band === "ultramarine" || band === "soft-studio" || band === "newsprint";
+
   return (
     <section
       id="personal-projects"
-      className="section-pad"
+      className={`section-pad tree-theme-${band}`}
       aria-labelledby="personal-projects-heading"
     >
       <div className="container-shell">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", marginBottom: "1.75rem" }}>
           <div>
             <div className="font-mono" style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.35rem", textTransform: "uppercase" }}>
               Personal projects
@@ -402,8 +405,11 @@ export function PersonalProjectTree() {
           </a>
         </div>
 
-        {/* Mobile compact horizontal index */}
-        <nav className="tree-mobile-nav" aria-label="Personal projects index">
+        {/* Horizontal stepped index for Ultramarine, Soft Studio, Newsprint, and Mobile */}
+        <nav
+          className={`tree-mobile-nav ${isHorizontalIndexTheme ? "always-visible-desktop" : ""}`}
+          aria-label="Personal projects index"
+        >
           {chapters.map((ch, idx) => (
             <a
               key={ch.id}
@@ -416,157 +422,175 @@ export function PersonalProjectTree() {
           ))}
         </nav>
 
-        {/* Desktop 12-col tree grid (4 cols sticky index + 8 cols chapters) */}
-        <div className="project-tree-grid">
-          <aside className="project-tree-sidebar">
-            <div className="project-tree-sticky">
-              {/* Vertical 2px trunk + SVG branch connectors */}
-              <div
-                aria-hidden="true"
-                className="tree-trunk-track"
-              >
-                <div
-                  className="tree-trunk-fill"
-                  style={{ height: `${progressPct}%` }}
-                />
-              </div>
+        {/* Desktop 12-col tree grid */}
+        <div className={`project-tree-grid ${isHorizontalIndexTheme ? "is-single-stream" : ""}`}>
+          {!isHorizontalIndexTheme && (
+            <aside className="project-tree-sidebar">
+              <div className="project-tree-sticky">
+                {/* Theme-specific vertical spine (Swiss red rule, Night Transit, Industrial schematic, Monospace bracket, Mountain contour) */}
+                {band === "mountain-lodge" ? (
+                  <svg className="tree-contour-svg" viewBox="0 0 24 220" width="24" height="220" aria-hidden="true">
+                    <path d="M 12 8 Q 22 60 8 110 T 14 212" fill="none" stroke="var(--accent)" strokeWidth="2" />
+                  </svg>
+                ) : (
+                  <div aria-hidden="true" className="tree-trunk-track">
+                    <div className="tree-trunk-fill" style={{ height: `${progressPct}%` }} />
+                  </div>
+                )}
 
-              <ol className="tree-index-list">
-                {chapters.map((ch, idx) => {
-                  const isActive = activeIndex === idx;
-                  const isCompleted = idx <= activeIndex;
-                  return (
-                    <li key={ch.id} className="tree-index-item">
-                      <span
-                        aria-hidden="true"
-                        className="tree-node-dot"
-                        style={{
-                          width: isActive ? "14px" : "8px",
-                          height: isActive ? "14px" : "8px",
-                          background: isCompleted ? "var(--accent)" : "var(--page-bg)",
-                          border: "2px solid var(--accent)"
-                        }}
-                      />
-                      <svg
-                        width="22"
-                        height="16"
-                        viewBox="0 0 22 16"
-                        aria-hidden="true"
-                        style={{ flexShrink: 0 }}
-                      >
-                        <path
-                          d="M 0 8 Q 10 8 22 8"
-                          stroke={isCompleted ? "var(--accent)" : "var(--border-strong)"}
-                          strokeWidth="1.5"
-                          fill="none"
-                        />
-                      </svg>
-                      <a
-                        href={`#${ch.id}`}
-                        aria-current={isActive ? "location" : undefined}
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "baseline",
-                          gap: "0.45rem",
-                          color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
-                          fontWeight: isActive ? 700 : 500,
-                          textDecoration: isActive ? "underline" : "none",
-                          textUnderlineOffset: "4px",
-                          fontSize: "0.95rem"
-                        }}
-                      >
-                        <span className="font-mono" style={{ fontSize: "0.78rem", color: "var(--accent)" }}>
-                          {ch.num}
-                        </span>
-                        <span>{ch.title}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ol>
-
-              <div style={{ marginTop: "1.5rem", paddingLeft: "2.2rem" }}>
-                <Link
-                  href="#writing"
-                  className="inline-text-link font-mono"
-                  style={{ fontSize: "0.8rem" }}
-                >
-                  <span>Read my notes</span>
-                  <ArrowDown size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </aside>
-
-          {/* Right 8 columns: Natural-height project articles */}
-          <div className="project-tree-articles">
-            {chapters.map((ch, idx) => (
-              <article
-                key={ch.id}
-                id={ch.id}
-                ref={(el) => {
-                  sectionRefs.current[idx] = el;
-                }}
-                className="project-chapter-article"
-              >
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.65rem" }}>
-                  <span className="font-mono" style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--accent)" }}>
-                    {ch.num}
-                  </span>
-                  <h3 style={{ fontSize: "clamp(1.5rem, 2.6vw, 2rem)" }}>
-                    {ch.title}
-                  </h3>
-                </div>
-
-                <p style={{ margin: 0, fontSize: "1.08rem", color: "var(--text-primary)", fontWeight: 500 }}>
-                  {ch.question}
-                </p>
-
-                {/* 16:10 Interactive Preview Area */}
-                <div
-                  className="gel-surface"
-                  style={{
-                    padding: "clamp(1rem, 2.2vw, 1.35rem)",
-                    minHeight: "320px"
-                  }}
-                >
-                  {ch.renderInteractive()}
-                </div>
-
-                <p style={{ margin: 0, fontSize: "0.95rem", color: "var(--text-secondary)", lineHeight: 1.65 }}>
-                  {ch.answer}
-                </p>
-
-                {/* Skills shown next to the code that demonstrates them */}
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}>
-                  {ch.skills.map((skill) => {
-                    const iconKey = matchTechIconKey(skill);
+                <ol className="tree-index-list">
+                  {chapters.map((ch, idx) => {
+                    const isActive = activeIndex === idx;
+                    const isCompleted = idx <= activeIndex;
                     return (
-                      <span key={skill} className="gel-chip font-mono" style={{ fontSize: "0.73rem" }}>
-                        {iconKey && <TechBrandIcon icon={iconKey} size={15} />}
-                        <span>{skill}</span>
-                      </span>
+                      <li key={ch.id} className="tree-index-item">
+                        <span
+                          aria-hidden="true"
+                          className={`tree-node-dot ${band === "industrial" && idx === 1 ? "is-square" : ""}`}
+                          style={{
+                            width: isActive ? "14px" : "8px",
+                            height: isActive ? "14px" : "8px",
+                            background: isCompleted ? "var(--accent)" : "var(--page-bg)",
+                            border: "2px solid var(--accent)"
+                          }}
+                        />
+                        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" style={{ flexShrink: 0 }}>
+                          <path
+                            d="M 0 8 Q 10 8 22 8"
+                            stroke={isCompleted ? "var(--accent)" : "var(--border-strong)"}
+                            strokeWidth="1.5"
+                            fill="none"
+                          />
+                        </svg>
+                        <a
+                          href={`#${ch.id}`}
+                          aria-current={isActive ? "location" : undefined}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "baseline",
+                            gap: "0.45rem",
+                            color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
+                            fontWeight: isActive ? 700 : 500,
+                            textDecoration: isActive ? "underline" : "none",
+                            textUnderlineOffset: "4px",
+                            fontSize: "0.95rem"
+                          }}
+                        >
+                          <span className={`font-mono ${band === "swiss-grid" ? "swiss-outline-num" : ""}`} style={{ fontSize: band === "swiss-grid" ? "1.15rem" : "0.78rem", color: "var(--accent)" }}>
+                            {ch.num}
+                          </span>
+                          <span>{ch.title}</span>
+                        </a>
+                      </li>
                     );
                   })}
-                </div>
+                </ol>
 
-                <div className="font-mono" style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", fontSize: "0.78rem" }}>
-                  {ch.links.map((lnk) => (
-                    <a
-                      key={lnk.href}
-                      href={lnk.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-text-link"
-                      style={{ fontSize: "0.78rem" }}
-                    >
-                      <span>{lnk.label}</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  ))}
+                <div style={{ marginTop: "1.5rem", paddingLeft: "2.2rem" }}>
+                  <Link href="#writing" className="inline-text-link font-mono" style={{ fontSize: "0.8rem" }}>
+                    <span>Read my notes</span>
+                    <ArrowDown size={13} aria-hidden="true" />
+                  </Link>
                 </div>
-              </article>
-            ))}
+              </div>
+            </aside>
+          )}
+
+          {/* Right articles */}
+          <div className="project-tree-articles">
+            {chapters.map((ch, idx) => {
+              const isWarmWhitePoster = band === "ultramarine" && idx % 2 === 1;
+              return (
+                <article
+                  key={ch.id}
+                  id={ch.id}
+                  ref={(el) => {
+                    sectionRefs.current[idx] = el;
+                  }}
+                  className={`project-chapter-article ${isWarmWhitePoster ? "ultramarine-warm-white" : ""}`}
+                >
+                  {/* Theme-specific chapter ornament */}
+                  {band === "bauhaus" && (
+                    <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                      {idx === 0 ? (
+                        <>
+                          <span style={{ width: "16px", height: "16px", borderRadius: "9999px", border: "2px solid #202020", background: "#B82F24" }} />
+                          <span style={{ width: "16px", height: "16px", borderRadius: "9999px", border: "2px solid #202020", background: "#2349B5" }} />
+                        </>
+                      ) : (
+                        <span style={{ display: "inline-grid", placeItems: "center", width: "22px", height: "22px", border: "2px solid #202020", background: "#E9B63E" }}>
+                          <span style={{ width: "10px", height: "10px", border: "2px solid #202020", background: "#FFFFFF" }} />
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {band === "ultramarine" && (
+                    <span className="ultramarine-poster-num font-mono" aria-hidden="true">
+                      {ch.num}
+                    </span>
+                  )}
+
+                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.65rem", position: "relative", zIndex: 1 }}>
+                    <span className="font-mono" style={{ fontSize: "0.85rem", fontWeight: 700, color: isWarmWhitePoster ? "#1736C7" : "var(--accent)" }}>
+                      {ch.num}
+                    </span>
+                    <h3 style={{ fontSize: "clamp(1.5rem, 2.6vw, 2rem)", color: isWarmWhitePoster ? "#102A9D" : undefined }}>
+                      {ch.title}
+                    </h3>
+                  </div>
+
+                  <p style={{ margin: 0, fontSize: "1.08rem", color: isWarmWhitePoster ? "#102A9D" : "var(--text-primary)", fontWeight: 500, position: "relative", zIndex: 1 }}>
+                    {ch.question}
+                  </p>
+
+                  {/* Interactive Preview Area */}
+                  <div
+                    className="gel-surface"
+                    style={{
+                      padding: "clamp(1rem, 2.2vw, 1.35rem)",
+                      minHeight: "300px",
+                      position: "relative",
+                      zIndex: 1
+                    }}
+                  >
+                    {ch.renderInteractive()}
+                  </div>
+
+                  <p style={{ margin: 0, fontSize: "0.95rem", color: isWarmWhitePoster ? "#1E3A8A" : "var(--text-secondary)", lineHeight: 1.65 }}>
+                    {ch.answer}
+                  </p>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}>
+                    {ch.skills.map((skill) => {
+                      const iconKey = matchTechIconKey(skill);
+                      return (
+                        <span key={skill} className="gel-chip font-mono" style={{ fontSize: "0.73rem" }}>
+                          {iconKey && <TechBrandIcon icon={iconKey} size={15} />}
+                          <span>{skill}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+
+                  <div className="font-mono" style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", fontSize: "0.78rem" }}>
+                    {ch.links.map((lnk) => (
+                      <a
+                        key={lnk.href}
+                        href={lnk.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-text-link"
+                        style={{ fontSize: "0.78rem", color: isWarmWhitePoster ? "#1736C7" : undefined }}
+                      >
+                        <span>{lnk.label}</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -9,8 +9,9 @@ import React, {
   useSyncExternalStore
 } from "react";
 import {
-  ALL_THEMES,
+  DEFAULT_THEME,
   composeAtmosphereState,
+  migrateThemeId,
   type AtmosphereState,
   type DeviceCapabilitySignals,
   type QualityPreference,
@@ -43,7 +44,7 @@ interface ClientStoreSnapshot {
 
 export const SERVER_SNAPSHOT: ClientStoreSnapshot = {
   hour: 14,
-  themePreference: "night",
+  themePreference: DEFAULT_THEME,
   qualityPreference: "auto",
   weatherEnabled: false,
   weatherOverride: null,
@@ -52,16 +53,18 @@ export const SERVER_SNAPSHOT: ClientStoreSnapshot = {
   temperatureC: null,
   weatherLoading: false,
   weatherError: null,
-  signals: { prefersReducedMotion: false }
+  signals: { prefersReducedMotion: false, prefersDarkColorScheme: false }
 };
 
 function detectCapabilities(): DeviceCapabilitySignals {
   if (typeof window === "undefined") {
-    return { prefersReducedMotion: false };
+    return { prefersReducedMotion: false, prefersDarkColorScheme: false };
   }
 
   const prefersReducedMotion =
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const prefersDarkColorScheme =
+    window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 
   const nav = navigator as Navigator & {
     connection?: { saveData?: boolean };
@@ -78,6 +81,7 @@ function detectCapabilities(): DeviceCapabilitySignals {
 
   return {
     prefersReducedMotion,
+    prefersDarkColorScheme,
     saveData: nav.connection?.saveData,
     deviceMemoryGb: nav.deviceMemory,
     hardwareConcurrency: navigator.hardwareConcurrency,
@@ -98,25 +102,20 @@ function emitChange() {
 function initClientSnapshot(): ClientStoreSnapshot {
   if (clientState) return clientState;
 
-  let themePreference: ThemePreference = "night";
+  let themePreference: ThemePreference = DEFAULT_THEME;
   let qualityPreference: QualityPreference = "auto";
   let weatherEnabled = false;
   let weatherOverride: WeatherCondition | null = null;
 
   try {
     const params = new URLSearchParams(window.location.search);
-    const urlTheme = params.get("theme") as ThemePreference | null;
+    const urlTheme = migrateThemeId(params.get("theme"));
+    const savedTheme = migrateThemeId(window.localStorage.getItem(STORAGE_THEME_KEY));
     const urlWeather = params.get("weather") as WeatherCondition | null;
 
-    const savedTheme = window.localStorage.getItem(
-      STORAGE_THEME_KEY
-    ) as ThemePreference | null;
-    if (urlTheme && (urlTheme === "auto" || ALL_THEMES.includes(urlTheme))) {
+    if (urlTheme) {
       themePreference = urlTheme;
-    } else if (
-      savedTheme &&
-      (savedTheme === "auto" || ALL_THEMES.includes(savedTheme))
-    ) {
+    } else if (savedTheme) {
       themePreference = savedTheme;
     }
 
@@ -149,7 +148,7 @@ function initClientSnapshot(): ClientStoreSnapshot {
       weatherEnabled = true;
     }
   } catch {
-    // Ignore storage/URL access errors
+    // Ignore storage/URL errors
   }
 
   clientState = {
@@ -227,12 +226,15 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
 
     const interval = window.setInterval(syncHour, 60_000);
     const motionMq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const schemeMq = window.matchMedia?.("(prefers-color-scheme: dark)");
     motionMq?.addEventListener?.("change", syncCaps);
+    schemeMq?.addEventListener?.("change", syncCaps);
     window.addEventListener("resize", syncCaps, { passive: true });
 
     return () => {
       window.clearInterval(interval);
       motionMq?.removeEventListener?.("change", syncCaps);
+      schemeMq?.removeEventListener?.("change", syncCaps);
       window.removeEventListener("resize", syncCaps);
     };
   }, []);
@@ -274,11 +276,7 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
     updateClientState((prev) => ({ ...prev, themePreference: pref }));
     if (persist) {
       try {
-        if (pref === "auto") {
-          window.localStorage.removeItem(STORAGE_THEME_KEY);
-        } else {
-          window.localStorage.setItem(STORAGE_THEME_KEY, pref);
-        }
+        window.localStorage.setItem(STORAGE_THEME_KEY, pref);
       } catch {
         // Ignore storage failures
       }
@@ -333,7 +331,7 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
 
   const resetAutoAtmosphere = useCallback(() => {
     try {
-      window.localStorage.removeItem(STORAGE_THEME_KEY);
+      window.localStorage.setItem(STORAGE_THEME_KEY, "auto");
       window.localStorage.removeItem(STORAGE_QUALITY_KEY);
       window.localStorage.removeItem(STORAGE_WEATHER_KEY);
     } catch {

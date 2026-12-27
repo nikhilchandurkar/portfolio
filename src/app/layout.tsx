@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
 import { profile } from "@/content/profile";
@@ -27,9 +27,9 @@ const geistMono = Geist_Mono({
   display: "swap"
 });
 
-const instrumentSerif = Instrument_Serif({
+const frauncesSerif = Fraunces({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap"
@@ -70,24 +70,27 @@ export const metadata: Metadata = {
   }
 };
 
-// Reads shared ?theme= URL parameter, localStorage preference, or defaults to Cosmos with effects off
+// Reads shared ?theme= URL parameter, localStorage preference, migrates legacy theme IDs, or defaults to Swiss Grid
 const THEME_BOOTSTRAP_SCRIPT = `
 (function() {
   try {
-    var allowed = ['night','morning','day','evening','amber','emerald','matcha','coral','violet','forest','graphite','blueprint','dusk','sandstone','deepsea','ink'];
-    var urlTheme = new URLSearchParams(window.location.search).get('theme');
-    var pref = localStorage.getItem('gel-portfolio-theme-pref');
-    var band = (urlTheme && allowed.indexOf(urlTheme) !== -1) ? urlTheme : pref;
-    if (!band) {
-      band = 'night';
-    } else if (band === 'auto' || allowed.indexOf(band) === -1) {
-      var h = new Date().getHours();
-      band = (h >= 5 && h <= 10) ? 'morning'
-        : (h >= 11 && h <= 16) ? 'day'
-        : (h >= 17 && h <= 20) ? 'evening'
-        : 'night';
+    var allowed = ['swiss-grid','night-transit','newsprint','ultramarine','industrial','bauhaus','soft-studio','copper','monospace-doc','mountain-lodge'];
+    var legacyDark = ['night','forest','graphite','blueprint','dusk','deepsea','obsidian','nordic','oxblood'];
+    var legacyLight = ['morning','day','evening','amber','emerald','matcha','coral','violet','sandstone','ink','paper'];
+    function resolveBand(v) {
+      if (!v) return null;
+      if (v === 'auto' || v === 'system') {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return dark ? 'night-transit' : 'swiss-grid';
+      }
+      if (allowed.indexOf(v) !== -1) return v;
+      if (legacyDark.indexOf(v) !== -1) return 'night-transit';
+      if (legacyLight.indexOf(v) !== -1) return 'swiss-grid';
+      return null;
     }
-    document.documentElement.dataset.theme = band;
+    var urlTheme = resolveBand(new URLSearchParams(window.location.search).get('theme'));
+    var pref = resolveBand(localStorage.getItem('gel-portfolio-theme-pref'));
+    document.documentElement.dataset.theme = urlTheme || pref || 'swiss-grid';
   } catch (e) {}
 })();
 `;
@@ -101,7 +104,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistDisplay.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistDisplay.variable} ${geistMono.variable} ${frauncesSerif.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
