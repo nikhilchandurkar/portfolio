@@ -763,11 +763,72 @@ export function ProjectPreviewFrame({
     );
   }
 
-  // 5. Oroshine Healthcare: Clean Slot Scheduler & Redis/Calendar API Card
+  // 5. Asha Infinity Global: Import & Export Corporate Web + SEO Preview
+  if (project.id === "asha-infinity-global") {
+    return (
+      <div
+        aria-label="Asha Infinity Global import and export website preview"
+        className="gel-surface"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          padding: tall ? "1.35rem" : "1.1rem",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          gap: "0.75rem",
+          minHeight: tall ? "250px" : "255px",
+          background: "radial-gradient(circle at 90% 10%, var(--accent-soft), transparent 55%)"
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+          <span className="font-mono" style={{ fontSize: "0.72rem", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "0.35rem", color: "var(--accent)" }}>
+            <Globe size={13} aria-hidden="true" />
+            ashainfinityglobal.com
+          </span>
+          <span className="gel-chip" style={{ fontSize: "0.68rem", color: "#34d399" }}>
+            <ShieldCheck size={11} aria-hidden="true" /> SSL &amp; SEO Live
+          </span>
+        </div>
+
+        <div
+          style={{
+            padding: "0.85rem",
+            borderRadius: "16px",
+            border: "1px solid var(--border)",
+            background: "color-mix(in srgb, var(--surface-raised) 90%, transparent)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.45rem"
+          }}
+        >
+          <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>
+            Connecting Indian Products with Global Markets
+          </div>
+          <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", lineHeight: 1.45 }}>
+            Global trading, export &amp; import house based in Nagpur, India.
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem", marginTop: "0.2rem" }}>
+            {["Agri Produce", "Food & FMCG", "Electrical Equipment", "Utility Hardware"].map((cat) => (
+              <span key={cat} className="gel-chip font-mono" style={{ fontSize: "0.68rem" }}>
+                {cat}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
+          Custom Domain DNS · HTTPS · OpenGraph &amp; Search Indexing
+        </div>
+      </div>
+    );
+  }
+
+  // 6. Oroshine Dental Clinic: Clean Static Site & Email Inquiry Preview
   const slot = OROSHINE_SLOTS[slotIdx] ?? OROSHINE_SLOTS[0];
   return (
     <div
-      aria-label="Interactive clinic slot scheduling preview"
+      aria-label="Interactive clinic inquiry preview"
       className="gel-surface"
       style={{
         position: "relative",
@@ -783,10 +844,10 @@ export function ProjectPreviewFrame({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
         <span className="font-mono" style={{ fontSize: "0.72rem", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "0.35rem", color: "var(--accent)" }}>
           <Calendar size={13} aria-hidden="true" />
-          POST /api/appointments/book
+          oroshine-dental.pages.dev
         </span>
-        <span className="gel-chip" style={{ fontSize: "0.68rem", color: "#16a34a" }}>
-          <Sparkles size={11} aria-hidden="true" /> Calendar Sync
+        <span className="gel-chip" style={{ fontSize: "0.68rem", color: "#34d399" }}>
+          <Sparkles size={11} aria-hidden="true" /> Email Inquiry
         </span>
       </div>
 
@@ -825,11 +886,11 @@ export function ProjectPreviewFrame({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", fontSize: "0.76rem", fontWeight: 600 }}>
-          <CheckCircle2 size={14} style={{ color: "#16a34a" }} aria-hidden="true" />
-          Slot reserved · {slot.time} ({slot.doctor})
+          <CheckCircle2 size={14} style={{ color: "#34d399" }} aria-hidden="true" />
+          Appointment request sent · {slot.time} ({slot.doctor})
         </div>
         <pre className="font-mono" style={{ margin: 0, fontSize: "0.7rem", color: "var(--text-secondary)", whiteSpace: "pre-wrap", wordBreak: "break-word", lineHeight: 1.4 }}>
-          {`{\n  "status": "confirmed",\n  "calendar": "synced",\n  "redis_limit": "ok"\n}`}
+          {`{\n  "status": "sent",\n  "channel": "cloudflare_email_fn",\n  "clinic": "OroShine Dental Care"\n}`}
         </pre>
       </div>
     </div>

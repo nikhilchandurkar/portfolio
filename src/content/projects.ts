@@ -202,34 +202,36 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "asha-infinity-global",
-    title: "Asha Infinity Global — Corporate Web & SEO",
-    tagline: "Freelance production website with custom domain configuration, SSL & technical SEO setup.",
+    title: "Asha Infinity Global — Import & Export Trade Platform",
+    tagline: "Global trading, export & import website from India with custom domain DNS/SSL & technical SEO setup.",
     category: ["Freelance & Web"],
     summary:
-      "End-to-end freelance corporate web presence for Asha Infinity Global, including production deployment, custom domain DNS/SSL configuration, and technical SEO setup.",
+      "Production corporate website for Asha Infinity Global — a Nagpur-based import and export house supplying agricultural produce, food products, FMCG, electrical equipment, and utility infrastructure hardware worldwide.",
     context:
-      "Client needed a live, search-indexable corporate website with custom domain routing and clean SEO metadata.",
-    role: "Freelance Web Developer — handled full deployment, custom domain DNS/SSL setup, and technical SEO.",
+      "Export-import trading house needed a credible global web presence, custom domain routing, SSL security, and search-engine indexing across international markets.",
+    role: "Freelance Web Developer — built the responsive product & trade showcase, configured custom domain DNS/SSL, and set up technical SEO.",
     constraints: [
-      "Production domain routing, HTTPS configuration, and search-engine indexing readiness."
+      "Clear categorization across diverse export verticals (Agri, Food, FMCG, Electrical & Utility Hardware).",
+      "Fast global loading, custom domain HTTPS, and search-indexable metadata."
     ],
     approach:
-      "Deployed the production site, configured custom domain DNS/SSL records, and implemented structured SEO meta tags and indexing setup.",
+      "Built and deployed a responsive trade showcase covering all export categories, configured production DNS/SSL, and implemented structured SEO meta tags and OpenGraph.",
     technicalHighlights: [
-      "Full production deployment with custom domain DNS & SSL configuration.",
-      "Technical SEO setup (structured meta tags, OpenGraph, sitemap/indexing).",
-      "Fast, responsive layout verified across desktop and mobile."
+      "Multi-vertical export showcase: Agricultural produce, FMCG, food products, electrical & utility hardware.",
+      "Full production deployment with custom domain DNS & SSL certificate configuration.",
+      "Technical SEO setup (structured meta tags, OpenGraph, sitemap & search indexing)."
     ],
     engineeringDecisions: [
-      "Prioritized clean semantic markup and fast initial load for stronger search indexing."
+      "Kept the site fast and static-friendly with clean semantic headings for strong international search indexing."
     ],
     stack: ["Web", "DNS / SSL", "Technical SEO", "Production Deploy"],
     outcomes: [
-      "Live corporate website serving at ashainfinityglobal.com with domain and SEO active."
+      "Live at ashainfinityglobal.com connecting Indian products with global markets."
     ],
     visibility: "public",
     ownershipLabel: "Freelance Client Work • Live & SEO",
     links: {
+      repository: "https://github.com/nikhilchandurkar/import-export-aditya",
       demo: "https://www.ashainfinityglobal.com/"
     },
     featured: true
