@@ -10,23 +10,23 @@ import { AnimatedScoreCounter } from "./AnimatedScoreCounter";
 const IMPACT_METRICS = [
   {
     value: "161+",
-    label: "Production APIs",
-    methodology: "161 documented endpoints across 33 Django URL modules covering KYC, MCA/GST, Litigation/BGV, Credit Bureau, and async analyzers."
-  },
-  {
-    value: "13,801",
-    label: "Transactions reconciled",
-    methodology: "Benchmark across 18 multi-bank & password-protected PDF statements processed by the in-house Bank Statement Analyzer with 100% balance reconciliation."
+    label: "Gateway APIs",
+    methodology: "Modular Django/DRF endpoints unifying multiple external verification & data providers behind one canonical contract."
   },
   {
     value: "20–40%",
     label: "Vendor cost reduction",
-    methodology: "Achieved by caching verification responses keyed on primary identifiers and serving repeat lookups from the database instead of re-calling external providers."
+    methodology: "Achieved by caching verification responses keyed on primary identifiers and serving repeat lookups from the database."
   },
   {
-    value: "33",
-    label: "Django modules",
-    methodology: "Modular service architecture supporting 3–7 banks per shared API with isolated per-bank billing, trace logging, and UAT/Prod environment switching."
+    value: "3–7",
+    label: "Client apps per API",
+    methodology: "Multi-tenant header routing allowing multiple client applications to share one gateway with isolated usage & billing."
+  },
+  {
+    value: "6",
+    label: "Public & client builds",
+    methodology: "Open-source real-time messaging, ML inference APIs, and live freelance web deployments on Cloudflare and Vercel."
   }
 ];
 

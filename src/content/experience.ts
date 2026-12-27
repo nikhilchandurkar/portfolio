@@ -2,32 +2,24 @@ import type { ExperienceItem } from "./types";
 
 export const experienceItems: ExperienceItem[] = [
   {
-    id: "kalolytic-backend",
+    id: "startup-backend",
     role: "Associate Backend Engineer",
-    organization: "Kalolytic Solution Pvt. Ltd.",
+    organization: "Fintech Startup (Confidential)",
     location: "Pune, Maharashtra",
     period: "Feb 2026 – Present",
     type: "full-time",
     confidentialityNote:
-      "Bank client identities, vendor brands, internal repos, and proprietary rules remain confidential.",
+      "Employer name, client identities, internal repos, and proprietary workflows are kept private.",
     summary:
-      "Engineering a 161+ API financial data gateway (33 Django modules), in-house 30-sheet Bank Statement Analyzer pipelines, and SQL-based Early Warning System rules.",
+      "Building a centralized multi-vendor API gateway connecting multiple client applications to external verification and data providers.",
     workstreams: [
       {
-        title: "Central Financial Data & KYC API Gateway (Data Marketplace)",
+        title: "Multi-Vendor API Gateway",
         stack: ["Python", "Django", "DRF", "MySQL", "Docker", "JWT", "AES"],
         bullets: [
-          "Built 161+ REST APIs across 33 modules (KYC, MCA/GST/EPF, AML/PEP, Litigation & BGV with PDF/Excel reports, Credit Bureau, OCR masking, eSign, and async analyzers).",
-          "Architected multi-tenant client/bank header routing with automatic vendor failover and DB response caching, cutting external API spend by 20–40%.",
-          "Built isolated billing across 3–7 banks per API, centralized error logging, automated weekly usage email reports, and a unified Dev/UAT/Prod testing platform."
-        ]
-      },
-      {
-        title: "Working Capital, In-House BSA & Risk Intelligence",
-        stack: ["Python", "Django", "DRF", "Celery", "Redis", "PostgreSQL", "SQL"],
-        bullets: [
-          "Built an in-house Bank Statement Analyzer (BSA), balance sheet, and P&L OCR pipeline generating 30-sheet Excel + JSON analytics—achieving 100% balance reconciliation across 18 benchmark PDFs (13,801 transactions).",
-          "Integrated Celery async workers and Redis caching for fast report retrieval, and authored SQL SELECT/INSERT queries for 3–4 Early Warning System (EWS) risk rules."
+          "Built 161+ REST APIs in Django/DRF connecting multiple client apps through one unified multi-vendor routing layer.",
+          "Implemented automatic provider failover, reference-ID retries, and primary-identifier caching to cut external API spend by 20–40%.",
+          "Built per-client and per-vendor billing tracking, centralized error logging, and a unified Dev/UAT/Prod testing platform."
         ]
       }
     ]

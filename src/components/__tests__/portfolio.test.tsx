@@ -112,7 +112,7 @@ describe("Portfolio UI sections", () => {
     fireEvent.click(eduBtn);
     expect(eduBtn.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText(/Priyadarshini College of Engineering/i)).toBeTruthy();
-    expect(screen.queryByText(/Kalolytic Solution Pvt\. Ltd\./i)).toBeNull();
+    expect(screen.queryByText(/Fintech Startup/i)).toBeNull();
   });
 
   it("focuses a stack row and triggers live request trace in SkillsSection without Next.js false claims", () => {
