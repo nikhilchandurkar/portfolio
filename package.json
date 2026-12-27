@@ -1,0 +1,35 @@
+{
+  "name": "nikhil-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Living gel-inspired Python backend developer portfolio for Nikhil Chandurkar",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="gelFavGrad" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#DBEAFE" />
+      <stop offset="55%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </radialGradient>
+  </defs>
+  <path
+    d="M33 6C46.5 6 57.5 15.2 58 28.8C58.5 42.4 49.4 56 34.8 57.6C20.2 59.2 6.8 49.5 6 35C5.2 20.5 19.5 6 33 6Z"
+    fill="url(#gelFavGrad)"
+    stroke="#FFFFFF"
+    stroke-opacity="0.75"
+    stroke-width="2"
+  />
+  <ellipse cx="22.5" cy="18" rx="8.2" ry="4" transform="rotate(-24 22.5 18)" fill="#FFFFFF" fill-opacity="0.7" />
+  <rect x="23" y="29" width="4.5" height="8" rx="2.25" fill="#09090B" />
+  <rect x="36.5" y="29" width="4.5" height="8" rx="2.25" fill="#09090B" />
+</svg>
