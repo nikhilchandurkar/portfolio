@@ -2,21 +2,21 @@ import type { ProfileContent } from "./types";
 
 /**
  * Primary profile and contact configuration.
- * All claims reflect verified resume, production experience, and public repos.
+ * Focuses on verified engineering domains without speculative or ATS-style counters.
  */
 export const profile: ProfileContent = {
   displayName: "Nikhil Chandurkar",
   shortName: "Nikhil",
   avatarUrl: "/nikhil-avatar.webp",
-  role: "Backend & Systems Engineer",
-  headline: "Engineering calm, reliable systems.",
+  role: "Python Backend Developer",
+  headline: "I build Django APIs and tools that show what happens after a request is sent.",
   subheadline:
-    "Nikhil Chandurkar — Python & Django engineer crafting financial APIs, document pipelines & real-time web apps.",
+    "Nikhil Chandurkar — Python backend developer in Pune building Django APIs, real-time systems, and cost-attribution tools.",
   githubBio:
     "Systems feel simple on the surface only when retries, caching, indexes, and failure modes are handled properly underneath.",
   summary: [
-    "Backend & Systems Engineer building high-reliability financial gateways, automated document analyzers, and real-time WebSocket apps.",
-    "Focused on clean API design, predictable performance under load, and shipping production web products."
+    "Backend & Systems Engineer building high-reliability banking and KYC API gateways, financial statement pipelines, and real-time WebSocket applications.",
+    "Focused on clean API contracts, predictable performance under load, and shipping production web software."
   ],
   location: "Pune, India",
   email: "nikhilchandurkar24@gmail.com",
@@ -24,33 +24,33 @@ export const profile: ProfileContent = {
   availability: {
     openToWork: true,
     openToFreelance: true,
-    badgeText: "Open to Backend Roles & Select Builds",
+    badgeText: "Available for Backend Roles & Select Builds",
     engagementTypes: [
       "Python / Django Backends",
-      "Fintech & Data Pipelines",
+      "Banking & Verification APIs",
       "Real-Time Web Systems"
     ]
   },
   highlights: [
     {
-      value: "161+",
-      label: "Banking APIs",
-      context: "KYC, credit & verification gateways"
+      value: "Banking APIs",
+      label: "KYC, credit & compliance gateways",
+      context: "Multi-provider routing, failover & canonical schemas"
     },
     {
-      value: "100%",
-      label: "Statement Accuracy",
-      context: "Automated PDF-to-Excel financial parsing"
+      value: "Data Pipelines",
+      label: "Statement OCR & risk workflows",
+      context: "Async Celery workers, Redis & structured Excel/JSON"
     },
     {
-      value: "20–40%",
-      label: "Lower API Spend",
-      context: "Smart caching & multi-provider failover"
+      value: "ChitChat WS",
+      label: "Open-source real-time messaging",
+      context: "Django Channels, MySQL outbox & Redis Streams"
     },
     {
-      value: "6",
-      label: "Shipped Products",
-      context: "Real-time chat, fintech & client web"
+      value: "Client Web",
+      label: "Live production deployments",
+      context: "AWS, Cloudflare Pages & Vercel web builds"
     }
   ],
   links: {

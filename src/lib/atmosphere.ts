@@ -1,14 +1,20 @@
 export type TimeBand =
+  | "night"
   | "morning"
   | "day"
   | "evening"
-  | "night"
   | "amber"
   | "emerald"
   | "matcha"
   | "coral"
   | "violet"
-  | "forest";
+  | "forest"
+  | "graphite"
+  | "blueprint"
+  | "dusk"
+  | "sandstone"
+  | "deepsea"
+  | "ink";
 
 export type ThemePreference = "auto" | TimeBand;
 
@@ -32,10 +38,15 @@ export interface TimeBandConfig {
   windowLabel: string;
   isDark: boolean;
   swatch: string;
+  bgHex: string;
+  surfaceHex: string;
+  textHex: string;
+  materialLabel: string;
   tagline: string;
 }
 
 export const ALL_THEMES: TimeBand[] = [
+  "night",
   "morning",
   "day",
   "evening",
@@ -44,8 +55,13 @@ export const ALL_THEMES: TimeBand[] = [
   "matcha",
   "coral",
   "violet",
-  "night",
-  "forest"
+  "forest",
+  "graphite",
+  "blueprint",
+  "dusk",
+  "sandstone",
+  "deepsea",
+  "ink"
 ];
 
 export const TIME_BANDS: Record<TimeBand, TimeBandConfig> = {
@@ -54,80 +70,192 @@ export const TIME_BANDS: Record<TimeBand, TimeBandConfig> = {
     label: "Cosmos",
     windowLabel: "21:00 – 04:59",
     isDark: true,
-    swatch: "#38bdf8",
-    tagline: "Midnight cosmos, starlight & rose-cyan"
-  },
-  forest: {
-    id: "forest",
-    label: "Matrix",
-    windowLabel: "Preset",
-    isDark: true,
-    swatch: "#34d399",
-    tagline: "Obsidian pine terminal & neon jade"
+    swatch: "#69D9FF",
+    bgHex: "#080B14",
+    surfaceHex: "#111827",
+    textHex: "#F3F7FF",
+    materialLabel: "Cosmic glass",
+    tagline: "Blue glass loop, rose reflection and orbital dots"
   },
   morning: {
     id: "morning",
     label: "Glacier",
     windowLabel: "05:00 – 10:59",
     isDark: false,
-    swatch: "#0f766e",
-    tagline: "Crisp mineral teal & morning frost"
+    swatch: "#006B78",
+    bgHex: "#EFF8FA",
+    surfaceHex: "#FFFFFF",
+    textHex: "#102E39",
+    materialLabel: "Frosted crystal",
+    tagline: "Frosted facets and thin contour paths"
   },
   day: {
     id: "day",
     label: "Cobalt",
     windowLabel: "11:00 – 16:59",
     isDark: false,
-    swatch: "#1d4ed8",
-    tagline: "Architectural alabaster & electric cobalt"
+    swatch: "#214ADB",
+    bgHex: "#F5F7FF",
+    surfaceHex: "#FFFFFF",
+    textHex: "#101D3B",
+    materialLabel: "Blue acrylic",
+    tagline: "Blue acrylic and precise drafting marks"
   },
   evening: {
     id: "evening",
     label: "Orange",
     windowLabel: "17:00 – 20:59",
     isDark: false,
-    swatch: "#c2410c",
-    tagline: "Burnt ember dusk & stone paper"
+    swatch: "#A83B0B",
+    bgHex: "#FFF4EA",
+    surfaceHex: "#FFFCF8",
+    textHex: "#352018",
+    materialLabel: "Brushed copper",
+    tagline: "Brushed copper and bold chapter numerals"
   },
   amber: {
     id: "amber",
     label: "Solar",
     windowLabel: "Preset",
     isDark: false,
-    swatch: "#b45309",
-    tagline: "Warm honey amber & crisp charcoal"
+    swatch: "#805000",
+    bgHex: "#FFFAE5",
+    surfaceHex: "#FFFDF7",
+    textHex: "#2E250F",
+    materialLabel: "Amber lens",
+    tagline: "Amber lens, crescent shadows and circular junctions"
   },
   emerald: {
     id: "emerald",
     label: "Emerald",
     windowLabel: "Preset",
     isDark: false,
-    swatch: "#047857",
-    tagline: "Botanical jade stone & ink contrast"
+    swatch: "#00664C",
+    bgHex: "#ECF7F2",
+    surfaceHex: "#FFFFFF",
+    textHex: "#0D3027",
+    materialLabel: "Polished jade",
+    tagline: "Polished jade and branching veins"
   },
   matcha: {
     id: "matcha",
     label: "Matcha",
     windowLabel: "Preset",
     isDark: false,
-    swatch: "#4d7c0f",
-    tagline: "Organic sage parchment & deep moss"
+    swatch: "#456128",
+    bgHex: "#F3F4E8",
+    surfaceHex: "#FCFCF5",
+    textHex: "#27331F",
+    materialLabel: "Sage ceramic",
+    tagline: "Sage ceramic and soft paper separators"
   },
   coral: {
     id: "coral",
     label: "Sakura",
     windowLabel: "Preset",
     isDark: false,
-    swatch: "#be123c",
-    tagline: "Blush mineral paper & crimson ink"
+    swatch: "#A41D50",
+    bgHex: "#FFF4F6",
+    surfaceHex: "#FFFCFD",
+    textHex: "#391D2B",
+    materialLabel: "Rose quartz",
+    tagline: "Rose quartz with single petal markers"
   },
   violet: {
     id: "violet",
     label: "Indigo",
     windowLabel: "Preset",
     isDark: false,
-    swatch: "#6d28d9",
-    tagline: "Archival violet silk & razor indigo"
+    swatch: "#5534B8",
+    bgHex: "#F5F3FF",
+    surfaceHex: "#FFFFFF",
+    textHex: "#241C43",
+    materialLabel: "Violet glass",
+    tagline: "Layered violet glass and wave contours"
+  },
+  forest: {
+    id: "forest",
+    label: "Matrix",
+    windowLabel: "Preset",
+    isDark: true,
+    swatch: "#6EF5AB",
+    bgHex: "#07110F",
+    surfaceHex: "#10211C",
+    textHex: "#E2FAEF",
+    materialLabel: "Etched glass",
+    tagline: "Etched black glass and stepped traces"
+  },
+  graphite: {
+    id: "graphite",
+    label: "Graphite",
+    windowLabel: "Preset",
+    isDark: true,
+    swatch: "#E5E5E5",
+    bgHex: "#121212",
+    surfaceHex: "#202020",
+    textHex: "#F5F5F5",
+    materialLabel: "Brushed aluminium",
+    tagline: "Brushed aluminium and engraved ticks"
+  },
+  blueprint: {
+    id: "blueprint",
+    label: "Blueprint",
+    windowLabel: "Preset",
+    isDark: true,
+    swatch: "#87CEFF",
+    bgHex: "#071C39",
+    surfaceHex: "#102C51",
+    textHex: "#F1F7FF",
+    materialLabel: "Hollow wireframe",
+    tagline: "Hollow wireframe, faint grid and dimension arrows"
+  },
+  dusk: {
+    id: "dusk",
+    label: "Dusk",
+    windowLabel: "Preset",
+    isDark: true,
+    swatch: "#FFAD89",
+    bgHex: "#21142B",
+    surfaceHex: "#32203E",
+    textHex: "#FFF4FC",
+    materialLabel: "Plum glass",
+    tagline: "Plum glass, peach edge light and sweeping arcs"
+  },
+  sandstone: {
+    id: "sandstone",
+    label: "Sandstone",
+    windowLabel: "Preset",
+    isDark: false,
+    swatch: "#804222",
+    bgHex: "#FAF3E7",
+    surfaceHex: "#FFFDF8",
+    textHex: "#32281E",
+    materialLabel: "Carved stone",
+    tagline: "Carved stone, fine grain and stamped numbers"
+  },
+  deepsea: {
+    id: "deepsea",
+    label: "Deep Sea",
+    windowLabel: "Preset",
+    isDark: true,
+    swatch: "#60E9D9",
+    bgHex: "#031F29",
+    surfaceHex: "#0D323E",
+    textHex: "#E8FFFF",
+    materialLabel: "Turquoise refraction",
+    tagline: "Turquoise refraction and gently curved depth lines"
+  },
+  ink: {
+    id: "ink",
+    label: "Ink",
+    windowLabel: "Preset",
+    isDark: false,
+    swatch: "#191919",
+    bgHex: "#FCFCFA",
+    surfaceHex: "#FFFFFF",
+    textHex: "#151515",
+    materialLabel: "Black ink outline",
+    tagline: "Black ink outline, editorial serif titles and ruled margins"
   }
 };
 
@@ -144,7 +272,7 @@ export const WEATHER_LABELS: Record<WeatherCondition, string> = {
   fog: "Silver Fog",
   sakura: "Sakura Petals",
   aurora: "Aurora Stars",
-  unknown: "Neutral"
+  unknown: "Off"
 };
 
 export function getTimeBandForHour(hour: number): TimeBand {

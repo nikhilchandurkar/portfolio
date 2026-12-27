@@ -12,7 +12,7 @@ import { mapWmoCodeToWeather } from "../weather";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
-describe("atmosphere time-band mapping", () => {
+describe("atmosphere time-band & 16-theme mapping", () => {
   it("maps local hours to morning, day, evening, and night", () => {
     expect(getTimeBandForHour(6)).toBe("morning");
     expect(getTimeBandForHour(10)).toBe("morning");
@@ -22,6 +22,22 @@ describe("atmosphere time-band mapping", () => {
     expect(getTimeBandForHour(20)).toBe("evening");
     expect(getTimeBandForHour(21)).toBe("night");
     expect(getTimeBandForHour(3)).toBe("night");
+  });
+
+  it("includes all 16 themes with verified Cosmos, Graphite, Blueprint, Dusk, Sandstone, Deep Sea, and Ink palettes", () => {
+    expect(ALL_THEMES).toHaveLength(16);
+    expect(TIME_BANDS.night.bgHex).toBe("#080B14");
+    expect(TIME_BANDS.night.swatch).toBe("#69D9FF");
+    expect(TIME_BANDS.graphite.bgHex).toBe("#121212");
+    expect(TIME_BANDS.blueprint.bgHex).toBe("#071C39");
+    expect(TIME_BANDS.dusk.bgHex).toBe("#21142B");
+    expect(TIME_BANDS.sandstone.bgHex).toBe("#FAF3E7");
+    expect(TIME_BANDS.deepsea.bgHex).toBe("#031F29");
+    expect(TIME_BANDS.ink.bgHex).toBe("#FCFCFA");
+    expect(isDarkTheme("amber")).toBe(false);
+    expect(isDarkTheme("forest")).toBe(true);
+    expect(isDarkTheme("blueprint")).toBe(true);
+    expect(isDarkTheme("ink")).toBe(false);
   });
 
   it("lets manual override take precedence over auto time band", () => {
@@ -38,23 +54,6 @@ describe("atmosphere time-band mapping", () => {
     });
     expect(state.timeBand).toBe("morning");
     expect(state.weather).toBe("unknown");
-
-    const amberState = composeAtmosphereState({
-      hour: 23,
-      themePreference: "amber",
-      weatherEnabled: true,
-      weatherOverride: "sakura",
-      liveWeather: "clear",
-      weatherCity: null,
-      temperatureC: null,
-      qualityPreference: "auto",
-      signals: { prefersReducedMotion: false }
-    });
-    expect(amberState.timeBand).toBe("amber");
-    expect(isDarkTheme("amber")).toBe(false);
-    expect(isDarkTheme("forest")).toBe(true);
-    expect(ALL_THEMES.length).toBeGreaterThanOrEqual(10);
-    expect(TIME_BANDS.matcha.label).toMatch(/Matcha/i);
   });
 
   it("composes weather state only when weather is enabled", () => {
@@ -128,19 +127,11 @@ describe("atmosphere time-band mapping", () => {
 });
 
 describe("portfolio content integrity", () => {
-  it("contains verified profile details without unresolved TODO placeholders", () => {
+  it("contains verified profile details and independent personal projects only", () => {
     expect(profile.displayName).toBe("Nikhil Chandurkar");
     expect(profile.email).toContain("@");
     expect(JSON.stringify(profile)).not.toContain("TODO");
     expect(JSON.stringify(projects)).not.toContain("TODO");
-  });
-
-  it("keeps any sanitized projects and employer experience properly confidential", () => {
-    const sanitized = projects.filter((p) => p.visibility === "sanitized");
-    for (const item of sanitized) {
-      expect(item.confidentialityNote).toBeTruthy();
-      expect(item.links.repository).toBeUndefined();
-    }
-    expect(sanitized.length).toBeGreaterThanOrEqual(0);
+    expect(projects.every((p) => p.visibility === "public")).toBe(true);
   });
 });

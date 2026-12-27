@@ -17,7 +17,6 @@ import {
   type ThemePreference,
   type WeatherCondition
 } from "@/lib/atmosphere";
-import { fetchCityWeather, getCoarseCityFromTimeZone } from "@/lib/weather";
 
 const STORAGE_THEME_KEY = "gel-portfolio-theme-pref";
 const STORAGE_QUALITY_KEY = "gel-portfolio-quality-pref";
@@ -25,7 +24,6 @@ const STORAGE_WEATHER_KEY = "gel-portfolio-weather-pref";
 
 interface StoredWeatherPref {
   enabled: boolean;
-  city: string;
   override: WeatherCondition | null;
 }
 
@@ -47,9 +45,9 @@ export const SERVER_SNAPSHOT: ClientStoreSnapshot = {
   hour: 14,
   themePreference: "night",
   qualityPreference: "auto",
-  weatherEnabled: true,
-  weatherOverride: "clear",
-  liveWeather: "clear",
+  weatherEnabled: false,
+  weatherOverride: null,
+  liveWeather: "unknown",
   weatherCity: null,
   temperatureC: null,
   weatherLoading: false,
@@ -102,9 +100,8 @@ function initClientSnapshot(): ClientStoreSnapshot {
 
   let themePreference: ThemePreference = "night";
   let qualityPreference: QualityPreference = "auto";
-  let weatherEnabled = true;
-  let weatherOverride: WeatherCondition | null = "clear";
-  let weatherCity: string | null = getCoarseCityFromTimeZone();
+  let weatherEnabled = false;
+  let weatherOverride: WeatherCondition | null = null;
 
   try {
     const params = new URLSearchParams(window.location.search);
@@ -142,9 +139,6 @@ function initClientSnapshot(): ClientStoreSnapshot {
       if ("override" in parsed) {
         weatherOverride = parsed.override ?? null;
       }
-      if (parsed.city) {
-        weatherCity = parsed.city;
-      }
     }
 
     if (
@@ -164,28 +158,13 @@ function initClientSnapshot(): ClientStoreSnapshot {
     qualityPreference,
     weatherEnabled,
     weatherOverride,
-    liveWeather: "clear",
-    weatherCity,
+    liveWeather: "unknown",
+    weatherCity: null,
     temperatureC: null,
     weatherLoading: false,
     weatherError: null,
     signals: detectCapabilities()
   };
-
-  // Non-blocking background sync with real-time coarse weather (no geolocation prompt)
-  if (weatherEnabled && !weatherOverride && weatherCity) {
-    void fetchCityWeather(weatherCity).then((res) => {
-      if (res && clientState) {
-        clientState = {
-          ...clientState,
-          liveWeather: res.condition === "unknown" ? "clear" : res.condition,
-          temperatureC: res.temperatureC,
-          weatherCity: res.cityLabel
-        };
-        emitChange();
-      }
-    });
-  }
 
   return clientState;
 }
@@ -216,13 +195,10 @@ function updateClientState(
 
 interface AtmosphereContextValue {
   atmosphere: AtmosphereState;
-  setThemePreference: (pref: ThemePreference) => void;
+  setThemePreference: (pref: ThemePreference, persist?: boolean) => void;
   setQualityPreference: (pref: QualityPreference) => void;
   setWeatherEnabled: (enabled: boolean) => void;
-  setWeatherOverride: (condition: WeatherCondition | null) => void;
-  applyWeatherCity: (city: string) => Promise<boolean>;
-  weatherLoading: boolean;
-  weatherError: string | null;
+  setWeatherOverride: (condition: WeatherCondition | null, persist?: boolean) => void;
   resetAutoAtmosphere: () => void;
 }
 
@@ -294,43 +270,20 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
     }
   }, []);
 
-  const syncShareUrl = useCallback((theme: ThemePreference, weather: WeatherCondition | null) => {
-    try {
-      const url = new URL(window.location.href);
-      if (theme && theme !== "auto") {
-        url.searchParams.set("theme", theme);
-      } else {
-        url.searchParams.delete("theme");
+  const setThemePreference = useCallback((pref: ThemePreference, persist = true) => {
+    updateClientState((prev) => ({ ...prev, themePreference: pref }));
+    if (persist) {
+      try {
+        if (pref === "auto") {
+          window.localStorage.removeItem(STORAGE_THEME_KEY);
+        } else {
+          window.localStorage.setItem(STORAGE_THEME_KEY, pref);
+        }
+      } catch {
+        // Ignore storage failures
       }
-      if (weather && weather !== "unknown") {
-        url.searchParams.set("weather", weather);
-      } else {
-        url.searchParams.delete("weather");
-      }
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch {
-      // Ignore history mutation errors in tests/sandboxes
     }
   }, []);
-
-  const setThemePreference = useCallback((pref: ThemePreference) => {
-    updateClientState((prev) => {
-      syncShareUrl(pref, prev.weatherOverride);
-      return { ...prev, themePreference: pref };
-    });
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("portfolio-atmosphere-shift"));
-    }
-    try {
-      if (pref === "auto") {
-        window.localStorage.removeItem(STORAGE_THEME_KEY);
-      } else {
-        window.localStorage.setItem(STORAGE_THEME_KEY, pref);
-      }
-    } catch {
-      // Ignore storage failures
-    }
-  }, [syncShareUrl]);
 
   const setQualityPreference = useCallback((pref: QualityPreference) => {
     updateClientState((prev) => ({ ...prev, qualityPreference: pref }));
@@ -350,88 +303,35 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
       updateClientState((prev) => {
         persistWeatherPref({
           enabled,
-          city: prev.weatherCity ?? "",
           override: prev.weatherOverride
         });
-        return { ...prev, weatherEnabled: enabled, weatherError: null };
+        return { ...prev, weatherEnabled: enabled };
       });
     },
     [persistWeatherPref]
   );
 
   const setWeatherOverride = useCallback(
-    (condition: WeatherCondition | null) => {
-      const enabled = condition !== "unknown";
+    (condition: WeatherCondition | null, persist = true) => {
+      const enabled = Boolean(condition && condition !== "unknown");
       updateClientState((prev) => {
-        persistWeatherPref({
-          enabled,
-          city: prev.weatherCity ?? "",
-          override: condition
-        });
-        syncShareUrl(prev.themePreference, condition);
+        if (persist) {
+          persistWeatherPref({
+            enabled,
+            override: condition
+          });
+        }
         return {
           ...prev,
           weatherOverride: condition,
-          weatherEnabled: enabled,
-          weatherError: null
+          weatherEnabled: enabled
         };
       });
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("portfolio-atmosphere-shift"));
-      }
-    },
-    [persistWeatherPref, syncShareUrl]
-  );
-
-  const applyWeatherCity = useCallback(
-    async (city: string): Promise<boolean> => {
-      const cleaned = city.trim();
-      if (!cleaned) {
-        updateClientState((prev) => ({
-          ...prev,
-          weatherError: "Enter a city name such as Pune or Nagpur."
-        }));
-        return false;
-      }
-
-      updateClientState((prev) => ({
-        ...prev,
-        weatherLoading: true,
-        weatherError: null
-      }));
-
-      const result = await fetchCityWeather(cleaned);
-      if (!result) {
-        updateClientState((prev) => ({
-          ...prev,
-          weatherLoading: false,
-          weatherError: "Could not load weather right now."
-        }));
-        return false;
-      }
-
-      updateClientState((prev) => ({
-        ...prev,
-        weatherLoading: false,
-        weatherOverride: null,
-        weatherEnabled: true,
-        liveWeather: result.condition === "unknown" ? "clear" : result.condition,
-        temperatureC: result.temperatureC,
-        weatherCity: result.cityLabel
-      }));
-
-      persistWeatherPref({
-        enabled: true,
-        city: result.cityLabel,
-        override: null
-      });
-      return true;
     },
     [persistWeatherPref]
   );
 
   const resetAutoAtmosphere = useCallback(() => {
-    const defaultCity = getCoarseCityFromTimeZone();
     try {
       window.localStorage.removeItem(STORAGE_THEME_KEY);
       window.localStorage.removeItem(STORAGE_QUALITY_KEY);
@@ -443,24 +343,10 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
       ...prev,
       themePreference: "auto",
       qualityPreference: "auto",
-      weatherEnabled: true,
+      weatherEnabled: false,
       weatherOverride: null,
-      liveWeather: "clear",
-      weatherCity: defaultCity,
-      temperatureC: null,
-      weatherError: null
+      liveWeather: "unknown"
     }));
-    void fetchCityWeather(defaultCity).then((res) => {
-      if (res && clientState) {
-        clientState = {
-          ...clientState,
-          liveWeather: res.condition === "unknown" ? "clear" : res.condition,
-          temperatureC: res.temperatureC,
-          weatherCity: res.cityLabel
-        };
-        emitChange();
-      }
-    });
   }, []);
 
   const value = useMemo<AtmosphereContextValue>(
@@ -470,9 +356,6 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
       setQualityPreference,
       setWeatherEnabled,
       setWeatherOverride,
-      applyWeatherCity,
-      weatherLoading: snapshot.weatherLoading,
-      weatherError: snapshot.weatherError,
       resetAutoAtmosphere
     }),
     [
@@ -481,9 +364,6 @@ export function AtmosphereProvider({ children }: { children: React.ReactNode }) 
       setQualityPreference,
       setWeatherEnabled,
       setWeatherOverride,
-      applyWeatherCity,
-      snapshot.weatherLoading,
-      snapshot.weatherError,
       resetAutoAtmosphere
     ]
   );

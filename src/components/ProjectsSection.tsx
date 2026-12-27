@@ -8,6 +8,7 @@ import type { ProjectCategory } from "@/content/types";
 import { GitHubIcon } from "./BrandIcons";
 import { ProjectPreviewFrame } from "./ProjectPreviewFrame";
 import { RevealText } from "./RevealText";
+import { TechBrandIcon, matchTechIconKey } from "./TechIcons";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
@@ -153,11 +154,15 @@ export function ProjectsSection() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.38rem" }}>
-                {activeProject.stack.slice(0, 5).map((tech) => (
-                  <span key={tech} className="gel-chip" style={{ fontSize: "0.74rem" }}>
-                    {tech}
-                  </span>
-                ))}
+                {activeProject.stack.slice(0, 5).map((tech) => {
+                  const iconKey = matchTechIconKey(tech);
+                  return (
+                    <span key={tech} className="gel-chip" style={{ fontSize: "0.74rem" }}>
+                      {iconKey && <TechBrandIcon icon={iconKey} size={15} />}
+                      <span>{tech}</span>
+                    </span>
+                  );
+                })}
               </div>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem", alignItems: "center" }}>

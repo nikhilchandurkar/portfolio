@@ -75,7 +75,7 @@ const GATEWAY_MODES = [
     id: "cache",
     label: "Identifier Cache",
     hops: ["Identifier Key Lookup", "DB Response Reuse", "0 Vendor Calls"],
-    latency: "~20–40% API cost reduction",
+    latency: "DB Cache Reuse",
     outcome: "Repeated check served from database persistence without duplicate billing."
   }
 ];
@@ -340,10 +340,10 @@ export function ProjectPreviewFrame({
           >
             <span className="font-mono" style={{ fontSize: "0.71rem", fontWeight: 700, color: "var(--accent)", display: "inline-flex", alignItems: "center", gap: "0.38rem" }}>
               <ShieldCheck size={13} aria-hidden="true" />
-              GATEWAY ROUTER · 208 API ROUTES
+              GATEWAY ROUTER · MULTI-TENANT
             </span>
             <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
-              PaddleOCR ~1s/pg
+              Parallel OCR
             </span>
           </div>
 

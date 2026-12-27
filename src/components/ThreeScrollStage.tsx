@@ -586,7 +586,8 @@ export function ThreeScrollStage() {
     window.addEventListener("resize", onResize, { passive: true });
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startMs = performance.now();
+    let prevMs = startMs;
 
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
@@ -595,8 +596,10 @@ export function ThreeScrollStage() {
         refreshLayoutMetrics();
       }
 
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.elapsedTime;
+      const nowMs = performance.now();
+      const dt = Math.min((nowMs - prevMs) * 0.001, 0.05);
+      prevMs = nowMs;
+      const t = (nowMs - startMs) * 0.001;
       plasmaUniforms.uTime.value = t;
       moodTimer = Math.max(0, moodTimer - dt);
 

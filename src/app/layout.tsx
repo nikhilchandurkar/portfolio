@@ -1,35 +1,27 @@
 import type { Metadata } from "next";
-import {
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
-  JetBrains_Mono,
-  Instrument_Serif
-} from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
 import { profile } from "@/content/profile";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
-import { ShaderBackdrop } from "@/components/ShaderBackdrop";
-import { WeatherLayer } from "@/components/WeatherLayer";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
-import { CursorSpotlight } from "@/components/CursorSpotlight";
-import { AtmosphereDock } from "@/components/AtmosphereDock";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap"
 });
 
-const spaceGrotesk = Space_Grotesk({
+const geistDisplay = Geist({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap"
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap"
@@ -78,11 +70,11 @@ export const metadata: Metadata = {
   }
 };
 
-// Reads shared ?theme= URL parameter, localStorage preference, or opens in Midnight Cosmos
+// Reads shared ?theme= URL parameter, localStorage preference, or defaults to Cosmos with effects off
 const THEME_BOOTSTRAP_SCRIPT = `
 (function() {
   try {
-    var allowed = ['morning','day','evening','night','amber','emerald','matcha','coral','violet','forest'];
+    var allowed = ['night','morning','day','evening','amber','emerald','matcha','coral','violet','forest','graphite','blueprint','dusk','sandstone','deepsea','ink'];
     var urlTheme = new URLSearchParams(window.location.search).get('theme');
     var pref = localStorage.getItem('gel-portfolio-theme-pref');
     var band = (urlTheme && allowed.indexOf(urlTheme) !== -1) ? urlTheme : pref;
@@ -109,7 +101,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistDisplay.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
@@ -119,10 +111,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AtmosphereProvider>
-          <ShaderBackdrop />
-          <WeatherLayer />
-          <CursorSpotlight />
-          <AtmosphereDock />
+          <ScrollProgressBar />
           <CommandPalette />
           <div className="site-content-layer">
             <Header />

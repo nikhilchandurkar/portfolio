@@ -16,14 +16,11 @@ const CHITCHAT_STEPS = [
 /**
  * Featured Engineering Work:
  * 1. ChitChat (Public source code — #1 Priority)
- * 2. Financial Data API Gateway (Professional work · Private source — 3 local simulation scenarios)
+ * 2. Banking & Financial Data API Gateway (Professional work · Private source)
  */
 export function FeaturedWorkSection() {
-  // ChitChat message lifecycle simulation
   const [chatStep, setChatStep] = useState<number | null>(null);
   const [retryMode, setRetryMode] = useState(false);
-
-  // API Gateway 3-scenario local simulation
   const [scenario, setScenario] = useState<GatewayScenario>("normal");
 
   const runChatSimulation = (isRetry = false) => {
@@ -37,15 +34,15 @@ export function FeaturedWorkSection() {
         return;
       }
       setChatStep(step);
-    }, 360);
+    }, 320);
   };
 
   const gatewayView =
     scenario === "cache"
       ? {
-          path: "Client → Gateway → Identifier Cache Hit → Normalized Response",
+          path: "Client -> Gateway -> Identifier Cache Hit -> Canonical Response",
           provider: "None (served from DB cache)",
-          note: "Cached eligible responses to reduce repeat provider calls. Stale data is avoided via TTL/refresh rules.",
+          note: "Cached eligible verification responses keyed by primary identifier to reduce repeat external provider calls.",
           json: {
             status: "success",
             source: "cache",
@@ -55,9 +52,9 @@ export function FeaturedWorkSection() {
         }
       : scenario === "timeout"
         ? {
-            path: "Client → Gateway → Provider A (Timeout) → Provider B (Fallback) → Normalized Response",
+            path: "Client -> Gateway -> Provider A (Timeout) -> Provider B (Fallback) -> Canonical Response",
             provider: "Provider B (secondary fallback)",
-            note: "Read/idempotent checks can retry by reference ID; mutating/payment operations are never retried blindly.",
+            note: "Read/idempotent checks retry safely by reference ID; mutating operations are never retried blindly.",
             json: {
               status: "success",
               provider_used: "provider_b",
@@ -67,9 +64,9 @@ export function FeaturedWorkSection() {
             }
           }
         : {
-            path: "Client → Gateway → Provider A → Normalized Response",
+            path: "Client -> Gateway -> Provider A -> Canonical Response",
             provider: "Provider A (primary)",
-            note: "Normal request maps provider-specific fields into one consistent canonical response.",
+            note: "Normal request maps provider-specific fields into one consistent canonical schema across banking & KYC APIs.",
             json: {
               status: "success",
               provider_used: "provider_a",
@@ -81,15 +78,15 @@ export function FeaturedWorkSection() {
   return (
     <section id="featured-work" className="section-pad" aria-labelledby="featured-work-heading">
       <div className="container-shell">
-        <div style={{ marginBottom: "2.25rem" }}>
-          <div className="font-mono" style={{ fontSize: "0.76rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.45rem" }}>
+        <div style={{ marginBottom: "2rem" }}>
+          <div className="font-mono" style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.4rem" }}>
             01 / FEATURED ENGINEERING WORK
           </div>
           <h2
             id="featured-work-heading"
             style={{
               fontFamily: "var(--font-display), sans-serif",
-              fontSize: "clamp(2rem, 4.2vw, 3.25rem)",
+              fontSize: "clamp(1.9rem, 3.8vw, 2.9rem)",
               fontWeight: 700,
               letterSpacing: "-0.03em",
               margin: 0
@@ -101,39 +98,37 @@ export function FeaturedWorkSection() {
 
         {/* STORY 1: CHITCHAT (PUBLIC SOURCE) */}
         <div
+          className="gel-surface"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
             gap: "1.75rem",
-            padding: "clamp(1.35rem, 3vw, 2.25rem)",
-            borderRadius: "20px",
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            marginBottom: "1.75rem"
+            padding: "clamp(1.25rem, 2.8vw, 2rem)",
+            marginBottom: "1.5rem"
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
-              <div className="font-mono" style={{ fontSize: "0.74rem", color: "#34d399" }}>
+              <div className="font-mono" style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--accent)" }}>
                 01 · PUBLIC REPOSITORY · OPEN SOURCE
               </div>
-              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.65rem", margin: 0 }}>
+              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.55rem", margin: 0 }}>
                 ChitChat — Real-Time Messaging
               </h3>
-              <p style={{ margin: 0, color: "var(--text-primary)", fontSize: "0.96rem", fontWeight: 500 }}>
+              <p style={{ margin: 0, color: "var(--text-primary)", fontSize: "0.95rem", fontWeight: 500 }}>
                 What if the server saves a message, but the sender never receives the acknowledgement?
               </p>
               <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.55 }}>
-                Explore how the Django Channels consumer checks membership, checks <code className="font-mono">client_msg_id</code> deduplication, writes to MySQL, and records an outbox event for Redis Streams &amp; Celery delivery.
+                Explore how the Django Channels consumer verifies membership, checks <code className="font-mono">client_msg_id</code> deduplication, writes to MySQL, and records an outbox event for Redis Streams &amp; Celery delivery.
               </p>
-              <div className="font-mono" style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.75rem" }}>
-                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/realtime/consumers.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+              <div className="font-mono" style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.74rem" }}>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/realtime/consumers.py" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "underline" }}>
                   consumers.py
                 </a>
-                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/messages_app/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/messages_app/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "underline" }}>
                   messages_app/models.py
                 </a>
-                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/outbox/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", textDecoration: "underline" }}>
+                <a href="https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/outbox/models.py" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "underline" }}>
                   outbox/models.py
                 </a>
               </div>
@@ -145,38 +140,26 @@ export function FeaturedWorkSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  padding: "0.56rem 1.05rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.85rem",
-                  fontWeight: 600,
-                  background: "var(--text-primary)",
-                  color: "var(--page-bg)",
-                  textDecoration: "none"
-                }}
+                style={{ fontSize: "0.85rem", padding: "0.55rem 1.05rem" }}
               >
                 Inspect the code
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <Link
                 href="/projects/realtime-chat-app"
-                className="gel-chip font-mono"
-                style={{ fontSize: "0.78rem", textDecoration: "none" }}
+                className="btn-secondary"
+                style={{ fontSize: "0.85rem", padding: "0.55rem 1rem" }}
               >
                 Case Study
               </Link>
             </div>
           </div>
 
-          {/* Interactive Message Lifecycle Simulation */}
           <div
             style={{
-              borderRadius: "14px",
+              borderRadius: "12px",
               border: "1px solid var(--border-strong)",
-              background: "#08090b",
+              background: "var(--surface)",
               padding: "1rem",
               display: "flex",
               flexDirection: "column",
@@ -184,8 +167,8 @@ export function FeaturedWorkSection() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-              <span className="font-mono" style={{ fontSize: "0.72rem", color: "#67e8f9" }}>
-                WHAT HAPPENS WHEN A MESSAGE IS SENT?
+              <span className="font-mono" style={{ fontSize: "0.71rem", fontWeight: 700, color: "var(--accent)" }}>
+                MESSAGE DELIVERY LIFECYCLE
               </span>
               <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
                 Interactive simulation
@@ -196,42 +179,19 @@ export function FeaturedWorkSection() {
               <button
                 type="button"
                 onClick={() => runChatSimulation(false)}
-                className="font-mono"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  padding: "0.4rem 0.78rem",
-                  borderRadius: "8px",
-                  border: "none",
-                  background: "var(--accent)",
-                  color: "#08090b",
-                  fontWeight: 700,
-                  fontSize: "0.74rem",
-                  cursor: "pointer"
-                }}
+                className="btn-jelly font-mono"
+                style={{ padding: "0.38rem 0.78rem", fontSize: "0.73rem", borderRadius: "8px" }}
               >
-                <Play size={12} />
+                <Play size={12} aria-hidden="true" />
                 Send sample message
               </button>
               <button
                 type="button"
                 onClick={() => runChatSimulation(true)}
-                className="font-mono"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  padding: "0.38rem 0.72rem",
-                  borderRadius: "8px",
-                  border: "1px solid var(--border-strong)",
-                  background: "var(--surface)",
-                  color: "var(--text-primary)",
-                  fontSize: "0.73rem",
-                  cursor: "pointer"
-                }}
+                className="btn-secondary font-mono"
+                style={{ padding: "0.36rem 0.72rem", fontSize: "0.73rem", borderRadius: "8px" }}
               >
-                <RotateCcw size={12} />
+                <RotateCcw size={12} aria-hidden="true" />
                 Simulate Retry (same ID)
               </button>
             </div>
@@ -250,10 +210,10 @@ export function FeaturedWorkSection() {
                     style={{
                       padding: "0.48rem 0.7rem",
                       borderRadius: "8px",
-                      border: `1px solid ${active ? "#67e8f9" : "var(--border)"}`,
-                      background: active ? "rgba(103, 232, 249, 0.08)" : "var(--surface)",
+                      border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
+                      background: active ? "var(--accent-soft)" : "var(--surface-raised)",
                       color: active ? "var(--text-primary)" : "var(--text-secondary)",
-                      fontSize: "0.74rem"
+                      fontSize: "0.73rem"
                     }}
                   >
                     {idx + 1}. {display}
@@ -264,36 +224,34 @@ export function FeaturedWorkSection() {
           </div>
         </div>
 
-        {/* STORY 2: FINANCIAL DATA API GATEWAY (PROFESSIONAL WORK · PRIVATE SOURCE) */}
+        {/* STORY 2: BANKING & FINANCIAL DATA API GATEWAY (PROFESSIONAL WORK · PRIVATE SOURCE) */}
         <div
+          className="gel-surface"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
             gap: "1.75rem",
-            padding: "clamp(1.35rem, 3vw, 2.25rem)",
-            borderRadius: "20px",
-            border: "1px solid var(--border)",
-            background: "var(--surface)"
+            padding: "clamp(1.25rem, 2.8vw, 2rem)"
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
-              <div className="font-mono" style={{ fontSize: "0.74rem", color: "#a78bfa" }}>
+              <div className="font-mono" style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--accent)" }}>
                 02 · PROFESSIONAL WORK · PRIVATE SOURCE
               </div>
-              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.65rem", margin: 0 }}>
-                Financial Data API Gateway
+              <h3 style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "1.55rem", margin: 0 }}>
+                Banking &amp; Financial Data API Gateway
               </h3>
               <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.92rem", lineHeight: 1.6 }}>
-                Connects multiple client applications to external verification providers through one consistent schema. My contribution focused on endpoint routing, timeout fallback, response caching, and billing/error logging.
+                Connects banking and lending applications to external KYC, credit, GST, and verification providers through one canonical schema. My work focused on multi-tenant endpoint routing, timeout fallback, response caching, statement OCR pipelines, and per-bank billing/error logging.
               </p>
               <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", lineHeight: 1.55 }}>
-                <strong style={{ color: "var(--text-primary)" }}>Trade-offs:</strong> Cached eligible responses to reduce repeat provider calls, while avoiding automatic retries on mutating operations.
+                <strong style={{ color: "var(--text-primary)" }}>Engineering trade-offs:</strong> Cached eligible verification responses keyed by primary identifier to reduce repeat provider calls, while keeping mutating operations strictly non-retriable.
               </div>
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-              {["Python", "Django", "DRF", "MySQL", "Docker", "JWT"].map((t) => (
+              {["Python", "Django", "DRF", "MySQL", "PostgreSQL", "Docker", "JWT", "AES"].map((t) => (
                 <span key={t} className="gel-chip font-mono" style={{ fontSize: "0.72rem" }}>
                   {t}
                 </span>
@@ -303,9 +261,9 @@ export function FeaturedWorkSection() {
 
           <div
             style={{
-              borderRadius: "14px",
+              borderRadius: "12px",
               border: "1px solid var(--border-strong)",
-              background: "#08090b",
+              background: "var(--surface)",
               padding: "1rem",
               display: "flex",
               flexDirection: "column",
@@ -313,8 +271,8 @@ export function FeaturedWorkSection() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-              <span className="font-mono" style={{ fontSize: "0.72rem", color: "#67e8f9" }}>
-                EXPLORE A SIMULATED REQUEST
+              <span className="font-mono" style={{ fontSize: "0.71rem", fontWeight: 700, color: "var(--accent)" }}>
+                EXPLORE A SIMULATED GATEWAY REQUEST
               </span>
               <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>
                 Illustrative simulation · Synthetic data
@@ -336,12 +294,13 @@ export function FeaturedWorkSection() {
                   aria-pressed={scenario === tab.id}
                   className="font-mono"
                   style={{
-                    padding: "0.38rem 0.72rem",
+                    padding: "0.36rem 0.72rem",
                     borderRadius: "8px",
                     border: `1px solid ${scenario === tab.id ? "var(--accent)" : "var(--border-strong)"}`,
-                    background: scenario === tab.id ? "var(--accent-soft)" : "var(--surface)",
-                    color: "var(--text-primary)",
-                    fontSize: "0.73rem",
+                    background: scenario === tab.id ? "var(--accent-soft)" : "var(--surface-raised)",
+                    color: scenario === tab.id ? "var(--accent)" : "var(--text-primary)",
+                    fontSize: "0.72rem",
+                    fontWeight: 600,
                     cursor: "pointer"
                   }}
                 >
@@ -350,7 +309,17 @@ export function FeaturedWorkSection() {
               ))}
             </div>
 
-            <div className="font-mono" style={{ fontSize: "0.73rem", color: "#67e8f9", padding: "0.45rem 0.65rem", borderRadius: "8px", background: "var(--surface)" }}>
+            <div
+              className="font-mono"
+              style={{
+                fontSize: "0.72rem",
+                color: "var(--accent)",
+                padding: "0.45rem 0.65rem",
+                borderRadius: "8px",
+                background: "var(--surface-raised)",
+                border: "1px solid var(--border)"
+              }}
+            >
               Path: {gatewayView.path}
             </div>
             <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
@@ -362,11 +331,11 @@ export function FeaturedWorkSection() {
               style={{
                 margin: 0,
                 padding: "0.65rem 0.8rem",
-                borderRadius: "10px",
-                background: "var(--surface)",
+                borderRadius: "8px",
+                background: "var(--surface-raised)",
                 border: "1px solid var(--border)",
-                fontSize: "0.72rem",
-                color: "#9ca3af",
+                fontSize: "0.71rem",
+                color: "var(--text-primary)",
                 overflowX: "auto"
               }}
             >

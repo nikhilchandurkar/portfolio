@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { ENABLE_PROFESSIONAL_CASE_STUDY } from "@/content/professionalCaseStudy";
 
 export function Footer() {
   return (
@@ -8,8 +9,8 @@ export function Footer() {
       style={{
         borderTop: "1px solid var(--border)",
         paddingTop: "2.4rem",
-        paddingBottom: "4rem",
-        marginTop: "2rem"
+        paddingBottom: "3rem",
+        marginTop: "1rem"
       }}
     >
       <div
@@ -29,12 +30,21 @@ export function Footer() {
             gap: "1rem"
           }}
         >
-          <div>
-            <div style={{ fontWeight: 700, fontSize: "1rem", color: "var(--text-primary)" }}>
-              {profile.displayName}
-            </div>
-            <div style={{ fontSize: "0.86rem", color: "var(--text-secondary)", marginTop: "0.2rem" }}>
-              {profile.role} · {profile.location}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
+            {/* Mini reassembled loop mark */}
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="10" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+              <circle cx="16" cy="6" r="2" fill="var(--accent)" />
+              <circle cx="24" cy="21" r="2" fill="var(--accent)" />
+              <circle cx="8" cy="21" r="2" fill="var(--accent)" />
+            </svg>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: "0.96rem", color: "var(--text-primary)" }}>
+                {profile.displayName}
+              </div>
+              <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)" }}>
+                Python backend developer · {profile.location}
+              </div>
             </div>
           </div>
 
@@ -43,11 +53,22 @@ export function Footer() {
             style={{
               display: "flex",
               flexWrap: "wrap",
-              gap: "0.95rem",
-              fontSize: "0.875rem",
+              gap: "1rem",
+              fontSize: "0.86rem",
               fontWeight: 500
             }}
           >
+            {ENABLE_PROFESSIONAL_CASE_STUDY && (
+              <Link href="/work/api-platform" prefetch={false} style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+                API Case Study
+              </Link>
+            )}
+            <Link href="/#personal-projects" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+              Personal Projects
+            </Link>
+            <Link href="/#writing" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+              Writing
+            </Link>
             <a
               href={profile.links.github}
               target="_blank"
@@ -64,43 +85,6 @@ export function Footer() {
             >
               LinkedIn
             </a>
-            <a
-              href={profile.links.leetcode}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--text-secondary)", textDecoration: "none" }}
-            >
-              LeetCode
-            </a>
-            <a
-              href="https://medium.com/@nikhilchandurkar24"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--text-secondary)", textDecoration: "none" }}
-            >
-              Medium
-            </a>
-            <a
-              href={profile.links.kaggle}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--text-secondary)", textDecoration: "none" }}
-            >
-              Kaggle
-            </a>
-            <a
-              href={profile.links.resume}
-              download="Nikhil_Chandurkar_Resume.pdf"
-              style={{ color: "var(--text-secondary)", textDecoration: "none" }}
-            >
-              Resume PDF
-            </a>
-            <Link
-              href="/#contact"
-              style={{ color: "var(--text-secondary)", textDecoration: "none" }}
-            >
-              Contact
-            </Link>
           </nav>
         </div>
 
@@ -112,12 +96,12 @@ export function Footer() {
             flexWrap: "wrap",
             justifyContent: "space-between",
             gap: "0.75rem",
-            fontSize: "0.8rem",
+            fontSize: "0.78rem",
             color: "var(--text-secondary)"
           }}
         >
-          <span>Theme adapts automatically to your local browser time (Morning · Day · Evening · Night).</span>
-          <span>All project work verified against public repositories and resume records.</span>
+          <span>All interactive demos run locally from synthetic or precomputed fixtures.</span>
+          <span>Personal builds verified against public repositories.</span>
         </div>
       </div>
     </footer>

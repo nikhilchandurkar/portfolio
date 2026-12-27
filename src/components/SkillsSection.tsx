@@ -17,28 +17,28 @@ const CATEGORIES: ("All" | CoreSkillItem["category"])[] = [
 ];
 
 const STACK_TRACES: Record<string, [string, string, string]> = {
-  python: ["ASGI / WSGI Entry", "Typed Service Logic", "200 OK · 11ms"],
-  django: ["Middleware Gate", "Prefetched ORM", "Rendered · 14ms"],
-  drf: ["Gateway POST", "Provider Failover", "Canonical JSON · 18ms"],
-  fastapi: ["Async Route", "Schema Validation", "Streamed · 7ms"],
-  websockets: ["WS Frame In", "Redis Stream Pub", "Broadcast · 3ms"],
-  postgresql: ["Prepared Plan", "Atomic Row Lock", "Committed · 5ms"],
-  mysql: ["Pooled Conn", "B-Tree Index Seek", "Returned · 4ms"],
-  redis: ["GET hot:key", "In-Memory Lookup", "Cache HIT · 0.4ms"],
+  python: ["ASGI / WSGI Entry", "Typed Service Logic", "200 OK"],
+  django: ["Middleware Gate", "Prefetched ORM", "Rendered"],
+  drf: ["Gateway POST", "Provider Failover", "Canonical JSON"],
+  fastapi: ["Async Route", "Schema Validation", "Streamed"],
+  websockets: ["WS Frame In", "Redis Stream Pub", "Broadcast"],
+  postgresql: ["Prepared Plan", "Atomic Row Lock", "Committed"],
+  mysql: ["Pooled Conn", "B-Tree Index Seek", "Returned"],
+  redis: ["GET hot:key", "In-Memory Lookup", "Cache HIT"],
   celery: ["Broker Queue", "Worker Pick-Up", "Async Done"],
-  mongodb: ["Doc Payload", "Primary Ack", "Replicated · 9ms"],
+  mongodb: ["Doc Payload", "Primary Ack", "Replicated"],
   paddleocr: ["Page Split", "Parallel OCR Pool", "Structured JSON"],
-  pytorch: ["Tensor Resize", "ResNet50 Pass", "99% Conf · 38ms"],
+  pytorch: ["Tensor Resize", "ResNet50 Pass", "Predicted"],
   docker: ["Container Build", "Health Probe OK", "Rolling Live"],
   "github-actions": ["Commit Trigger", "Tests + Security", "Artifact Ready"],
   linux: ["Nginx Upstream", "Worker Pool", "Steady Uptime"],
-  react: ["UI Action", "Optimistic Sync", "60fps Frame"]
+  react: ["UI Action", "Optimistic Sync", "Live Frame"]
 };
 
 /**
- * Architectural Sequential Stack Ledger + Interactive Request Trace Bar:
- * 1 crisp domain summary line -> staggered animated mastery progress bars & scores
- * one by one with crisp SVG brand icons, live hop simulation, and click-to-inspect proof.
+ * Interactive Portfolio Tech Stack Logo Wall + Live Request Trace Inspector:
+ * Displays recognizable full-color brand logos in a clean visual showcase grid
+ * rather than a text-heavy resume skills list.
  */
 export function SkillsSection() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | CoreSkillItem["category"]>("All");
@@ -83,9 +83,7 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className="section-pad" aria-labelledby="skills-heading">
-      <div className="container-shell jelly-watermark">
-        <span className="jelly-watermark-word" aria-hidden="true">STACK</span>
-
+      <div className="container-shell">
         <div
           style={{
             position: "relative",
@@ -100,13 +98,13 @@ export function SkillsSection() {
         >
           <div>
             <div className="font-mono" style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.38rem" }}>
-              02 / ARCHITECTURE &amp; CAPABILITIES
+              02 / TECH STACK &amp; LOGOS
             </div>
             <h2 id="skills-heading" className="section-heading">
-              Production stack &amp; request trace
+              Tools I build with
             </h2>
             <p className="section-lead">
-              Click any technology layer below to trace how requests flow through it in production systems.
+              Select any logo to inspect how it fits into my production architecture and request path.
             </p>
           </div>
 
@@ -125,8 +123,42 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Double-Bezel Active Capability & Live Request Trace Banner */}
-        <div className="bezel-outer" style={{ position: "relative", zIndex: 1, marginBottom: "1.65rem" }}>
+        {/* Visual Brand Logo Showcase Wall */}
+        <div className="logo-wall-grid" style={{ position: "relative", zIndex: 1, marginBottom: "1.5rem" }}>
+          {visibleSkills.map((skill) => {
+            const isSelected = activeSkill.id === skill.id;
+            return (
+              <button
+                key={skill.id}
+                type="button"
+                onClick={() => {
+                  setSelectedId(skill.id);
+                  setHasClickedSkill(true);
+                  runTraceAnimation();
+                }}
+                aria-pressed={isSelected}
+                className="logo-showcase-tile"
+                style={{
+                  background: isSelected ? "var(--accent-soft)" : undefined,
+                  borderColor: isSelected ? "var(--accent)" : undefined
+                }}
+              >
+                <div className="logo-showcase-badge">
+                  <TechBrandIcon icon={skill.iconKey} size={34} />
+                </div>
+                <div style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text-primary)", textAlign: "center" }}>
+                  {skill.name}
+                </div>
+                <span className="font-mono" style={{ fontSize: "0.66rem", color: isSelected ? "var(--accent)" : "var(--text-secondary)" }}>
+                  {skill.category}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Selected Logo Inspector & Live Request Trace */}
+        <div className="bezel-outer" style={{ position: "relative", zIndex: 1 }}>
           <div
             className="bezel-inner"
             style={{
@@ -148,17 +180,17 @@ export function SkillsSection() {
               <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", flex: "1 1 320px", minWidth: 0 }}>
                 <span
                   style={{
-                    width: "42px",
-                    height: "42px",
+                    width: "46px",
+                    height: "46px",
                     borderRadius: "12px",
-                    background: "var(--accent)",
-                    color: "var(--accent-contrast)",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border-strong)",
                     display: "grid",
                     placeItems: "center",
                     flexShrink: 0
                   }}
                 >
-                  <TechBrandIcon icon={activeSkill.iconKey} size={22} />
+                  <TechBrandIcon icon={activeSkill.iconKey} size={28} />
                 </span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
@@ -200,12 +232,10 @@ export function SkillsSection() {
                 <Link
                   href={`/projects/${activeSkill.projectId}`}
                   className="btn-jelly"
-                  style={{ fontSize: "0.82rem", padding: "0.42rem 0.55rem 0.42rem 0.95rem", flexShrink: 0 }}
+                  style={{ fontSize: "0.82rem", padding: "0.46rem 0.9rem", flexShrink: 0 }}
                 >
                   <span>See shipped work</span>
-                  <span className="btn-icon-circle" style={{ width: "24px", height: "24px" }} aria-hidden="true">
-                    <ArrowRight size={13} />
-                  </span>
+                  <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -252,63 +282,6 @@ export function SkillsSection() {
               })}
             </div>
           </div>
-        </div>
-
-        {/* Clean Architectural Capability Matrix (Zero fake percentage bars) */}
-        <div className="capability-matrix-grid" style={{ position: "relative", zIndex: 1 }}>
-          {visibleSkills.map((skill) => {
-            const isSelected = activeSkill.id === skill.id;
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() => {
-                  setSelectedId(skill.id);
-                  setHasClickedSkill(true);
-                  runTraceAnimation();
-                }}
-                aria-pressed={isSelected}
-                className="capability-tile"
-                style={{
-                  background: isSelected ? "var(--accent-soft)" : undefined,
-                  borderColor: isSelected ? "var(--accent)" : undefined
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", width: "100%" }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem", minWidth: 0 }}>
-                    <span
-                      className="stack-tile-icon"
-                      style={{
-                        background: isSelected ? "var(--accent)" : "var(--accent-soft)",
-                        color: isSelected ? "var(--accent-contrast)" : "var(--accent)"
-                      }}
-                    >
-                      <TechBrandIcon icon={skill.iconKey} size={18} />
-                    </span>
-                    <span style={{ fontWeight: 700, fontSize: "0.96rem", color: "var(--text-primary)" }}>
-                      {skill.name}
-                    </span>
-                  </span>
-
-                  <span
-                    className="font-mono"
-                    style={{
-                      fontSize: "0.69rem",
-                      fontWeight: 600,
-                      color: isSelected ? "var(--accent)" : "var(--text-secondary)",
-                      flexShrink: 0
-                    }}
-                  >
-                    {skill.category}
-                  </span>
-                </div>
-
-                <div style={{ fontSize: "0.81rem", color: "var(--text-secondary)", lineHeight: 1.45 }}>
-                  {skill.usage}
-                </div>
-              </button>
-            );
-          })}
         </div>
       </div>
     </section>

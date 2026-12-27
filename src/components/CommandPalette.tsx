@@ -9,12 +9,11 @@ import {
   ArrowRight,
   Sun,
   Moon,
-  CloudRain,
-  Snowflake,
   Download
 } from "lucide-react";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { ENABLE_PROFESSIONAL_CASE_STUDY } from "@/content/professionalCaseStudy";
+import { ALL_THEMES, TIME_BANDS } from "@/lib/atmosphere";
 import { useAtmosphere } from "./AtmosphereProvider";
 
 interface PaletteCommand {
@@ -22,13 +21,13 @@ interface PaletteCommand {
   group: string;
   label: string;
   hint?: string;
+  isDarkThemeCmd?: boolean;
   run: () => void;
 }
 
 export function CommandPalette() {
   const router = useRouter();
-  const { setThemePreference, setWeatherOverride, resetAutoAtmosphere } =
-    useAtmosphere();
+  const { setThemePreference, resetAutoAtmosphere } = useAtmosphere();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -81,17 +80,60 @@ export function CommandPalette() {
       document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
     };
 
-    return [
-      { id: "nav-work", group: "Navigate", label: "Selected Work", hint: "#projects", run: () => jump("#projects") },
-      { id: "nav-skills", group: "Navigate", label: "Engineering Stack & Icons", hint: "#skills", run: () => jump("#skills") },
-      { id: "nav-writing", group: "Navigate", label: "Medium Technical Articles", hint: "#writing", run: () => jump("#writing") },
-      { id: "nav-exp", group: "Navigate", label: "Experience & Education", hint: "#experience", run: () => jump("#experience") },
-      { id: "nav-about", group: "Navigate", label: "About & Focus", hint: "#about", run: () => jump("#about") },
-      { id: "nav-contact", group: "Navigate", label: "Contact", hint: "#contact", run: () => jump("#contact") },
+    const themeCommands: PaletteCommand[] = ALL_THEMES.map((id) => {
+      const cfg = TIME_BANDS[id];
+      const label =
+        id === "emerald"
+          ? "Switch to Emerald Green Theme"
+          : `Switch to ${cfg.label} (${cfg.materialLabel})`;
+      return {
+        id: `thm-${id}`,
+        group: "Themes",
+        label,
+        hint: cfg.isDark ? "Dark" : "Light",
+        isDarkThemeCmd: cfg.isDark,
+        run: () => {
+          setThemePreference(id, true);
+          setOpen(false);
+        }
+      };
+    });
 
+    const navCommands: PaletteCommand[] = [
+      ...(ENABLE_PROFESSIONAL_CASE_STUDY
+        ? [
+            {
+              id: "nav-prof",
+              group: "Navigate",
+              label: "Professional Work · Cost Tracker",
+              hint: "#professional-work",
+              run: () => jump("#professional-work")
+            },
+            {
+              id: "page-prof",
+              group: "Case Study",
+              label: "Open API Platform Case Study",
+              hint: "/work/api-platform",
+              run: () => {
+                setOpen(false);
+                router.push("/work/api-platform");
+              }
+            }
+          ]
+        : []),
+      { id: "nav-tree", group: "Navigate", label: "Personal Projects Tree", hint: "#personal-projects", run: () => jump("#personal-projects") },
+      { id: "nav-chitchat", group: "Navigate", label: "01 · ChitChat Retry Simulation", hint: "#chitchat", run: () => jump("#chitchat") },
+      { id: "nav-engine", group: "Navigate", label: "02 · Portfolio Engine Comparison", hint: "#portfolio-engine", run: () => jump("#portfolio-engine") },
+      { id: "nav-writing", group: "Navigate", label: "Technical Writing", hint: "#writing", run: () => jump("#writing") },
+      { id: "nav-about", group: "Navigate", label: "About", hint: "#about", run: () => jump("#about") },
+      { id: "nav-contact", group: "Navigate", label: "Contact", hint: "#contact", run: () => jump("#contact") }
+    ];
+
+    return [
+      ...navCommands,
       {
         id: "act-email",
-        group: "Quick Actions",
+        group: "Actions",
         label: copiedEmail ? `Copied ${profile.email}` : `Copy Email (${profile.email})`,
         hint: "Clipboard",
         run: () => {
@@ -105,8 +147,8 @@ export function CommandPalette() {
       },
       {
         id: "act-resume",
-        group: "Quick Actions",
-        label: "Download Resume PDF",
+        group: "Actions",
+        label: "Download Résumé PDF",
         hint: "PDF",
         run: () => {
           const a = document.createElement("a");
@@ -118,7 +160,7 @@ export function CommandPalette() {
       },
       {
         id: "act-github",
-        group: "Quick Actions",
+        group: "Actions",
         label: "Open GitHub Profile",
         hint: "github.com",
         run: () => {
@@ -128,7 +170,7 @@ export function CommandPalette() {
       },
       {
         id: "act-linkedin",
-        group: "Quick Actions",
+        group: "Actions",
         label: "Open LinkedIn Profile",
         hint: "linkedin.com",
         run: () => {
@@ -136,47 +178,19 @@ export function CommandPalette() {
           setOpen(false);
         }
       },
-
+      ...themeCommands,
       {
-        id: "act-share",
-        group: "Quick Actions",
-        label: "Copy Shareable Theme URL",
-        hint: "Share",
+        id: "thm-auto",
+        group: "Themes",
+        label: "Auto Time-of-Day Theme",
+        hint: "Auto",
         run: () => {
-          void navigator.clipboard?.writeText(window.location.href);
+          resetAutoAtmosphere();
           setOpen(false);
         }
-      },
-      { id: "thm-evening", group: "Atmosphere", label: "Switch to Evening (Orange Sunset)", hint: "Theme", run: () => { setThemePreference("evening"); setOpen(false); } },
-      { id: "thm-amber", group: "Atmosphere", label: "Switch to Solar Yellow Theme", hint: "Theme", run: () => { setThemePreference("amber"); setOpen(false); } },
-      { id: "thm-emerald", group: "Atmosphere", label: "Switch to Emerald Green Theme", hint: "Theme", run: () => { setThemePreference("emerald"); setOpen(false); } },
-      { id: "thm-matcha", group: "Atmosphere", label: "Switch to Matcha Lime Green", hint: "Theme", run: () => { setThemePreference("matcha"); setOpen(false); } },
-      { id: "thm-coral", group: "Atmosphere", label: "Switch to Citrus Coral Theme", hint: "Theme", run: () => { setThemePreference("coral"); setOpen(false); } },
-      { id: "thm-violet", group: "Atmosphere", label: "Switch to Ultraviolet Theme", hint: "Theme", run: () => { setThemePreference("violet"); setOpen(false); } },
-      { id: "thm-forest", group: "Atmosphere", label: "Switch to Forest Dark Green", hint: "Theme", run: () => { setThemePreference("forest"); setOpen(false); } },
-      { id: "thm-night", group: "Atmosphere", label: "Switch to Night Theme", hint: "Theme", run: () => { setThemePreference("night"); setOpen(false); } },
-      { id: "thm-day", group: "Atmosphere", label: "Switch to Day Theme", hint: "Theme", run: () => { setThemePreference("day"); setOpen(false); } },
-      { id: "wth-snow", group: "Atmosphere", label: "Preview Snowfall Backdrop", hint: "Weather", run: () => { setWeatherOverride("snow"); setOpen(false); } },
-      { id: "wth-rain", group: "Atmosphere", label: "Preview Rainfall Backdrop", hint: "Weather", run: () => { setWeatherOverride("rain"); setOpen(false); } },
-      { id: "wth-storm", group: "Atmosphere", label: "Preview Thunderstorm Backdrop", hint: "Weather", run: () => { setWeatherOverride("storm"); setOpen(false); } },
-      { id: "wth-sakura", group: "Atmosphere", label: "Preview Sakura Petals", hint: "Weather", run: () => { setWeatherOverride("sakura"); setOpen(false); } },
-      { id: "wth-aurora", group: "Atmosphere", label: "Preview Aurora & Fireflies", hint: "Weather", run: () => { setWeatherOverride("aurora"); setOpen(false); } },
-      { id: "wth-auto", group: "Atmosphere", label: "Reset Auto Live Time & Weather", hint: "Auto", run: () => { resetAutoAtmosphere(); setOpen(false); } },
-
-      ...projects
-        .filter((p) => p.visibility !== "sanitized")
-        .map((p) => ({
-          id: `proj-${p.id}`,
-          group: "Case Studies",
-          label: p.title,
-          hint: p.stack.slice(0, 2).join(" · "),
-          run: () => {
-            setOpen(false);
-            router.push(`/projects/${p.id}`);
-          }
-        }))
+      }
     ];
-  }, [copiedEmail, router, setThemePreference, setWeatherOverride, resetAutoAtmosphere]);
+  }, [copiedEmail, router, setThemePreference, resetAutoAtmosphere]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -204,10 +218,8 @@ export function CommandPalette() {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 90,
-        background: "rgba(9, 9, 11, 0.42)",
-        backdropFilter: "blur(6px)",
-        WebkitBackdropFilter: "blur(6px)",
+        zIndex: 95,
+        background: "rgba(0, 0, 0, 0.55)",
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "center",
@@ -220,8 +232,7 @@ export function CommandPalette() {
           width: "min(560px, 100%)",
           overflow: "hidden",
           display: "flex",
-          flexDirection: "column",
-          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.24)"
+          flexDirection: "column"
         }}
       >
         <div
@@ -254,7 +265,7 @@ export function CommandPalette() {
                 filtered[safeIndex].run();
               }
             }}
-            placeholder="Jump to section, copy email, or switch weather/theme..."
+            placeholder="Jump to chapter, switch theme, or copy email..."
             aria-label="Search quick commands"
             style={{
               flex: 1,
@@ -304,7 +315,7 @@ export function CommandPalette() {
                     width: "100%",
                     border: 0,
                     borderRadius: "10px",
-                    padding: "0.58rem 0.75rem",
+                    padding: "0.56rem 0.75rem",
                     background: isSelected ? "var(--accent-soft)" : "transparent",
                     color: isSelected ? "var(--accent)" : "var(--text-primary)",
                     display: "flex",
@@ -320,14 +331,8 @@ export function CommandPalette() {
                       copiedEmail ? <Check size={14} /> : <Copy size={14} />
                     ) : cmd.id === "act-resume" ? (
                       <Download size={14} />
-                    ) : cmd.id === "thm-evening" || cmd.id === "thm-day" ? (
-                      <Sun size={14} />
-                    ) : cmd.id === "thm-night" ? (
-                      <Moon size={14} />
-                    ) : cmd.id === "wth-rain" ? (
-                      <CloudRain size={14} />
-                    ) : cmd.id === "wth-snow" ? (
-                      <Snowflake size={14} />
+                    ) : cmd.group === "Themes" ? (
+                      cmd.isDarkThemeCmd ? <Moon size={14} /> : <Sun size={14} />
                     ) : (
                       <ArrowRight size={14} />
                     )}

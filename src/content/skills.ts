@@ -107,7 +107,7 @@ export const coreSkills: CoreSkillItem[] = [
     iconKey: "paddleocr",
     category: "AI & Document",
     proficiency: 89,
-    usage: "Parallel page parsing & 10x faster scanned PDF extraction",
+    usage: "Parallel page parsing & fast scanned PDF extraction",
     proof: "Multi-worker OCR pipelines turning slow multi-second PDF scans into near-instant structured JSON.",
     projectId: "plant-disease-classifier"
   },

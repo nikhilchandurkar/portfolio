@@ -1,234 +1,101 @@
-"use client";
-
-import React, { useState } from "react";
-import { MapPin, ChevronRight } from "lucide-react";
+import React from "react";
+import { MapPin } from "lucide-react";
 import { profile } from "@/content/profile";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
-import { triggerThreeGelImpulse } from "./ThreeScrollStage";
-import { RevealText } from "./RevealText";
+import { experienceItems } from "@/content/experience";
 
-const FOCUS_PILLARS = [
-  {
-    num: "01",
-    title: "API & System Design",
-    detail: "Scalable Python & Django backends engineered for clarity and speed.",
-    proof: "Designed unified API gateways with multi-provider failover, canonical schemas, and warm Redis caching."
-  },
-  {
-    num: "02",
-    title: "AI & Document Intelligence",
-    detail: "Computer vision, OCR extraction, and automated async workflows.",
-    proof: "Turned multi-second PDF extraction bottlenecks into fast parallel PaddleOCR & PyTorch workers."
-  },
-  {
-    num: "03",
-    title: "Interactive Web & Real-Time",
-    detail: "WebSockets, modern React interfaces, and responsive full-stack builds.",
-    proof: "Shipped live Django Channels chat apps alongside fast client sites hosted on Vercel."
-  },
-  {
-    num: "04",
-    title: "Security & Cloud Shipping",
-    detail: "Encrypted data pipelines, Docker containers, and automated deploys.",
-    proof: "Delivered JWT/AES security and production releases across Linux and air-gapped environments."
-  }
-];
-
+/**
+ * Editorial About spread with monochrome portrait, oversized typography,
+ * short personal introduction, and verified career & education timeline.
+ */
 export function AboutSection() {
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
-
   return (
     <section id="about" className="section-pad" aria-labelledby="about-heading">
       <div className="container-shell">
-        <div style={{ position: "relative", zIndex: 1, marginBottom: "2.5rem" }}>
-          <div className="font-mono" style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.38rem" }}>
-            05 / ENGINEERING PHILOSOPHY
-          </div>
-          <RevealText
-            id="about-heading"
-            as="h2"
-            text="Predictable under scale. Calm on the surface."
-            className="section-heading"
-          />
+        <div className="font-mono" style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--accent)", marginBottom: "0.5rem", textTransform: "uppercase" }}>
+          About
         </div>
 
-        <div className="two-col-grid" style={{ gap: "clamp(2rem, 5vw, 4.5rem)" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1rem" }}>
+        <h2
+          id="about-heading"
+          style={{
+            fontSize: "clamp(2rem, 4.4vw, 3.35rem)",
+            maxWidth: "22ch",
+            marginBottom: "clamp(2rem, 4vw, 3rem)"
+          }}
+        >
+          Curious about what happens behind the screen.
+        </h2>
+
+        <div className="about-editorial-grid">
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div
+              style={{
+                borderRadius: "16px",
+                overflow: "hidden",
+                border: "1px solid var(--border-strong)",
+                background: "var(--surface)",
+                aspectRatio: "4 / 5",
+                maxWidth: "340px"
+              }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={profile.avatarUrl}
-                alt={`${profile.displayName} portrait`}
-                width={76}
-                height={76}
+                alt={`${profile.displayName} monochrome portrait`}
+                width={340}
+                height={425}
                 style={{
-                  width: "76px",
-                  height: "76px",
-                  borderRadius: "20px",
+                  width: "100%",
+                  height: "100%",
                   objectFit: "cover",
-                  border: "1px solid var(--border-strong)",
-                  flexShrink: 0
+                  filter: "grayscale(100%) contrast(1.06)",
+                  display: "block"
                 }}
               />
-              <div style={{ minWidth: 0 }}>
-                <h3 style={{ fontSize: "1.22rem", fontWeight: 700 }}>
-                  {profile.displayName}
-                </h3>
-                <div
-                  style={{
-                    fontSize: "0.92rem",
-                    color: "var(--accent)",
-                    fontWeight: 600,
-                    marginTop: "0.15rem"
-                  }}
-                >
-                  {profile.role}
-                </div>
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.35rem",
-                    fontSize: "0.83rem",
-                    color: "var(--text-secondary)",
-                    marginTop: "0.25rem"
-                  }}
-                >
-                  <MapPin size={13} aria-hidden="true" />
-                  <span>{profile.location}</span>
-                </div>
-              </div>
             </div>
 
-            <blockquote
-              style={{
-                margin: 0,
-                padding: "0.65rem 0 0.65rem 1.05rem",
-                borderLeft: "3px solid var(--accent)",
-                fontSize: "1rem",
-                color: "var(--text-primary)",
-                fontWeight: 500
-              }}
-            >
-              {profile.githubBio}
-            </blockquote>
-
-            {profile.summary.map((para, idx) => (
-              <p
-                key={idx}
-                style={{
-                  margin: 0,
-                  color: "var(--text-secondary)",
-                  fontSize: "0.97rem"
-                }}
-              >
-                {para}
-              </p>
-            ))}
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", paddingTop: "0.2rem" }}>
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gel-chip"
-                style={{ textDecoration: "none" }}
-              >
-                <GitHubIcon size={14} />
-                github.com/nikhilchandurkar
-              </a>
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gel-chip"
-                style={{ textDecoration: "none" }}
-              >
-                <LinkedInIcon size={14} />
-                LinkedIn Profile
-              </a>
+            <div className="font-mono" style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.78rem", color: "var(--text-secondary)" }}>
+              <MapPin size={13} aria-hidden="true" />
+              <span>{profile.location}</span>
             </div>
           </div>
 
-          {/* Clickable interactive engineering pillars */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-            {FOCUS_PILLARS.map((pillar, idx) => {
-              const isOpen = expandedIdx === idx;
-              return (
-                <button
-                  key={pillar.title}
-                  type="button"
-                  onClick={() => {
-                    setExpandedIdx(isOpen ? null : idx);
-                    triggerThreeGelImpulse(1.1, -0.5);
-                  }}
-                  aria-expanded={isOpen}
-                  className="interactive-row gel-surface"
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}>
+            <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.65, color: "var(--text-primary)", maxWidth: "58ch" }}>
+              I&apos;m Nikhil Chandurkar — a Python backend developer focused on Django REST APIs, database performance, and systems that make retries, caches, and asynchronous queues inspectable.
+            </p>
+
+            <p style={{ margin: 0, fontSize: "0.97rem", lineHeight: 1.65, color: "var(--text-secondary)", maxWidth: "58ch" }}>
+              {profile.githubBio} Outside day-to-day API work, I write long-form technical notes on B-Tree internals, HTTP semantics, and Redis caching, and build small interactive tools to test failure modes in the open.
+            </p>
+
+            {/* Concise Career & Education Timeline */}
+            <div style={{ borderTop: "1px solid var(--border-strong)", paddingTop: "1.25rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+              {experienceItems.map((item) => (
+                <div
+                  key={item.id}
                   style={{
-                    width: "100%",
-                    textAlign: "left",
-                    background: isOpen ? "var(--accent-soft)" : undefined,
-                    borderColor: isOpen ? "var(--accent)" : undefined,
-                    paddingBlock: "1.1rem",
-                    paddingInline: "1.2rem",
-                    borderRadius: "22px",
-                    cursor: "pointer",
                     display: "grid",
-                    gridTemplateColumns: "34px minmax(0, 1fr) 20px",
+                    gridTemplateColumns: "minmax(120px, 0.32fr) minmax(0, 0.68fr)",
                     gap: "0.75rem",
-                    alignItems: "start"
+                    paddingBottom: "0.85rem",
+                    borderBottom: "1px solid var(--border)"
                   }}
                 >
-                  <span
-                    className="font-mono"
-                    style={{
-                      fontSize: "0.84rem",
-                      fontWeight: 700,
-                      color: "var(--accent)",
-                      paddingTop: "0.15rem"
-                    }}
-                  >
-                    {pillar.num}
-                  </span>
-                  <div>
-                    <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--text-primary)" }}>
-                      {pillar.title}
-                    </div>
-                    <p
-                      style={{
-                        margin: "0.26rem 0 0",
-                        fontSize: "0.9rem",
-                        color: "var(--text-secondary)"
-                      }}
-                    >
-                      {pillar.detail}
-                    </p>
-                    {isOpen && (
-                      <p
-                        style={{
-                          margin: "0.55rem 0 0",
-                          fontSize: "0.86rem",
-                          color: "var(--accent)",
-                          fontWeight: 600
-                        }}
-                      >
-                        {pillar.proof}
-                      </p>
-                    )}
+                  <div className="font-mono" style={{ fontSize: "0.76rem", color: "var(--accent)", fontWeight: 600 }}>
+                    {item.period}
                   </div>
-                  <ChevronRight
-                    size={16}
-                    aria-hidden="true"
-                    style={{
-                      color: "var(--accent)",
-                      transform: isOpen ? "rotate(90deg)" : "rotate(0deg)",
-                      transition: "transform 240ms ease",
-                      marginTop: "0.2rem"
-                    }}
-                  />
-                </button>
-              );
-            })}
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: "0.96rem", color: "var(--text-primary)" }}>
+                      {item.role}
+                    </div>
+                    <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginTop: "0.15rem" }}>
+                      {item.organization} · {item.location}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -14,84 +14,81 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 76px",
-          background: "#FFFFFF",
-          color: "#09090B",
+          padding: "56px 68px",
+          background: "#09090B",
+          color: "#F4F4F5",
           fontFamily: "sans-serif"
         }}
       >
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            gap: "18px",
-            maxWidth: "740px"
+            justifyContent: "space-between",
+            alignItems: "center"
           }}
         >
           <div
             style={{
-              fontSize: "22px",
-              color: "#2563EB",
+              fontSize: "20px",
+              color: "#3B82F6",
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase"
             }}
           >
-            {profile.role}
+            {`${profile.role} · ${profile.location}`}
           </div>
           <div
             style={{
-              fontSize: "62px",
+              fontSize: "18px",
+              color: "#A1A1AA",
+              border: "1px solid rgba(255,255,255,0.16)",
+              borderRadius: "9999px",
+              padding: "8px 18px"
+            }}
+          >
+            Python · Django · DRF · Redis
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <div
+            style={{
+              fontSize: "68px",
               fontWeight: 800,
-              lineHeight: 1.06
+              lineHeight: 1.04,
+              letterSpacing: "-0.03em"
             }}
           >
             {profile.displayName}
           </div>
           <div
             style={{
-              fontSize: "26px",
-              color: "#52525B",
-              lineHeight: 1.4
+              fontSize: "28px",
+              color: "#A1A1AA",
+              lineHeight: 1.4,
+              maxWidth: "920px"
             }}
           >
-            Django · DRF · PostgreSQL · MySQL · Redis · Celery · PaddleOCR
+            Python backend developer · Django APIs, real-time messaging, and request-level systems.
           </div>
         </div>
 
         <div
           style={{
-            width: "240px",
-            height: "240px",
-            borderRadius: "48% 52% 45% 55% / 53% 44% 56% 47%",
-            background:
-              "radial-gradient(circle at 32% 28%, #DBEAFE 0%, #60A5FA 55%, #2563EB 100%)",
             display: "flex",
+            justifyContent: "space-between",
             alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 20px 50px rgba(37, 99, 235, 0.2)"
+            borderTop: "1px solid rgba(255,255,255,0.12)",
+            paddingTop: "24px",
+            fontSize: "20px",
+            color: "#3B82F6"
           }}
         >
-          <div style={{ display: "flex", gap: "28px", alignItems: "center" }}>
-            <div
-              style={{
-                width: "16px",
-                height: "28px",
-                borderRadius: "9999px",
-                background: "#09090B"
-              }}
-            />
-            <div
-              style={{
-                width: "16px",
-                height: "28px",
-                borderRadius: "9999px",
-                background: "#09090B"
-              }}
-            />
-          </div>
+          <span>nikhil-portfolio-b7i.pages.dev</span>
+          <span style={{ color: "#A1A1AA" }}>github.com/nikhilchandurkar</span>
         </div>
       </div>
     ),

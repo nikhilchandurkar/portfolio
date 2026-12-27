@@ -31,7 +31,7 @@ const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "drf",
     label: "Django REST Framework",
-    tech: "161+ Endpoints · JWT · AES",
+    tech: "REST APIs · JWT · AES",
     color: "#818cf8",
     purpose: "Validates payloads, masks PII, enforces JWT/AES security, and normalizes schemas."
   },
@@ -79,8 +79,10 @@ export function BackendArchitecture3D() {
   const selectedRef = useRef<number>(1);
   const simRef = useRef<number | null>(null);
 
-  selectedRef.current = selectedIdx;
-  simRef.current = simStep;
+  useEffect(() => {
+    selectedRef.current = selectedIdx;
+    simRef.current = simStep;
+  }, [selectedIdx, simStep]);
 
   const lowQuality = atmosphere.qualityPreference === "low";
 
@@ -254,11 +256,11 @@ export function BackendArchitecture3D() {
     window.addEventListener("resize", onResize);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startMs = performance.now();
 
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startMs) * 0.001;
       const scrollSep = Math.min(0.14, (window.scrollY / 600) * 0.14);
 
       stackGroup.rotation.y += ((dragRotY + hoverX * 0.14) - stackGroup.rotation.y) * 0.08;

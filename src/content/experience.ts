@@ -11,15 +11,24 @@ export const experienceItems: ExperienceItem[] = [
     confidentialityNote:
       "Employer name, client identities, internal repos, and proprietary workflows are kept private.",
     summary:
-      "Building a centralized multi-vendor API gateway connecting multiple client applications to external verification and data providers.",
+      "Designing and operating banking, KYC, and financial data APIs, multi-vendor failover routing, and asynchronous document-processing pipelines.",
     workstreams: [
       {
-        title: "Multi-Vendor API Gateway",
+        title: "Banking & Financial Data API Gateway",
         stack: ["Python", "Django", "DRF", "MySQL", "Docker", "JWT", "AES"],
         bullets: [
-          "Built 161+ REST APIs in Django/DRF connecting multiple client apps through one unified multi-vendor routing layer.",
-          "Implemented automatic provider failover, reference-ID retries, and primary-identifier caching to cut external API spend by 20–40%.",
-          "Built per-client and per-vendor billing tracking, centralized error logging, and a unified Dev/UAT/Prod testing platform."
+          "Built and maintained banking, identity/KYC, compliance, credit bureau, and verification REST APIs in Django and DRF behind a unified multi-tenant gateway.",
+          "Implemented automatic secondary-provider failover, reference-ID timeout retries, and primary-identifier caching to cut redundant external vendor calls.",
+          "Built isolated per-client/per-vendor billing tracking, centralized error logging, automated weekly usage reports, and a unified Dev/UAT/Prod testing console."
+        ]
+      },
+      {
+        title: "Banking Analytics & Risk Intelligence (EWS)",
+        stack: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "PaddleOCR", "PyMuPDF"],
+        bullets: [
+          "Built backend APIs for borrower assessment covering bank statements, stock statements, balance sheets, and GST workflows integrated with document OCR extraction.",
+          "Developed an in-house bank statement, balance sheet, and P&L parsing pipeline outputting reconciled JSON analytics and multi-sheet Excel workbooks.",
+          "Implemented asynchronous Celery task execution, Redis report caching, and PostgreSQL risk-rule queries for Early Warning System (EWS) monitoring."
         ]
       }
     ]
@@ -32,7 +41,7 @@ export const experienceItems: ExperienceItem[] = [
     period: "2021 – 2025",
     type: "education",
     summary:
-      "CGPA: 6.74 / 10 — Focused on software engineering, database internals, computer vision, and distributed web backends.",
+      "Focused on software engineering, database internals, computer vision, and distributed web backends.",
     workstreams: []
   }
 ];
