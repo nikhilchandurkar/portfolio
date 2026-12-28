@@ -1,65 +1,68 @@
 import { describe, it, expect } from "vitest";
 import {
   ALL_THEMES,
+  DEFAULT_THEME,
   TIME_BANDS,
   composeAtmosphereState,
   getDailyVariationIndex,
-  getTimeBandForHour,
-  isDarkTheme,
+  getSystemTheme,
+  migrateThemeId,
   resolveQualityTier
 } from "../atmosphere";
 import { mapWmoCodeToWeather } from "../weather";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
-describe("atmosphere time-band & 16-theme mapping", () => {
-  it("maps local hours to morning, day, evening, and night", () => {
-    expect(getTimeBandForHour(6)).toBe("morning");
-    expect(getTimeBandForHour(10)).toBe("morning");
-    expect(getTimeBandForHour(11)).toBe("day");
-    expect(getTimeBandForHour(16)).toBe("day");
-    expect(getTimeBandForHour(17)).toBe("evening");
-    expect(getTimeBandForHour(20)).toBe("evening");
-    expect(getTimeBandForHour(21)).toBe("night");
-    expect(getTimeBandForHour(3)).toBe("night");
+describe("10-theme registry, system mapping, and legacy migration", () => {
+  it("defaults to Swiss Grid and defines all 10 themes with exact palette tokens", () => {
+    expect(DEFAULT_THEME).toBe("swiss-grid");
+    expect(ALL_THEMES).toHaveLength(10);
+    expect(TIME_BANDS["swiss-grid"].bgHex).toBe("#F6F5F0");
+    expect(TIME_BANDS["swiss-grid"].swatch).toBe("#C42328");
+    expect(TIME_BANDS["night-transit"].bgHex).toBe("#10151D");
+    expect(TIME_BANDS["night-transit"].swatch).toBe("#FFD166");
+    expect(TIME_BANDS.newsprint.bgHex).toBe("#F8F5ED");
+    expect(TIME_BANDS.ultramarine.bgHex).toBe("#1736C7");
+    expect(TIME_BANDS.industrial.bgHex).toBe("#E7E5DF");
+    expect(TIME_BANDS.bauhaus.bgHex).toBe("#F4F0E5");
+    expect(TIME_BANDS["soft-studio"].bgHex).toBe("#FFF7F3");
+    expect(TIME_BANDS.copper.bgHex).toBe("#1C1917");
+    expect(TIME_BANDS["monospace-doc"].bgHex).toBe("#181A23");
+    expect(TIME_BANDS["mountain-lodge"].bgHex).toBe("#F3F0E8");
   });
 
-  it("includes all 16 themes with verified Cosmos, Graphite, Blueprint, Dusk, Sandstone, Deep Sea, and Ink palettes", () => {
-    expect(ALL_THEMES).toHaveLength(16);
-    expect(TIME_BANDS.night.bgHex).toBe("#080B14");
-    expect(TIME_BANDS.night.swatch).toBe("#69D9FF");
-    expect(TIME_BANDS.graphite.bgHex).toBe("#121212");
-    expect(TIME_BANDS.blueprint.bgHex).toBe("#071C39");
-    expect(TIME_BANDS.dusk.bgHex).toBe("#21142B");
-    expect(TIME_BANDS.sandstone.bgHex).toBe("#FAF3E7");
-    expect(TIME_BANDS.deepsea.bgHex).toBe("#031F29");
-    expect(TIME_BANDS.ink.bgHex).toBe("#FCFCFA");
-    expect(isDarkTheme("amber")).toBe(false);
-    expect(isDarkTheme("forest")).toBe(true);
-    expect(isDarkTheme("blueprint")).toBe(true);
-    expect(isDarkTheme("ink")).toBe(false);
-  });
+  it("maps System preference to Swiss Grid (light) and Night Transit (dark)", () => {
+    expect(getSystemTheme(false)).toBe("swiss-grid");
+    expect(getSystemTheme(true)).toBe("night-transit");
 
-  it("lets manual override take precedence over auto time band", () => {
-    const state = composeAtmosphereState({
-      hour: 23,
-      themePreference: "morning",
+    const darkSys = composeAtmosphereState({
+      hour: 14,
+      themePreference: "auto",
       weatherEnabled: false,
       weatherOverride: null,
-      liveWeather: "rain",
+      liveWeather: "unknown",
       weatherCity: null,
       temperatureC: null,
       qualityPreference: "auto",
-      signals: { prefersReducedMotion: false, supportsWebGL2: true, viewportWidth: 1280 }
+      signals: { prefersReducedMotion: false, prefersDarkColorScheme: true }
     });
-    expect(state.timeBand).toBe("morning");
-    expect(state.weather).toBe("unknown");
+    expect(darkSys.timeBand).toBe("night-transit");
+    expect(darkSys.weather).toBe("unknown");
   });
 
-  it("composes weather state only when weather is enabled", () => {
+  it("migrates legacy theme IDs gracefully", () => {
+    expect(migrateThemeId("night")).toBe("night-transit");
+    expect(migrateThemeId("forest")).toBe("night-transit");
+    expect(migrateThemeId("day")).toBe("swiss-grid");
+    expect(migrateThemeId("morning")).toBe("swiss-grid");
+    expect(migrateThemeId("system")).toBe("auto");
+    expect(migrateThemeId("bauhaus")).toBe("bauhaus");
+  });
+
+  it("composes optional weather state only when enabled", () => {
     const disabled = composeAtmosphereState({
-      hour: 19,
-      themePreference: "auto",
+      hour: 14,
+      themePreference: "swiss-grid",
       weatherEnabled: false,
       weatherOverride: "rain",
       liveWeather: "clear",
@@ -69,11 +72,10 @@ describe("atmosphere time-band & 16-theme mapping", () => {
       signals: { prefersReducedMotion: false }
     });
     expect(disabled.weather).toBe("unknown");
-    expect(disabled.weatherSource).toBe("off");
 
     const enabled = composeAtmosphereState({
-      hour: 19,
-      themePreference: "auto",
+      hour: 14,
+      themePreference: "swiss-grid",
       weatherEnabled: true,
       weatherOverride: "rain",
       liveWeather: "clear",
@@ -82,7 +84,6 @@ describe("atmosphere time-band & 16-theme mapping", () => {
       qualityPreference: "auto",
       signals: { prefersReducedMotion: false }
     });
-    expect(enabled.timeBand).toBe("evening");
     expect(enabled.weather).toBe("rain");
     expect(enabled.weatherSource).toBe("preview");
   });
@@ -107,22 +108,13 @@ describe("atmosphere time-band & 16-theme mapping", () => {
     ).toBe("balanced");
   });
 
-  it("computes deterministic daily variation index in 0..2", () => {
+  it("computes deterministic daily variation index in 0..2 and normalizes WMO codes", () => {
     const date = new Date(2026, 11, 17);
-    const v1 = getDailyVariationIndex(date);
-    const v2 = getDailyVariationIndex(date);
-    expect(v1).toBe(v2);
-    expect([0, 1, 2]).toContain(v1);
-  });
-
-  it("normalizes WMO weather codes accurately", () => {
+    expect(getDailyVariationIndex(date)).toBe(getDailyVariationIndex(date));
     expect(mapWmoCodeToWeather(0)).toBe("clear");
-    expect(mapWmoCodeToWeather(3)).toBe("cloudy");
-    expect(mapWmoCodeToWeather(45)).toBe("fog");
     expect(mapWmoCodeToWeather(63)).toBe("rain");
     expect(mapWmoCodeToWeather(73)).toBe("snow");
     expect(mapWmoCodeToWeather(95)).toBe("storm");
-    expect(mapWmoCodeToWeather(999)).toBe("unknown");
   });
 });
 

@@ -101,6 +101,39 @@ export function CostTrackerDemo() {
       }}
     >
       {/* Top Bar: Question + Synthetic Label + Role Switch */}
+      {atmosphere.timeBand === "newsprint" && role === "admin" && (
+        <blockquote
+          style={{
+            margin: 0,
+            padding: "0.75rem 1rem",
+            borderLeft: "3px solid var(--accent)",
+            fontFamily: "var(--font-serif), Georgia, serif",
+            fontStyle: "italic",
+            fontSize: "1.05rem",
+            color: "var(--text-primary)"
+          }}
+        >
+          &ldquo;Counting every incoming request as a purchase would give the wrong answer; a retry can create another attempt without creating a second client charge.&rdquo;
+        </blockquote>
+      )}
+
+      {atmosphere.timeBand === "bauhaus" && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", fontSize: "0.75rem", fontWeight: 600 }} className="font-mono">
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+            <span style={{ width: "12px", height: "12px", borderRadius: "9999px", background: "#B82F24", border: "1.5px solid #202020" }} aria-hidden="true" />
+            Request (Circle)
+          </span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+            <span style={{ width: "12px", height: "12px", background: "#E9B63E", border: "1.5px solid #202020", transform: "rotate(45deg)" }} aria-hidden="true" />
+            Attempt (Diamond)
+          </span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+            <span style={{ width: "12px", height: "12px", background: "#2349B5", border: "1.5px solid #202020" }} aria-hidden="true" />
+            Result (Square)
+          </span>
+        </div>
+      )}
+
       <div
         style={{
           display: "flex",

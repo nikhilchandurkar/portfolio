@@ -26,7 +26,7 @@ function renderWithAtmosphere(ui: React.ReactElement) {
   return render(<AtmosphereProvider>{ui}</AtmosphereProvider>);
 }
 
-describe("Portfolio redesign UI", () => {
+describe("Portfolio 10-theme redesign UI", () => {
   it("renders opening screen copy, primary case-study link, and GitHub link", () => {
     renderWithAtmosphere(<HeroSection />);
     const h1 = screen.getByRole("heading", { level: 1 });
@@ -52,29 +52,26 @@ describe("Portfolio redesign UI", () => {
   it("runs cost tracker demo: baseline totals, timeout charge toggle, project filter, reset, and Team lead visibility", () => {
     renderWithAtmosphere(<CostTrackerDemo />);
 
-    // Baseline: Timeout, then success selected; Cost 4, Charges 10, Difference 6
     expect(screen.getByText(/Attempt 1 · timed out/i)).toBeTruthy();
     expect(screen.getByText("4 credits")).toBeTruthy();
     expect(screen.getByText("10 credits")).toBeTruthy();
     expect(screen.getByText("6 credits")).toBeTruthy();
 
-    // Toggle "Charge for the timed-out attempt" -> Cost becomes 6, Difference becomes 4
     const toggle = screen.getByRole("checkbox", { name: /Charge for the timed-out attempt/i });
     fireEvent.click(toggle);
     expect(screen.getByText("6 credits")).toBeTruthy();
     expect(screen.getByText("4 credits")).toBeTruthy();
 
-    // Filter by Pine -> 3 incoming, 2 credits cost, 5 credits charges, 3 credits difference
     fireEvent.click(screen.getByRole("button", { name: "Pine" }));
     expect(screen.getByText("3 credits")).toBeTruthy();
-    expect(screen.getByText(/3 incoming requests led to 1 provider attempts, 2 credits in provider cost, and 5 credits in client charges/i)).toBeTruthy();
+    expect(
+      screen.getByText(/3 incoming requests led to 1 provider attempts, 2 credits in provider cost, and 5 credits in client charges/i)
+    ).toBeTruthy();
 
-    // Reset restores Both + baseline
     fireEvent.click(screen.getByRole("button", { name: /Reset/i }));
     expect(screen.getByText("4 credits")).toBeTruthy();
     expect(screen.getByText("10 credits")).toBeTruthy();
 
-    // Switch to Team lead mode: Lake, commercial fields, and pricing controls hidden
     fireEvent.click(screen.getByRole("button", { name: "Team lead" }));
     expect(screen.queryByRole("checkbox", { name: /Charge for the timed-out attempt/i })).toBeNull();
     expect(screen.queryByText("10 credits")).toBeNull();
@@ -85,7 +82,6 @@ describe("Portfolio redesign UI", () => {
   it("renders numbered personal project tree with ChitChat retry flow and Portfolio engine comparison", () => {
     renderWithAtmosphere(<PersonalProjectTree />);
 
-    // 01 ChitChat
     expect(screen.getAllByText(/Meet at six\?/i).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Lose acknowledgement" }));
     expect(screen.getByText(/Uncertain \(no ack\)/i)).toBeTruthy();
@@ -94,38 +90,40 @@ describe("Portfolio redesign UI", () => {
     fireEvent.click(screen.getByRole("button", { name: /Reset ChitChat simulation/i }));
     expect(screen.getByText(/Draft ready/i)).toBeTruthy();
 
-    // 02 Portfolio engine
     const stillBtn = screen.getByRole("button", { name: "Still" });
     fireEvent.click(stillBtn);
     expect(stillBtn.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText(/freezes all motion/i)).toBeTruthy();
   });
 
-  it("opens Appearance panel from header and switches themes", () => {
+  it("opens Appearance gallery, previews themes, and supports Apply and Cancel", () => {
     renderWithAtmosphere(<Header />);
     const btn = screen.getByRole("button", { name: /Appearance/i });
     fireEvent.click(btn);
     expect(screen.getByRole("dialog", { name: /Appearance settings/i })).toBeTruthy();
-    const darkFilter = screen.getByRole("button", { name: "Dark" });
-    fireEvent.click(darkFilter);
-    expect(screen.getByText("Blueprint")).toBeTruthy();
-    expect(screen.getByText("Deep Sea")).toBeTruthy();
+
+    // Filter to Dark themes and select Night Transit + Apply
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    expect(screen.getByText(/02 · Night Transit/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: /02 · Night Transit/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(document.documentElement.dataset.theme).toBe("night-transit");
   });
 
-  it("opens and filters the command palette across 16 themes", () => {
+  it("opens and filters the command palette across all 10 themes", () => {
     renderWithAtmosphere(<CommandPalette />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     const search = screen.getByLabelText(/Search quick commands/i);
     expect(search).toBeTruthy();
-    fireEvent.change(search, { target: { value: "Emerald" } });
-    expect(screen.getByText(/Switch to Emerald Green Theme/i)).toBeTruthy();
+    fireEvent.change(search, { target: { value: "Bauhaus" } });
+    expect(screen.getByText(/Switch to Bauhaus Blocks/i)).toBeTruthy();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByLabelText(/Search quick commands/i)).toBeNull();
   });
 
   it("renders up to three verified Medium articles offline", () => {
     renderWithAtmosphere(<WritingSection />);
-    expect(screen.getAllByRole("link").length).toBeLessThanOrEqual(4); // 1 header link + 3 articles
+    expect(screen.getAllByRole("link").length).toBeLessThanOrEqual(4);
     expect(screen.getByText(/Database Architecture: SQL vs\. NoSQL/i)).toBeTruthy();
   });
 

@@ -108,7 +108,7 @@ export function HeroSculpture({
       metalness: 0.12,
       clearcoat: 1,
       clearcoatRoughness: 0.08,
-      wireframe: bandRef.current === "blueprint"
+      wireframe: bandRef.current === "industrial"
     });
     const loopMesh = new THREE.Mesh(torusGeo, loopMat);
     group.add(loopMesh);
@@ -189,7 +189,7 @@ export function HeroSculpture({
       const activeCfg = TIME_BANDS[bandRef.current];
       const accentColor = new THREE.Color(activeCfg.swatch);
       loopMat.color.lerp(accentColor, 0.12);
-      loopMat.wireframe = bandRef.current === "blueprint";
+      loopMat.wireframe = bandRef.current === "industrial";
       rimMat.color.lerp(accentColor, 0.12);
       pMat.color.lerp(accentColor, 0.12);
       rim.color.lerp(accentColor, 0.12);

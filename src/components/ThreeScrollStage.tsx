@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
-import type { TimeBand } from "@/lib/atmosphere";
+import { TIME_BANDS, type TimeBand } from "@/lib/atmosphere";
 import { useAtmosphere } from "./AtmosphereProvider";
 
 export type GelMood = "squish" | "excited" | "curious";
@@ -18,109 +18,18 @@ interface ThemePalette3D {
 }
 
 function getThemePalette3D(band: TimeBand): ThemePalette3D {
-  switch (band) {
-    case "morning":
-      return {
-        core: 0x5eead4,
-        attenuation: 0x14b8a6,
-        rimLight: 0x99f6e4,
-        auraColor: 0x2dd4bf,
-        plasmaA: "#14b8a6",
-        plasmaB: "#fde047",
-        eyeColor: 0x091614
-      };
-    case "evening":
-      return {
-        core: 0xfdba74,
-        attenuation: 0xfb7185,
-        rimLight: 0xfed7aa,
-        auraColor: 0xfb923c,
-        plasmaA: "#f97316",
-        plasmaB: "#e879f9",
-        eyeColor: 0x1a0c08
-      };
-    case "amber":
-      return {
-        core: 0xfde047,
-        attenuation: 0xf59e0b,
-        rimLight: 0xfef08a,
-        auraColor: 0xeab308,
-        plasmaA: "#eab308",
-        plasmaB: "#f97316",
-        eyeColor: 0x1c1406
-      };
-    case "emerald":
-      return {
-        core: 0x6ee7b7,
-        attenuation: 0x10b981,
-        rimLight: 0xa7f3d0,
-        auraColor: 0x059669,
-        plasmaA: "#059669",
-        plasmaB: "#fde047",
-        eyeColor: 0x072219
-      };
-    case "matcha":
-      return {
-        core: 0xbef264,
-        attenuation: 0x65a30d,
-        rimLight: 0xd9f99d,
-        auraColor: 0x84cc16,
-        plasmaA: "#65a30d",
-        plasmaB: "#facc15",
-        eyeColor: 0x172108
-      };
-    case "coral":
-      return {
-        core: 0xfda4af,
-        attenuation: 0xf43f5e,
-        rimLight: 0xfecdd3,
-        auraColor: 0xe11d48,
-        plasmaA: "#e11d48",
-        plasmaB: "#fb923c",
-        eyeColor: 0x240f0c
-      };
-    case "violet":
-      return {
-        core: 0xc4b5fd,
-        attenuation: 0x8b5cf6,
-        rimLight: 0xddd6fe,
-        auraColor: 0x7c3aed,
-        plasmaA: "#7c3aed",
-        plasmaB: "#f472b6",
-        eyeColor: 0x170f2e
-      };
-    case "forest":
-      return {
-        core: 0x34d399,
-        attenuation: 0x10b981,
-        rimLight: 0x6ee7b7,
-        auraColor: 0x34d399,
-        plasmaA: "#10b981",
-        plasmaB: "#a3e635",
-        eyeColor: 0x03140f
-      };
-    case "night":
-      return {
-        core: 0x60a5fa,
-        attenuation: 0x38bdf8,
-        rimLight: 0x93c5fd,
-        auraColor: 0x60a5fa,
-        plasmaA: "#38bdf8",
-        plasmaB: "#a78bfa",
-        eyeColor: 0x070c18
-      };
-    case "day":
-    default:
-      return {
-        core: 0x60a5fa,
-        attenuation: 0x3b82f6,
-        rimLight: 0xbfdbfe,
-        auraColor: 0x3b82f6,
-        plasmaA: "#3b82f6",
-        plasmaB: "#c084fc",
-        eyeColor: 0x09090b
-      };
-  }
+  const cfg = TIME_BANDS[band] ?? TIME_BANDS["swiss-grid"];
+  const accentNum = parseInt(cfg.swatch.replace("#", ""), 16);
+  const textNum = parseInt(cfg.textHex.replace("#", ""), 16);
+  return {
+    core: accentNum,
+    attenuation: accentNum,
+    rimLight: textNum,
+    auraColor: accentNum,
+    plasmaA: cfg.swatch,
+    plasmaB: cfg.secondaryHex,
+    eyeColor: textNum
+  };
 }
 
 function buildStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
