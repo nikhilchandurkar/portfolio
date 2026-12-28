@@ -18,48 +18,68 @@ export function HeroSection() {
   };
 
   return (
-    <section id="top" className="section-block" aria-label="Introduction">
+    <section
+      id="top"
+      className="section-block"
+      aria-label="Introduction"
+      style={{ paddingTop: "clamp(3.5rem, 8vw, 6rem)", paddingBottom: "clamp(3rem, 6vw, 4.5rem)" }}
+    >
       <div className="container-shell">
         <div
           style={{
             display: "flex",
             flexWrap: "wrap-reverse",
-            alignItems: "center",
+            alignItems: "flex-end",
             justifyContent: "space-between",
-            gap: "1.5rem",
-            marginBottom: "1.25rem"
+            gap: "2rem",
+            marginBottom: "1.75rem"
           }}
         >
-          <div style={{ flex: "1 1 380px" }}>
-            <h1 style={{ fontSize: "clamp(1.85rem, 3.8vw, 2.35rem)", marginBottom: "0.4rem" }}>
-              {profile.displayName}
-            </h1>
-            <p style={{ margin: 0, fontSize: "0.95rem", color: "var(--text-secondary)" }}>
+          <div style={{ flex: "1 1 460px" }}>
+            <p
+              className="font-mono"
+              style={{
+                margin: "0 0 0.7rem",
+                fontSize: "0.78rem",
+                color: "var(--text-secondary)",
+                letterSpacing: "0.02em"
+              }}
+            >
               Backend Engineer · {profile.location}
             </p>
+            <h1 style={{ fontSize: "clamp(2.35rem, 5.5vw, 3.4rem)", letterSpacing: "-0.035em", lineHeight: 1.06 }}>
+              {profile.displayName}
+            </h1>
           </div>
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.avatarUrl}
             alt={profile.displayName}
-            width={72}
-            height={72}
+            width={88}
+            height={88}
             style={{
-              width: "72px",
-              height: "72px",
-              borderRadius: "12px",
-              objectFit: "cover",
-              border: "1px solid var(--border)"
+              width: "88px",
+              height: "88px",
+              borderRadius: "999px",
+              objectFit: "cover"
             }}
           />
         </div>
 
-        <p style={{ margin: "0 0 1.4rem", fontSize: "1.06rem", color: "var(--text-primary)", maxWidth: "62ch" }}>
+        <p
+          style={{
+            margin: "0 0 2rem",
+            fontSize: "clamp(1.06rem, 2vw, 1.22rem)",
+            lineHeight: 1.55,
+            color: "var(--text-secondary)",
+            maxWidth: "58ch"
+          }}
+        >
           I build Python and Django backends—mostly financial and banking API gateways, document OCR pipelines, and real-time messaging systems.
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.65rem 1.1rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem 1.35rem" }}>
           <a
             href={profile.links.resume}
             download="Nikhil_Chandurkar_Resume.pdf"

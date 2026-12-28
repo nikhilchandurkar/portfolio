@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Minimalist Personal Site Styles
+   Editorial Personal Portfolio Styles — Open Canvas, No Boxed Cards
    ========================================================================== */
 
 .site-header {
@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 60px;
+  min-height: 62px;
 }
 
 .brand-link {
@@ -26,7 +26,7 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .nav-link {
@@ -47,8 +47,8 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  border-radius: 999px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
@@ -56,7 +56,7 @@
 }
 
 .icon-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border);
   background: var(--accent-soft);
 }
 
@@ -65,12 +65,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: 8px;
+  padding: 0.56rem 1.1rem;
+  border-radius: 999px;
   border: 1px solid transparent;
   background: var(--accent);
   color: var(--accent-contrast);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -78,7 +78,7 @@
 }
 
 .btn-primary:hover {
-  opacity: 0.88;
+  opacity: 0.86;
 }
 
 .btn-secondary {
@@ -86,12 +86,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.52rem 0.95rem;
-  border-radius: 8px;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: var(--surface-raised);
+  background: transparent;
   color: var(--text-primary);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -100,40 +100,150 @@
 
 .btn-secondary:hover {
   border-color: var(--text-primary);
-  background: var(--surface);
-}
-
-.card-surface {
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.24rem 0.62rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-primary);
-  font-size: 0.76rem;
-  font-weight: 500;
+  background: var(--accent-soft);
 }
 
 .section-block {
-  padding-block: clamp(2.25rem, 4.5vw, 3.25rem);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
   border-bottom: 1px solid var(--border);
 }
 
 .section-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 1.15rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 0.55rem;
+}
+
+/* Asymmetric editorial grid: narrow left index/heading, wide right showcase */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 3rem;
+}
+
+@media (min-width: 820px) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Split showcase for featured work & projects */
+.showcase-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 2.75rem;
+}
+
+@media (min-width: 860px) {
+  .showcase-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+}
+
+/* Open underline tabs (no box chrome) */
+.underline-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.underline-tab {
+  position: relative;
+  padding: 0.45rem 0 0.6rem;
+  border: none;
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.underline-tab:hover {
+  color: var(--text-primary);
+}
+
+.underline-tab[aria-selected="true"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.underline-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+/* Borderless flow diagram & code callout */
+.flow-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.35rem;
+}
+
+.flow-node {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.flow-arrow {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.rule-callout {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 1rem;
+}
+
+/* Clean borderless screenshot presentation */
+.showcase-media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .showcase-media {
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Inline typographic tech list (no pill boxes) */
+.tech-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.1rem;
+}
+
+.tech-inline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Clean 4-col stack grid for About */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem 1.25rem;
 }
 
 .inline-link {
@@ -158,25 +268,32 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--border);
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--border);
   text-decoration: none;
   color: var(--text-primary);
-  transition: opacity 140ms ease;
+  transition: padding-left 140ms ease;
 }
 
 .writing-row:last-child {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border);
 }
 
 .writing-row:hover {
-  opacity: 0.72;
+  padding-left: 0.35rem;
 }
 
-@media (max-width: 560px) {
+.site-footer {
+  padding-block: 2.5rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
   .desktop-nav {
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
+
   .writing-row {
     flex-direction: column;
     gap: 0.25rem;

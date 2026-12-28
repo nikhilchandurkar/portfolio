@@ -69,9 +69,9 @@ code, pre, .font-mono {
 
 .container-shell {
   width: 100%;
-  max-width: 780px;
+  max-width: 1040px;
   margin-inline: auto;
-  padding-inline: clamp(1.1rem, 4vw, 2rem);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .skip-link {

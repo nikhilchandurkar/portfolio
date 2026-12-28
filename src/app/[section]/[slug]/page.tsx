@@ -80,9 +80,9 @@ export default async function CaseStudyRoute({
             <p style={{ margin: 0, color: "var(--text-secondary)" }}>
               {professionalCaseStudy.shortDescription}
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+            <div className="tech-inline-list">
               {professionalCaseStudy.stack.map((tech) => (
-                <span key={tech} className="chip font-mono">
+                <span key={tech} className="tech-inline-item font-mono">
                   {tech}
                 </span>
               ))}
@@ -100,7 +100,7 @@ export default async function CaseStudyRoute({
 
           <section style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <h2 style={{ fontSize: "1.25rem" }}>Who uses it</h2>
-            <div className="card-surface" style={{ overflowX: "auto", padding: "0.4rem 0.9rem" }}>
+            <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.88rem" }}>
                 <thead>
                   <tr style={{ borderBottom: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
@@ -166,9 +166,9 @@ export default async function CaseStudyRoute({
           </span>
           <h1 style={{ fontSize: "clamp(1.75rem, 3.8vw, 2.35rem)" }}>{project.title}</h1>
           <p style={{ margin: 0, color: "var(--text-secondary)" }}>{project.summary}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+          <div className="tech-inline-list">
             {project.stack.map((tech) => (
-              <span key={tech} className="chip font-mono">
+              <span key={tech} className="tech-inline-item font-mono">
                 {tech}
               </span>
             ))}
