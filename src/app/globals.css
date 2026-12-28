@@ -1,7 +1,5 @@
 /* ==========================================================================
-   10 Distinct Portfolio Design Directions
-   Each theme defines complete semantic colours, radii, typography & layout tokens.
-   220ms deliberate crossfade without layout shift.
+   Minimalist Personal Portfolio — Natural Light & Dark Tokens
    ========================================================================== */
 
 *,
@@ -10,283 +8,33 @@
   box-sizing: border-box;
 }
 
-:root {
+:root,
+[data-theme="light"] {
   color-scheme: light;
-  --page-bg: #F6F5F0;
-  --surface: #ECEAE2;
+  --page-bg: #FAF9F6;
+  --surface: #F3F1EC;
   --surface-raised: #FFFFFF;
-  --surface-muted: #E4E2D8;
-  --text-primary: #161616;
-  --text-secondary: #525252;
-  --accent: #C42328;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(196, 35, 40, 0.1);
-  --border: rgba(22, 22, 22, 0.14);
-  --border-strong: rgba(22, 22, 22, 0.3);
-  --focus-ring: #C42328;
-  --ink: #C42328;
-  --word: #FFFFFF;
-  --deco-blue: #2349B5;
-  --deco-yellow: #E9B63E;
-  --shadow-soft: none;
-  --radius-card: 0px;
-  --radius-control: 0px;
-  --radius-pill: 0px;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --accent: #18181B;
+  --accent-contrast: #FAF9F6;
+  --accent-soft: rgba(24, 24, 27, 0.06);
+  --border: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.22);
 }
 
-/* 11 — Deep Marine (Abyssal Fluid Default) */
-[data-theme="abyssal"] {
+[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #020B14;
-  --surface: #061626;
-  --surface-raised: rgba(9, 32, 53, 0.78);
-  --surface-muted: #0C2A45;
-  --text-primary: #E6FAF8;
-  --text-secondary: #8BB8C4;
-  --accent: #38EFD7;
-  --accent-contrast: #020B14;
-  --accent-soft: rgba(56, 239, 215, 0.14);
-  --border: rgba(56, 239, 215, 0.16);
-  --border-strong: rgba(56, 239, 215, 0.34);
-  --focus-ring: #38EFD7;
-  --ink: #38EFD7;
-  --word: #020B14;
-  --shadow-soft: 0 18px 46px rgba(0, 8, 18, 0.65);
-  --radius-card: 14px;
-  --radius-control: 10px;
-  --radius-pill: 9999px;
-}
-
-/* 01 — Swiss Grid (Default Light) */
-[data-theme="swiss-grid"] {
-  color-scheme: light;
-  --page-bg: #F6F5F0;
-  --surface: #EFECE3;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #E5E2D7;
-  --text-primary: #161616;
-  --text-secondary: #525252;
-  --accent: #C42328;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(196, 35, 40, 0.09);
-  --border: rgba(22, 22, 22, 0.14);
-  --border-strong: rgba(22, 22, 22, 0.3);
-  --focus-ring: #C42328;
-  --ink: #C42328;
-  --word: #FFFFFF;
-  --shadow-soft: none;
-  --radius-card: 0px;
-  --radius-control: 0px;
-  --radius-pill: 0px;
-}
-
-/* 02 — Night Transit (Dark System Default) */
-[data-theme="night-transit"] {
-  color-scheme: dark;
-  --page-bg: #10151D;
-  --surface: #161F2A;
-  --surface-raised: #1C2632;
-  --surface-muted: #243140;
-  --text-primary: #F3F7FB;
-  --text-secondary: #B0BFCC;
-  --accent: #FFD166;
-  --accent-contrast: #10151D;
-  --accent-soft: rgba(255, 209, 102, 0.14);
-  --border: rgba(243, 247, 251, 0.14);
-  --border-strong: rgba(243, 247, 251, 0.28);
-  --focus-ring: #FFD166;
-  --ink: #FFD166;
-  --word: #10151D;
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --radius-card: 8px;
-  --radius-control: 6px;
-  --radius-pill: 9999px;
-}
-
-/* 03 — Newsprint (Light Editorial) */
-[data-theme="newsprint"] {
-  color-scheme: light;
-  --page-bg: #F8F5ED;
-  --surface: #F2EEE3;
-  --surface-raised: #FFFDF8;
-  --surface-muted: #EAE4D5;
-  --text-primary: #25211D;
-  --text-secondary: #5E554B;
-  --accent: #635032;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(99, 80, 50, 0.1);
-  --border: rgba(37, 33, 29, 0.16);
-  --border-strong: rgba(37, 33, 29, 0.34);
-  --focus-ring: #635032;
-  --ink: #635032;
-  --word: #FFFFFF;
-  --shadow-soft: none;
-  --radius-card: 2px;
-  --radius-control: 2px;
-  --radius-pill: 2px;
-}
-
-/* 04 — Ultramarine (Saturated Poster Dark) */
-[data-theme="ultramarine"] {
-  color-scheme: dark;
-  --page-bg: #1736C7;
-  --surface: #122DB0;
-  --surface-raised: #102A9D;
-  --surface-muted: #0D2280;
-  --text-primary: #FFFFFF;
-  --text-secondary: #DFE5FF;
-  --accent: #FFFFFF;
-  --accent-contrast: #1736C7;
-  --accent-soft: rgba(255, 255, 255, 0.16);
-  --border: rgba(255, 255, 255, 0.24);
-  --border-strong: rgba(255, 255, 255, 0.48);
-  --focus-ring: #FFFFFF;
-  --ink: #FFFFFF;
-  --word: #1736C7;
-  --shadow-soft: none;
-  --radius-card: 0px;
-  --radius-control: 0px;
-  --radius-pill: 0px;
-}
-
-/* 05 — Industrial Workshop (Light) */
-[data-theme="industrial"] {
-  color-scheme: light;
-  --page-bg: #E7E5DF;
-  --surface: #DFDDD6;
-  --surface-raised: #F8F7F2;
-  --surface-muted: #D5D2C9;
-  --text-primary: #202622;
-  --text-secondary: #4F5851;
-  --accent: #B54718;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(181, 71, 24, 0.11);
-  --border: rgba(32, 38, 34, 0.18);
-  --border-strong: rgba(32, 38, 34, 0.36);
-  --focus-ring: #B54718;
-  --ink: #B54718;
-  --word: #FFFFFF;
-  --shadow-soft: 0 2px 0 rgba(32, 38, 34, 0.08);
-  --radius-card: 2px;
-  --radius-control: 2px;
-  --radius-pill: 2px;
-}
-
-/* 06 — Bauhaus Blocks (Light) */
-[data-theme="bauhaus"] {
-  color-scheme: light;
-  --page-bg: #F4F0E5;
-  --surface: #EAE5D7;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #E2DCCB;
-  --text-primary: #202020;
-  --text-secondary: #55524A;
-  --accent: #B82F24;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(184, 47, 36, 0.12);
-  --border: rgba(32, 32, 32, 0.22);
-  --border-strong: #202020;
-  --focus-ring: #2349B5;
-  --ink: #B82F24;
-  --word: #FFFFFF;
-  --deco-blue: #2349B5;
-  --deco-yellow: #E9B63E;
-  --shadow-soft: 4px 4px 0 #202020;
-  --radius-card: 0px;
-  --radius-control: 0px;
-  --radius-pill: 0px;
-}
-
-/* 07 — Soft Product Studio (Light) */
-[data-theme="soft-studio"] {
-  color-scheme: light;
-  --page-bg: #FFF7F3;
-  --surface: #F9ECE7;
-  --surface-raised: #FFFFFF;
-  --surface-muted: #F2E1DA;
-  --text-primary: #292325;
-  --text-secondary: #63585D;
-  --accent: #873C54;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(135, 60, 84, 0.1);
-  --border: rgba(41, 35, 37, 0.12);
-  --border-strong: rgba(41, 35, 37, 0.24);
-  --focus-ring: #873C54;
-  --ink: #873C54;
-  --word: #FFFFFF;
-  --shadow-soft: 0 12px 32px rgba(41, 35, 37, 0.06);
-  --radius-card: 18px;
-  --radius-control: 12px;
-  --radius-pill: 9999px;
-}
-
-/* 08 — Copper on Charcoal (Dark) */
-[data-theme="copper"] {
-  color-scheme: dark;
-  --page-bg: #1C1917;
-  --surface: #24201E;
-  --surface-raised: #292524;
-  --surface-muted: #342F2D;
-  --text-primary: #F6F0EB;
-  --text-secondary: #C6B9AD;
-  --accent: #F1B184;
-  --accent-contrast: #1C1917;
-  --accent-soft: rgba(241, 177, 132, 0.14);
-  --border: rgba(246, 240, 235, 0.14);
-  --border-strong: rgba(241, 177, 132, 0.34);
-  --focus-ring: #F1B184;
-  --ink: #F1B184;
-  --word: #1C1917;
-  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.45);
-  --radius-card: 8px;
-  --radius-control: 6px;
-  --radius-pill: 6px;
-}
-
-/* 09 — Monospace Document (Dark) */
-[data-theme="monospace-doc"] {
-  color-scheme: dark;
-  --page-bg: #181A23;
-  --surface: #1E212D;
-  --surface-raised: #242734;
-  --surface-muted: #2D3142;
-  --text-primary: #F3F4F6;
-  --text-secondary: #B3B7C9;
-  --accent: #C4B7FF;
-  --accent-contrast: #181A23;
-  --accent-soft: rgba(196, 183, 255, 0.14);
-  --border: rgba(243, 244, 246, 0.12);
-  --border-strong: rgba(196, 183, 255, 0.32);
-  --focus-ring: #C4B7FF;
-  --ink: #C4B7FF;
-  --word: #181A23;
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --radius-card: 6px;
-  --radius-control: 6px;
-  --radius-pill: 6px;
-}
-
-/* 10 — Mountain Lodge (Light) */
-[data-theme="mountain-lodge"] {
-  color-scheme: light;
-  --page-bg: #F3F0E8;
-  --surface: #EAE6DC;
-  --surface-raised: #FCFAF4;
-  --surface-muted: #E1DDD1;
-  --text-primary: #253230;
-  --text-secondary: #58635D;
-  --accent: #285A54;
-  --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(40, 90, 84, 0.1);
-  --border: rgba(37, 50, 48, 0.14);
-  --border-strong: rgba(37, 50, 48, 0.28);
-  --focus-ring: #285A54;
-  --ink: #285A54;
-  --word: #FFFFFF;
-  --shadow-soft: 0 8px 24px rgba(37, 50, 48, 0.05);
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --radius-pill: 9999px;
+  --page-bg: #0C0C0E;
+  --surface: #141417;
+  --surface-raised: #19191D;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --accent: #F4F4F5;
+  --accent-contrast: #0C0C0E;
+  --accent-soft: rgba(244, 244, 245, 0.08);
+  --border: rgba(244, 244, 245, 0.1);
+  --border-strong: rgba(244, 244, 245, 0.22);
 }
 
 body {
@@ -296,40 +44,17 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 400;
-  line-height: 1.6;
-  overflow-x: clip;
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-.site-content-layer {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-h1, h2 {
-  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-  text-wrap: balance;
-  margin: 0;
-}
-
-[data-theme="newsprint"] h1,
-[data-theme="newsprint"] h2 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-h3, h4 {
+h1, h2, h3, h4 {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   margin: 0;
 }
 
@@ -337,53 +62,16 @@ code, pre, .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
-}
-
-.gel-surface {
-  position: relative;
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
-  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
-}
-
-.gel-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.3rem 0.72rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-raised);
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.3;
-  transition: border-color 180ms ease, background-color 220ms ease, color 220ms ease;
-}
-
-.gel-chip:hover {
-  border-color: var(--accent);
 }
 
 .container-shell {
   width: 100%;
-  max-width: 1280px;
+  max-width: 780px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.5vw, 2rem);
-}
-
-.section-pad {
-  padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+  padding-inline: clamp(1.1rem, 4vw, 2rem);
 }
 
 .skip-link {
@@ -391,13 +79,12 @@ code, pre, .font-mono {
   top: -100px;
   left: 1rem;
   z-index: 100;
-  padding: 0.65rem 1.1rem;
-  border-radius: var(--radius-control);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
   background: var(--accent);
   color: var(--accent-contrast);
   font-weight: 600;
   text-decoration: none;
-  transition: top 160ms ease;
 }
 .skip-link:focus {
   top: 1rem;
@@ -408,7 +95,6 @@ code, pre, .font-mono {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

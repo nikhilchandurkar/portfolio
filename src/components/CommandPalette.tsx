@@ -2,18 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Search,
-  Copy,
-  Check,
-  ArrowRight,
-  Sun,
-  Moon,
-  Download
-} from "lucide-react";
+import { Search, Copy, Check, ArrowRight, Sun, Moon, Download } from "lucide-react";
 import { profile } from "@/content/profile";
 import { ENABLE_PROFESSIONAL_CASE_STUDY } from "@/content/professionalCaseStudy";
-import { ALL_THEMES, TIME_BANDS } from "@/lib/atmosphere";
 import { useAtmosphere } from "./AtmosphereProvider";
 
 interface PaletteCommand {
@@ -21,13 +12,12 @@ interface PaletteCommand {
   group: string;
   label: string;
   hint?: string;
-  isDarkThemeCmd?: boolean;
   run: () => void;
 }
 
 export function CommandPalette() {
   const router = useRouter();
-  const { setThemePreference, resetAutoAtmosphere } = useAtmosphere();
+  const { atmosphere, toggleTheme } = useAtmosphere();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -50,17 +40,8 @@ export function CommandPalette() {
         setOpen(false);
       }
     };
-    const onCustomOpen = () => {
-      setQuery("");
-      setSelectedIndex(0);
-      setOpen(true);
-    };
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("open-command-palette", onCustomOpen);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("open-command-palette", onCustomOpen);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   useEffect(() => {
@@ -80,35 +61,14 @@ export function CommandPalette() {
       document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
     };
 
-    const themeCommands: PaletteCommand[] = ALL_THEMES.map((id) => {
-      const cfg = TIME_BANDS[id];
-      return {
-        id: `thm-${id}`,
-        group: "Themes",
-        label: `Switch to ${cfg.label} (${cfg.styleNote})`,
-        hint: cfg.isDark ? "Dark" : "Light",
-        isDarkThemeCmd: cfg.isDark,
-        run: () => {
-          setThemePreference(id, true);
-          setOpen(false);
-        }
-      };
-    });
-
-    const navCommands: PaletteCommand[] = [
+    return [
       ...(ENABLE_PROFESSIONAL_CASE_STUDY
         ? [
+            { id: "nav-work", group: "Navigate", label: "Work", hint: "#work", run: () => jump("#work") },
             {
-              id: "nav-prof",
-              group: "Navigate",
-              label: "Professional Work · Cost Tracker",
-              hint: "#professional-work",
-              run: () => jump("#professional-work")
-            },
-            {
-              id: "page-prof",
+              id: "page-work",
               group: "Case Study",
-              label: "Open API Platform Case Study",
+              label: "API Platform Case Study",
               hint: "/work/api-platform",
               run: () => {
                 setOpen(false);
@@ -117,16 +77,19 @@ export function CommandPalette() {
             }
           ]
         : []),
-      { id: "nav-tree", group: "Navigate", label: "Personal Projects Tree", hint: "#personal-projects", run: () => jump("#personal-projects") },
-      { id: "nav-chitchat", group: "Navigate", label: "01 · ChitChat Retry Simulation", hint: "#chitchat", run: () => jump("#chitchat") },
-      { id: "nav-engine", group: "Navigate", label: "02 · Portfolio Engine Comparison", hint: "#portfolio-engine", run: () => jump("#portfolio-engine") },
-      { id: "nav-writing", group: "Navigate", label: "Technical Writing", hint: "#writing", run: () => jump("#writing") },
+      { id: "nav-projects", group: "Navigate", label: "Projects", hint: "#projects", run: () => jump("#projects") },
+      { id: "nav-writing", group: "Navigate", label: "Writing", hint: "#writing", run: () => jump("#writing") },
       { id: "nav-about", group: "Navigate", label: "About", hint: "#about", run: () => jump("#about") },
-      { id: "nav-contact", group: "Navigate", label: "Contact", hint: "#contact", run: () => jump("#contact") }
-    ];
-
-    return [
-      ...navCommands,
+      {
+        id: "act-theme",
+        group: "Appearance",
+        label: atmosphere.timeBand === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
+        hint: "Theme",
+        run: () => {
+          toggleTheme();
+          setOpen(false);
+        }
+      },
       {
         id: "act-email",
         group: "Actions",
@@ -156,37 +119,16 @@ export function CommandPalette() {
       },
       {
         id: "act-github",
-        group: "Actions",
-        label: "Open GitHub Profile",
+        group: "Links",
+        label: "Open GitHub",
         hint: "github.com",
         run: () => {
           window.open(profile.links.github, "_blank", "noopener,noreferrer");
           setOpen(false);
         }
-      },
-      {
-        id: "act-linkedin",
-        group: "Actions",
-        label: "Open LinkedIn Profile",
-        hint: "linkedin.com",
-        run: () => {
-          window.open(profile.links.linkedin, "_blank", "noopener,noreferrer");
-          setOpen(false);
-        }
-      },
-      ...themeCommands,
-      {
-        id: "thm-auto",
-        group: "Themes",
-        label: "Auto Time-of-Day Theme",
-        hint: "Auto",
-        run: () => {
-          resetAutoAtmosphere();
-          setOpen(false);
-        }
       }
     ];
-  }, [copiedEmail, router, setThemePreference, resetAutoAtmosphere]);
+  }, [atmosphere.timeBand, copiedEmail, router, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -215,32 +157,16 @@ export function CommandPalette() {
         position: "fixed",
         inset: 0,
         zIndex: 95,
-        background: "rgba(0, 0, 0, 0.55)",
+        background: "rgba(0, 0, 0, 0.45)",
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "center",
         padding: "min(14vh, 110px) 1rem 1rem"
       }}
     >
-      <div
-        className="gel-surface"
-        style={{
-          width: "min(560px, 100%)",
-          overflow: "hidden",
-          display: "flex",
-          flexDirection: "column"
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.65rem",
-            padding: "0.85rem 1rem",
-            borderBottom: "1px solid var(--border)"
-          }}
-        >
-          <Search size={17} style={{ color: "var(--text-secondary)", flexShrink: 0 }} aria-hidden="true" />
+      <div className="card-surface" style={{ width: "min(500px, 100%)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", padding: "0.8rem 1rem", borderBottom: "1px solid var(--border)" }}>
+          <Search size={16} style={{ color: "var(--text-secondary)" }} aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -261,86 +187,66 @@ export function CommandPalette() {
                 filtered[safeIndex].run();
               }
             }}
-            placeholder="Jump to chapter, switch theme, or copy email..."
+            placeholder="Search sections or actions..."
             aria-label="Search quick commands"
             style={{
               flex: 1,
-              minWidth: 0,
               border: 0,
               outline: "none",
               background: "transparent",
               color: "var(--text-primary)",
-              fontSize: "0.95rem",
+              fontSize: "0.92rem",
               fontFamily: "inherit"
             }}
           />
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="gel-chip"
-            style={{ cursor: "pointer", fontSize: "0.7rem", padding: "0.18rem 0.5rem" }}
-          >
+          <button type="button" onClick={() => setOpen(false)} className="chip" style={{ cursor: "pointer" }}>
             Esc
           </button>
         </div>
 
-        <div
-          role="listbox"
-          style={{
-            maxHeight: "340px",
-            overflowY: "auto",
-            padding: "0.45rem"
-          }}
-        >
-          {filtered.length === 0 ? (
-            <div style={{ padding: "1.25rem", textAlign: "center", fontSize: "0.88rem", color: "var(--text-secondary)" }}>
-              No matching commands
-            </div>
-          ) : (
-            filtered.map((cmd, idx) => {
-              const isSelected = idx === safeIndex;
-              return (
-                <button
-                  key={cmd.id}
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  onClick={cmd.run}
-                  style={{
-                    width: "100%",
-                    border: 0,
-                    borderRadius: "10px",
-                    padding: "0.56rem 0.75rem",
-                    background: isSelected ? "var(--accent-soft)" : "transparent",
-                    color: isSelected ? "var(--accent)" : "var(--text-primary)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "0.75rem",
-                    cursor: "pointer",
-                    textAlign: "left"
-                  }}
-                >
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontSize: "0.88rem", fontWeight: 500 }}>
-                    {cmd.id === "act-email" ? (
-                      copiedEmail ? <Check size={14} /> : <Copy size={14} />
-                    ) : cmd.id === "act-resume" ? (
-                      <Download size={14} />
-                    ) : cmd.group === "Themes" ? (
-                      cmd.isDarkThemeCmd ? <Moon size={14} /> : <Sun size={14} />
-                    ) : (
-                      <ArrowRight size={14} />
-                    )}
-                    <span>{cmd.label}</span>
-                  </span>
-                  <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
-                    {cmd.hint ?? cmd.group}
-                  </span>
-                </button>
-              );
-            })
-          )}
+        <div role="listbox" style={{ maxHeight: "320px", overflowY: "auto", padding: "0.4rem" }}>
+          {filtered.map((cmd, idx) => {
+            const isSelected = idx === safeIndex;
+            return (
+              <button
+                key={cmd.id}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onMouseEnter={() => setSelectedIndex(idx)}
+                onClick={cmd.run}
+                style={{
+                  width: "100%",
+                  border: 0,
+                  borderRadius: "8px",
+                  padding: "0.52rem 0.72rem",
+                  background: isSelected ? "var(--accent-soft)" : "transparent",
+                  color: "var(--text-primary)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  cursor: "pointer",
+                  textAlign: "left"
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontSize: "0.86rem", fontWeight: 500 }}>
+                  {cmd.id === "act-email" ? (
+                    copiedEmail ? <Check size={14} /> : <Copy size={14} />
+                  ) : cmd.id === "act-resume" ? (
+                    <Download size={14} />
+                  ) : cmd.id === "act-theme" ? (
+                    atmosphere.timeBand === "dark" ? <Sun size={14} /> : <Moon size={14} />
+                  ) : (
+                    <ArrowRight size={14} />
+                  )}
+                  <span>{cmd.label}</span>
+                </span>
+                <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
+                  {cmd.hint}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
