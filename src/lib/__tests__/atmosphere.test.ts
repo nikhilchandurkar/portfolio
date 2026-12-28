@@ -14,9 +14,11 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
 describe("10-theme registry, system mapping, and legacy migration", () => {
-  it("defaults to Swiss Grid and defines all 10 themes with exact palette tokens", () => {
-    expect(DEFAULT_THEME).toBe("swiss-grid");
-    expect(ALL_THEMES).toHaveLength(10);
+  it("defaults to Deep Marine (abyssal) and defines all 11 themes with exact palette tokens", () => {
+    expect(DEFAULT_THEME).toBe("abyssal");
+    expect(ALL_THEMES).toHaveLength(11);
+    expect(TIME_BANDS.abyssal.bgHex).toBe("#020B14");
+    expect(TIME_BANDS.abyssal.swatch).toBe("#38EFD7");
     expect(TIME_BANDS["swiss-grid"].bgHex).toBe("#F6F5F0");
     expect(TIME_BANDS["swiss-grid"].swatch).toBe("#C42328");
     expect(TIME_BANDS["night-transit"].bgHex).toBe("#10151D");

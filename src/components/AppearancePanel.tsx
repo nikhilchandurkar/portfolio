@@ -40,6 +40,18 @@ function ThemeThumbnailSvg({ id }: { id: TimeBand }) {
       aria-hidden="true"
     >
       {/* Left navigation / tree pattern per theme */}
+      {id === "abyssal" && (
+        <>
+          <polygon points="30,0 74,0 54,86 10,86" fill={cfg.swatch} fillOpacity="0.12" />
+          <polygon points="90,0 132,0 116,86 78,86" fill={cfg.swatch} fillOpacity="0.09" />
+          <rect x="14" y="20" width="54" height="9" rx="3" fill={cfg.textHex} />
+          <rect x="14" y="36" width="40" height="12" rx="4" fill={cfg.swatch} />
+          <circle cx="132" cy="43" r="22" fill="none" stroke={cfg.swatch} strokeOpacity="0.45" strokeWidth="1.5" />
+          <circle cx="132" cy="43" r="11" fill="none" stroke={cfg.swatch} strokeWidth="1.5" />
+          <circle cx="132" cy="43" r="4" fill={cfg.swatch} />
+        </>
+      )}
+
       {id === "swiss-grid" && (
         <>
           <line x1="22" y1="10" x2="22" y2="76" stroke={cfg.swatch} strokeWidth="2" />

@@ -1,4 +1,5 @@
 export type TimeBand =
+  | "abyssal"
   | "swiss-grid"
   | "night-transit"
   | "newsprint"
@@ -40,6 +41,7 @@ export interface TimeBandConfig {
   buttonTextHex: string;
   radiusPx: number;
   layoutVariant:
+    | "abyssal-fluid"
     | "grid-12"
     | "transit-left"
     | "masthead-editorial"
@@ -54,6 +56,7 @@ export interface TimeBandConfig {
 }
 
 export const ALL_THEMES: TimeBand[] = [
+  "abyssal",
   "swiss-grid",
   "night-transit",
   "newsprint",
@@ -66,9 +69,25 @@ export const ALL_THEMES: TimeBand[] = [
   "mountain-lodge"
 ];
 
-export const DEFAULT_THEME: TimeBand = "swiss-grid";
+export const DEFAULT_THEME: TimeBand = "abyssal";
 
 export const TIME_BANDS: Record<TimeBand, TimeBandConfig> = {
+  abyssal: {
+    id: "abyssal",
+    num: "11",
+    label: "Deep Marine",
+    styleNote: "Abyssal fluid · Bioluminescent caustics",
+    isDark: true,
+    bgHex: "#020B14",
+    surfaceHex: "#092035",
+    textHex: "#E6FAF8",
+    secondaryHex: "#8BB8C4",
+    swatch: "#38EFD7",
+    buttonTextHex: "#020B14",
+    radiusPx: 14,
+    layoutVariant: "abyssal-fluid",
+    tagline: "Fluid GLSL underwater caustics, volumetric sunbeams & interactive sonar core"
+  },
   "swiss-grid": {
     id: "swiss-grid",
     num: "01",

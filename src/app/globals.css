@@ -34,6 +34,29 @@
   --radius-pill: 0px;
 }
 
+/* 11 — Deep Marine (Abyssal Fluid Default) */
+[data-theme="abyssal"] {
+  color-scheme: dark;
+  --page-bg: #020B14;
+  --surface: #061626;
+  --surface-raised: rgba(9, 32, 53, 0.78);
+  --surface-muted: #0C2A45;
+  --text-primary: #E6FAF8;
+  --text-secondary: #8BB8C4;
+  --accent: #38EFD7;
+  --accent-contrast: #020B14;
+  --accent-soft: rgba(56, 239, 215, 0.14);
+  --border: rgba(56, 239, 215, 0.16);
+  --border-strong: rgba(56, 239, 215, 0.34);
+  --focus-ring: #38EFD7;
+  --ink: #38EFD7;
+  --word: #020B14;
+  --shadow-soft: 0 18px 46px rgba(0, 8, 18, 0.65);
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+}
+
 /* 01 — Swiss Grid (Default Light) */
 [data-theme="swiss-grid"] {
   color-scheme: light;

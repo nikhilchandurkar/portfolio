@@ -1561,6 +1561,34 @@
   border-bottom: 2px solid var(--accent);
 }
 
+/* 11 — Deep Marine (Abyssal): Translucent marine glass, caustic borders & sonar ping */
+[data-theme="abyssal"] .header-inner {
+  background: rgba(6, 22, 38, 0.72);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border-color: rgba(56, 239, 215, 0.25);
+}
+[data-theme="abyssal"] .gel-surface {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(56, 239, 215, 0.32);
+}
+@keyframes abyssal-sonar-expand {
+  0% {
+    r: 18;
+    opacity: 0.95;
+    stroke-width: 2.5;
+  }
+  100% {
+    r: 112;
+    opacity: 0;
+    stroke-width: 0.8;
+  }
+}
+.abyssal-ping-ring {
+  animation: abyssal-sonar-expand 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Single-stream override for horizontal index themes (Ultramarine, Soft Studio, Newsprint) */
 @media (min-width: 960px) {
   .tree-mobile-nav.always-visible-desktop {

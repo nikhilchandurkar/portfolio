@@ -17,6 +17,7 @@ export function HeroArtwork() {
   const [workshopSplit, setWorkshopSplit] = useState(false);
   const [copperPaused, setCopperPaused] = useState(false);
   const [lodgeOffset, setLodgeOffset] = useState(0);
+  const [sonarPing, setSonarPing] = useState(0);
 
   useEffect(() => {
     if (atmosphere.timeBand !== "mountain-lodge" || atmosphere.prefersReducedMotion || atmosphere.qualityPreference === "low") {
@@ -36,6 +37,105 @@ export function HeroArtwork() {
   return (
     <div style={{ position: "relative", width: "100%", overflow: "hidden" }}>
       <WeatherLayer />
+
+      {/* 11 — DEEP MARINE (ABYSSAL): Interactive Bioluminescent Sonar & Fluid Core */}
+      {band === "abyssal" && (
+        <div
+          className="gel-surface abyssal-sonar-card"
+          onClick={() => setSonarPing((p) => p + 1)}
+          style={{
+            padding: "1.2rem",
+            cursor: "pointer",
+            position: "relative",
+            overflow: "hidden"
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.7rem", gap: "0.5rem" }}>
+            <span className="font-mono" style={{ fontSize: "0.7rem", fontWeight: 700, color: "var(--accent)", letterSpacing: "0.06em" }}>
+              ABYSSAL SONAR · FLUID PIPELINE
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSonarPing((p) => p + 1);
+              }}
+              className="gel-chip font-mono"
+              style={{ fontSize: "0.7rem", cursor: "pointer", padding: "0.2rem 0.62rem" }}
+            >
+              Ping Sonar ({sonarPing})
+            </button>
+          </div>
+
+          <svg viewBox="0 0 380 250" width="100%" style={{ display: "block" }} role="img" aria-label="Interactive bioluminescent underwater sonar showing API request currents across ingest, cache, routing, and outbox nodes">
+            <defs>
+              <radialGradient id="abyssCoreGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stopColor="#38EFD7" stopOpacity="0.34" />
+                <stop offset="60%" stopColor="#0E7490" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#020B14" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="190" cy="125" r="108" fill="url(#abyssCoreGlow)" />
+
+            {/* Concentric bathymetric rings */}
+            <circle cx="190" cy="125" r="96" fill="none" stroke="rgba(56, 239, 215, 0.16)" strokeWidth="1" strokeDasharray="3 4" />
+            <circle cx="190" cy="125" r="64" fill="none" stroke="rgba(56, 239, 215, 0.24)" strokeWidth="1" />
+            <circle cx="190" cy="125" r="32" fill="none" stroke="rgba(56, 239, 215, 0.36)" strokeWidth="1.2" />
+
+            {/* Expanding sonar ping ring */}
+            {sonarPing > 0 && (
+              <circle
+                key={sonarPing}
+                cx="190"
+                cy="125"
+                r="24"
+                fill="none"
+                stroke="#38EFD7"
+                strokeWidth="2"
+                className="abyssal-ping-ring"
+              />
+            )}
+
+            {/* Fluid undulating current paths */}
+            <path d="M 54 74 Q 122 104 190 125 T 326 176" fill="none" stroke="rgba(56, 239, 215, 0.45)" strokeWidth="1.6" />
+            <path d="M 54 176 Q 122 146 190 125 T 326 74" fill="none" stroke="rgba(96, 165, 250, 0.45)" strokeWidth="1.6" />
+
+            {/* Core & 4 Bioluminescent System Nodes */}
+            <circle cx="190" cy="125" r="10" fill="#38EFD7" />
+            <text x="190" y="152" textAnchor="middle" fill="#E6FAF8" fontSize="10" fontWeight="700" fontFamily="var(--font-mono), monospace">
+              DJANGO CORE
+            </text>
+
+            {[
+              { x: 54, y: 74, label: "INGEST" },
+              { x: 326, y: 74, label: "CACHE" },
+              { x: 54, y: 176, label: "OUTBOX" },
+              { x: 326, y: 176, label: "LEDGER" }
+            ].map((node) => (
+              <g key={node.label}>
+                <circle cx={node.x} cy={node.y} r="6.5" fill="#020B14" stroke="#38EFD7" strokeWidth="2" />
+                <text
+                  x={node.x}
+                  y={node.y - 12}
+                  textAnchor="middle"
+                  fill="#8BB8C4"
+                  fontSize="10"
+                  fontWeight="600"
+                  fontFamily="var(--font-mono), monospace"
+                >
+                  {node.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+
+          <div className="font-mono" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.69rem", color: "var(--text-secondary)", marginTop: "0.45rem" }}>
+            <span>MOVE POINTER FOR FLUID WAKE</span>
+            <span style={{ color: "var(--accent)" }}>CLICK FOR SONAR PULSE</span>
+          </div>
+        </div>
+      )}
 
       {/* 01 — SWISS GRID: Request branching into 3 outcomes */}
       {band === "swiss-grid" && (

@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { UnderwaterBackdrop } from "@/components/UnderwaterBackdrop";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -70,11 +71,11 @@ export const metadata: Metadata = {
   }
 };
 
-// Reads shared ?theme= URL parameter, localStorage preference, migrates legacy theme IDs, or defaults to Swiss Grid
+// Reads shared ?theme= URL parameter, localStorage preference, migrates legacy theme IDs, or defaults to Deep Marine (abyssal)
 const THEME_BOOTSTRAP_SCRIPT = `
 (function() {
   try {
-    var allowed = ['swiss-grid','night-transit','newsprint','ultramarine','industrial','bauhaus','soft-studio','copper','monospace-doc','mountain-lodge'];
+    var allowed = ['abyssal','swiss-grid','night-transit','newsprint','ultramarine','industrial','bauhaus','soft-studio','copper','monospace-doc','mountain-lodge'];
     var legacyDark = ['night','forest','graphite','blueprint','dusk','deepsea','obsidian','nordic','oxblood'];
     var legacyLight = ['morning','day','evening','amber','emerald','matcha','coral','violet','sandstone','ink','paper'];
     function resolveBand(v) {
@@ -90,7 +91,7 @@ const THEME_BOOTSTRAP_SCRIPT = `
     }
     var urlTheme = resolveBand(new URLSearchParams(window.location.search).get('theme'));
     var pref = resolveBand(localStorage.getItem('gel-portfolio-theme-pref'));
-    document.documentElement.dataset.theme = urlTheme || pref || 'swiss-grid';
+    document.documentElement.dataset.theme = urlTheme || pref || 'abyssal';
   } catch (e) {}
 })();
 `;
@@ -114,6 +115,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AtmosphereProvider>
+          <UnderwaterBackdrop />
           <ScrollProgressBar />
           <CommandPalette />
           <div className="site-content-layer">
