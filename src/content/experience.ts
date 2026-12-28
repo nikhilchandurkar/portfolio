@@ -3,13 +3,11 @@ import type { ExperienceItem } from "./types";
 export const experienceItems: ExperienceItem[] = [
   {
     id: "startup-backend",
-    role: "Associate Backend Engineer",
-    organization: "Fintech Startup (Confidential)",
+    role: "Backend Developer",
+    organization: "Kalolytic Solutions",
     location: "Pune, Maharashtra",
     period: "Feb 2026 – Present",
     type: "full-time",
-    confidentialityNote:
-      "Employer name, client identities, internal repos, and proprietary workflows are kept private.",
     summary:
       "Designing and operating banking, KYC, and financial data APIs, multi-vendor failover routing, and asynchronous document-processing pipelines.",
     workstreams: [

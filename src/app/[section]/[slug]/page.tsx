@@ -10,6 +10,27 @@ import {
 import { projects } from "@/content/projects";
 import { profile } from "@/content/profile";
 
+const CHITCHAT_MODULES = [
+  {
+    feature: "WebSocket consumers & room routing",
+    path: "django_server/apps/realtime/consumers.py",
+    url: "https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/realtime/consumers.py",
+    detail: "Handles authenticated WebSocket connections, room membership checks, and real-time message delivery."
+  },
+  {
+    feature: "Message persistence & client_msg_id",
+    path: "django_server/apps/messages_app/models.py",
+    url: "https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/messages_app/models.py",
+    detail: "Stores canonical message rows with client-generated IDs for sequential retry deduplication."
+  },
+  {
+    feature: "Transactional outbox",
+    path: "django_server/apps/outbox/models.py",
+    url: "https://github.com/nikhilchandurkar/chat-app/blob/main/django_server/apps/outbox/models.py",
+    detail: "Captures durable delivery events alongside database writes for asynchronous worker dispatch."
+  }
+];
+
 export function generateStaticParams() {
   const params = projects
     .filter((p) => p.visibility !== "sanitized")
@@ -62,7 +83,7 @@ export default async function CaseStudyRoute({
 
     return (
       <article style={{ paddingBlock: "clamp(2.5rem, 5vw, 4rem)" }}>
-        <div className="container-shell" style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+        <div className="container-shell" style={{ display: "flex", flexDirection: "column", gap: "2.5rem", maxWidth: "860px" }}>
           <div>
             <Link href="/#work" prefetch={false} className="inline-link" style={{ textDecoration: "none" }}>
               <ArrowLeft size={14} aria-hidden="true" />
@@ -72,12 +93,12 @@ export default async function CaseStudyRoute({
 
           <header style={{ borderBottom: "1px solid var(--border)", paddingBottom: "1.5rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <div className="font-mono" style={{ fontSize: "0.76rem", color: "var(--text-secondary)" }}>
-              {professionalCaseStudy.teamCredit} · {professionalCaseStudy.visibilityLabel}
+              Backend Developer · Kalolytic Solutions · {professionalCaseStudy.teamCredit} · {professionalCaseStudy.visibilityLabel}
             </div>
             <h1 style={{ fontSize: "clamp(1.75rem, 3.8vw, 2.35rem)" }}>
               {professionalCaseStudy.title}
             </h1>
-            <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+            <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "68ch" }}>
               {professionalCaseStudy.shortDescription}
             </p>
             <div className="tech-inline-list">
@@ -92,10 +113,70 @@ export default async function CaseStudyRoute({
           <section style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <h2 style={{ fontSize: "1.25rem" }}>Why we built it</h2>
             {professionalCaseStudy.whyWeBuiltIt.map((p, i) => (
-              <p key={i} style={{ margin: 0, color: "var(--text-secondary)" }}>
+              <p key={i} style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "70ch" }}>
                 {p}
               </p>
             ))}
+          </section>
+
+          <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <h2 style={{ fontSize: "1.25rem" }}>Logical architecture</h2>
+            <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--text-secondary)", maxWidth: "70ch" }}>
+              High-level request, routing, and accounting responsibilities. Deployment locations, network boundaries, and internal endpoints are omitted.
+            </p>
+
+            <div className="rule-callout" style={{ display: "flex", flexDirection: "column", gap: "0.9rem", paddingBlock: "0.25rem" }}>
+              <div>
+                <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text-secondary)", marginBottom: "0.2rem" }}>
+                  01 · Portal &amp; Access Checks
+                </div>
+                <div className="flow-track">
+                  <span className="flow-node">Internal user</span>
+                  <span className="flow-arrow" aria-hidden="true">→</span>
+                  <span className="flow-node">Portal &amp; RBAC</span>
+                  <span className="flow-arrow" aria-hidden="true">→</span>
+                  <span className="flow-node">Scoped Docs &amp; History / Authorized Playground</span>
+                </div>
+              </div>
+
+              <div>
+                <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text-secondary)", marginBottom: "0.2rem" }}>
+                  02 · Validation, Routing &amp; Execution
+                </div>
+                <div className="flow-track">
+                  <span className="flow-node">Request validation</span>
+                  <span className="flow-arrow" aria-hidden="true">→</span>
+                  <span className="flow-node">Test response | Cache | Provider adapter | Document queue → GPU OCR workers</span>
+                </div>
+              </div>
+
+              <div>
+                <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text-secondary)", marginBottom: "0.2rem" }}>
+                  03 · Usage, Billing &amp; Service Health
+                </div>
+                <div className="flow-track">
+                  <span className="flow-node">Request outcome</span>
+                  <span className="flow-arrow" aria-hidden="true">→</span>
+                  <span className="flow-node">Usage records + Provider/client pricing</span>
+                  <span className="flow-arrow" aria-hidden="true">→</span>
+                  <span className="flow-node">Admin cost tracker &amp; Service health view</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <h2 style={{ fontSize: "1.25rem" }}>Three paths through the platform</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem" }}>
+              {professionalCaseStudy.threePaths.map((item) => (
+                <div key={item.title} style={{ borderTop: "1px solid var(--border)", paddingTop: "0.75rem" }}>
+                  <h3 style={{ fontSize: "0.98rem", marginBottom: "0.4rem" }}>{item.title}</h3>
+                  <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
@@ -128,7 +209,7 @@ export default async function CaseStudyRoute({
           <section style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <h2 style={{ fontSize: "1.25rem" }}>What counts as a charge?</h2>
             {professionalCaseStudy.engineeringDecision.map((p, i) => (
-              <p key={i} style={{ margin: 0, color: "var(--text-secondary)" }}>
+              <p key={i} style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "70ch" }}>
                 {p}
               </p>
             ))}
@@ -136,7 +217,7 @@ export default async function CaseStudyRoute({
 
           <section style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <h2 style={{ fontSize: "1.25rem" }}>Document processing</h2>
-            <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+            <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "70ch" }}>
               {professionalCaseStudy.documentProcessing}
             </p>
           </section>
@@ -152,7 +233,7 @@ export default async function CaseStudyRoute({
 
   return (
     <article style={{ paddingBlock: "clamp(2.5rem, 5vw, 4rem)" }}>
-      <div className="container-shell" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
+      <div className="container-shell" style={{ display: "flex", flexDirection: "column", gap: "2.25rem", maxWidth: "860px" }}>
         <div>
           <Link href="/#projects" prefetch={false} className="inline-link" style={{ textDecoration: "none" }}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -165,7 +246,7 @@ export default async function CaseStudyRoute({
             {project.ownershipLabel}
           </span>
           <h1 style={{ fontSize: "clamp(1.75rem, 3.8vw, 2.35rem)" }}>{project.title}</h1>
-          <p style={{ margin: 0, color: "var(--text-secondary)" }}>{project.summary}</p>
+          <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "68ch" }}>{project.summary}</p>
           <div className="tech-inline-list">
             {project.stack.map((tech) => (
               <span key={tech} className="tech-inline-item font-mono">
@@ -183,11 +264,53 @@ export default async function CaseStudyRoute({
           )}
         </header>
 
-        <section style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
-          <h2 style={{ fontSize: "1.2rem" }}>Architecture &amp; Context</h2>
-          <p style={{ margin: 0, color: "var(--text-secondary)" }}>{project.context}</p>
-          <p style={{ margin: 0, color: "var(--text-primary)" }}>{project.approach}</p>
+        <section style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+          <h2 style={{ fontSize: "1.2rem" }}>Feature-based architecture</h2>
+          <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "70ch" }}>{project.context}</p>
+          <p style={{ margin: 0, color: "var(--text-primary)", maxWidth: "70ch" }}>{project.approach}</p>
+
+          <div className="rule-callout" style={{ marginTop: "0.35rem" }}>
+            <div className="flow-track">
+              <span className="flow-node">Client (WebSocket / REST)</span>
+              <span className="flow-arrow" aria-hidden="true">→</span>
+              <span className="flow-node">Daphne ASGI + JWT Auth</span>
+              <span className="flow-arrow" aria-hidden="true">→</span>
+              <span className="flow-node">Channels Consumer</span>
+              <span className="flow-arrow" aria-hidden="true">→</span>
+              <span className="flow-node">MySQL (client_msg_id) + Outbox</span>
+              <span className="flow-arrow" aria-hidden="true">→</span>
+              <span className="flow-node">Redis Streams + Celery</span>
+            </div>
+          </div>
         </section>
+
+        {project.id === "realtime-chat-app" && (
+          <section style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+            <h2 style={{ fontSize: "1.2rem" }}>Repository modules</h2>
+            <div>
+              {CHITCHAT_MODULES.map((mod) => (
+                <a
+                  key={mod.path}
+                  href={mod.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="writing-row"
+                >
+                  <div>
+                    <div style={{ fontSize: "0.95rem", fontWeight: 600 }}>{mod.feature}</div>
+                    <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginTop: "0.15rem" }}>
+                      {mod.detail}
+                    </div>
+                  </div>
+                  <span className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text-secondary)", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
+                    <span>{mod.path}</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
           <h2 style={{ fontSize: "1.2rem" }}>Implementation</h2>

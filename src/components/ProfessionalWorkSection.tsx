@@ -72,7 +72,7 @@ export function ProfessionalWorkSection() {
               {professionalCaseStudy.title}
             </h2>
             <p className="font-mono" style={{ margin: "0 0 1.15rem", fontSize: "0.76rem", color: "var(--text-secondary)" }}>
-              Associate Backend Engineer · Feb 2026 – Present · Private source
+              Backend Developer · Kalolytic Solutions · Feb 2026 – Present
             </p>
             <p style={{ margin: "0 0 1.35rem", color: "var(--text-secondary)", fontSize: "0.96rem", maxWidth: "48ch" }}>
               {professionalCaseStudy.shortDescription}

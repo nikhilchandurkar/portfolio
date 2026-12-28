@@ -85,7 +85,8 @@ describe("Minimalist portfolio UI", () => {
     expect(screen.getByRole("link", { name: "Medium" })).toBeTruthy();
     expect(screen.getByText("Python 3")).toBeTruthy();
     expect(screen.getByText("Django")).toBeTruthy();
-    expect(screen.getByText(/Associate Backend Engineer/i)).toBeTruthy();
+    expect(screen.getByText("Backend Developer")).toBeTruthy();
+    expect(screen.getByText(/Kalolytic Solutions/i)).toBeTruthy();
   });
 
   it("opens CommandPalette with Ctrl+K and closes on Escape", () => {
