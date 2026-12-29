@@ -5,42 +5,42 @@ export const services: ServiceItem[] = [
     id: "python-django-apis",
     title: "Python & Django Backend APIs",
     problemSolved:
-      "Structured Django REST Framework services with clean validation, idempotent patterns, and multi-provider integration.",
+      "High-reliability REST APIs, multi-provider integrations, payment/KYC workflows, and database architecture built to scale cleanly.",
     deliverables: [
-      "RESTful APIs with canonical request/response schemas",
-      "Multi-provider routing, retries & response caching",
-      "PostgreSQL & MySQL schema design and query tuning"
+      "Canonical Django / DRF APIs with JWT & role permissions",
+      "Multi-provider failover routing, caching & rate limiting",
+      "PostgreSQL / MySQL schema design & query tuning"
     ],
-    evidenceLabel: "ChitChat & Multi-Provider Gateway",
-    evidenceProjectId: "realtime-chat-app",
-    stack: ["Python", "Django", "DRF", "PostgreSQL", "MySQL"]
+    evidenceLabel: "Oroshine & ChitChat Backends",
+    evidenceProjectId: "oroshine-healthcare",
+    stack: ["Python", "Django", "DRF", "PostgreSQL", "Redis"]
   },
   {
-    id: "realtime-docker-web",
-    title: "Real-Time WebSockets & Async Workers",
+    id: "realtime-async-systems",
+    title: "Real-Time WebSockets & Automation",
     problemSolved:
-      "Event-driven messaging and background processing built with Django Channels, Redis Streams, and Celery.",
+      "Event-driven messaging, background OCR/PDF pipelines, and async task queues that keep apps fast under heavy workloads.",
     deliverables: [
-      "Daphne ASGI WebSockets with membership checks",
-      "Redis Streams fan-out & Celery background tasks",
-      "Dockerized services & automated CI workflows"
+      "Daphne ASGI & Django Channels WebSocket rooms",
+      "Celery background workers & Redis Streams",
+      "Dockerized deployment on AWS / Linux"
     ],
     evidenceLabel: "ChitChat Real-Time Infrastructure",
     evidenceProjectId: "realtime-chat-app",
-    stack: ["Django Channels", "Redis", "Celery", "WebSockets", "Docker"]
+    stack: ["Django Channels", "Redis", "Celery", "Docker", "AWS"]
   },
   {
-    id: "client-websites-seo",
-    title: "Client Websites, Deployment & SEO",
+    id: "freelance-client-sites",
+    title: "Freelance Business & Brand Websites",
     problemSolved:
-      "Fast, responsive business websites with custom domain DNS/SSL, contact/booking email forms, and technical SEO.",
+      "Fast, responsive websites for businesses and brands—complete with custom domains, SEO, WhatsApp/email lead routing, and zero maintenance headaches.",
     deliverables: [
-      "Production deployments on Cloudflare Pages & Vercel",
-      "Custom domain DNS, SSL & technical SEO metadata",
-      "Serverless email & WhatsApp inquiry routing"
+      "Responsive product/service catalog & clean UI",
+      "1-tap WhatsApp order routing & SMTP email alerts",
+      "Vercel / Cloudflare deployment, SSL & technical SEO"
     ],
-    evidenceLabel: "Asha Infinity Global & OroShine",
+    evidenceLabel: "Asha Infinity Global, Grace Ville & VANDIL CLOTHS",
     evidenceProjectId: "asha-infinity-global",
-    stack: ["Next.js", "HTML/CSS", "Cloudflare Pages", "Technical SEO"]
+    stack: ["HTML5", "CSS3", "JavaScript", "Django", "Vercel"]
   }
 ];

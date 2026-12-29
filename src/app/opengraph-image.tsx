@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 68px",
-          background: "#09090B",
-          color: "#F4F4F5",
+          background: "#0F172A",
+          color: "#E2E8F0",
           fontFamily: "sans-serif"
         }}
       >
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "20px",
-              color: "#3B82F6",
+              color: "#2DD4BF",
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase"
@@ -43,13 +43,13 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "18px",
-              color: "#A1A1AA",
-              border: "1px solid rgba(255,255,255,0.16)",
+              color: "#94A3B8",
+              border: "1px solid rgba(148, 163, 184, 0.25)",
               borderRadius: "9999px",
               padding: "8px 18px"
             }}
           >
-            Python · Django · DRF · Redis
+            Python · Django · Web Systems
           </div>
         </div>
 
@@ -67,12 +67,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "28px",
-              color: "#A1A1AA",
+              color: "#94A3B8",
               lineHeight: 1.4,
               maxWidth: "920px"
             }}
           >
-            Python backend developer · Django APIs, real-time messaging, and request-level systems.
+            {profile.headline}
           </div>
         </div>
 
@@ -81,14 +81,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(148, 163, 184, 0.2)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#3B82F6"
+            color: "#2DD4BF"
           }}
         >
-          <span>nikhil-portfolio-b7i.pages.dev</span>
-          <span style={{ color: "#A1A1AA" }}>github.com/nikhilchandurkar</span>
+          <span>{profile.email}</span>
+          <span style={{ color: "#94A3B8" }}>github.com/nikhilchandurkar</span>
         </div>
       </div>
     ),

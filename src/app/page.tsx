@@ -1,18 +1,18 @@
 import React from "react";
 import { HeroSection } from "@/components/HeroSection";
-import { ProfessionalWorkSection } from "@/components/ProfessionalWorkSection";
 import { PersonalProjectsSection } from "@/components/PersonalProjectsSection";
+import { FreelanceSection } from "@/components/FreelanceSection";
 import { WritingSection } from "@/components/WritingSection";
-import { AboutSection } from "@/components/AboutSection";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="split-shell">
       <HeroSection />
-      <ProfessionalWorkSection />
-      <PersonalProjectsSection />
-      <WritingSection />
-      <AboutSection />
-    </>
+      <div className="split-main">
+        <PersonalProjectsSection />
+        <FreelanceSection />
+        <WritingSection />
+      </div>
+    </div>
   );
 }

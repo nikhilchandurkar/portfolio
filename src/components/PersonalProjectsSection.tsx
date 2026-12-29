@@ -2,185 +2,256 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, Layers, Monitor, Smartphone } from "lucide-react";
 import { projects } from "@/content/projects";
-import { TechBrandIcon, matchTechIconKey } from "./TechIcons";
 
-type DeliveryStep = "send" | "ack-lost" | "retry";
+type ProjectFilter = "all" | "freelance" | "backend";
 
-const DELIVERY_STEPS: Record<
-  DeliveryStep,
-  {
-    label: string;
-    state: string;
-    rows: number;
-    note: string;
-  }
-> = {
-  send: {
-    label: "1. Send message",
-    state: "Persisted & fanned out",
-    rows: 1,
-    note: "Client assigns client_msg_id; Channels consumer writes to MySQL + Outbox and publishes to Redis Streams."
-  },
-  "ack-lost": {
-    label: "2. Lose ack",
-    state: "Client uncertain (timeout)",
-    rows: 1,
-    note: "Server saved the message, but the WebSocket ack dropped before reaching the sender."
-  },
-  retry: {
-    label: "3. Retry",
-    state: "Deduplicated (same row)",
-    rows: 1,
-    note: "Retry reuses the same client_msg_id; MySQL lookup returns the existing record without creating a duplicate."
-  }
+const MOBILE_SCREENSHOTS: Record<string, string> = {
+  "asha-infinity-global": "/projects/asha-infinity-mobile.png",
+  "graceville-freelance": "/projects/graceville-mobile.png",
+  "vandil-cloths-freelance": "/projects/vandil-cloths-mobile.png",
+  "oroshine-healthcare": "/projects/oroshine-mobile.png"
 };
 
+const FILTER_OPTIONS: { id: ProjectFilter; label: string }[] = [
+  { id: "all", label: "All (6)" },
+  { id: "freelance", label: "Client Websites" },
+  { id: "backend", label: "Backend & AI" }
+];
+
 export function PersonalProjectsSection() {
-  const chitchat = projects.find((p) => p.id === "realtime-chat-app");
-  const [step, setStep] = useState<DeliveryStep>("send");
-  const currentStep = DELIVERY_STEPS[step];
+  const [filter, setFilter] = useState<ProjectFilter>("all");
+  const [selectedId, setSelectedId] = useState<string>(projects[0].id);
+  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+
+  const visibleProjects = projects.filter((project) => {
+    if (filter === "all") return true;
+    if (filter === "freelance") return project.category.includes("Freelance & Web");
+    if (filter === "backend") {
+      return (
+        project.category.includes("Backend & APIs") ||
+        project.category.includes("Python / Django") ||
+        project.category.includes("AI / OCR")
+      );
+    }
+    return true;
+  });
+
+  const activeProject =
+    visibleProjects.find((p) => p.id === selectedId) ?? visibleProjects[0] ?? projects[0];
+
+  const mobileImg = MOBILE_SCREENSHOTS[activeProject.id];
+  const activeImg =
+    viewport === "mobile" && mobileImg ? mobileImg : activeProject.image;
 
   return (
-    <section id="projects" className="section-block" aria-labelledby="projects-heading">
-      <div className="container-shell">
-        <div className="section-label">Projects</div>
-        <h2 id="projects-heading" style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.75rem)", marginBottom: "2.5rem" }}>
-          Selected builds
-        </h2>
+    <section id="projects" className="pane-section" aria-labelledby="projects-heading">
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: "0.85rem",
+          marginBottom: "1.25rem"
+        }}
+      >
+        <div>
+          <div className="section-label">
+            <Layers size={12} aria-hidden="true" />
+            <span>Work &amp; Projects</span>
+          </div>
+          <h2 id="projects-heading" style={{ fontSize: "clamp(1.35rem, 2.4vw, 1.65rem)" }}>
+            Live client sites &amp; backend systems
+          </h2>
+        </div>
 
-        {chitchat && (
-          <article className="showcase-split" style={{ marginBottom: "3.25rem", alignItems: "start" }}>
-            {chitchat.image && (
-              <div className="browser-frame">
-                <div className="browser-chrome" aria-hidden="true">
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span className="browser-dot" />
-                  <span
-                    className="font-mono"
-                    style={{ marginLeft: "0.5rem", fontSize: "0.7rem", color: "var(--text-secondary)" }}
-                  >
-                    chitchat · ws://chat
-                  </span>
-                </div>
-                <div style={{ aspectRatio: "16 / 10", overflow: "hidden" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={chitchat.image}
-                    alt={chitchat.imageAlt ?? chitchat.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center", display: "block" }}
-                  />
-                </div>
-              </div>
+        <div className="pill-tabs" role="tablist" aria-label="Filter projects by category">
+          {FILTER_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === opt.id}
+              onClick={() => setFilter(opt.id)}
+              className="pill-tab"
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Unified Active Project Stage (Real Desktop + Real Mobile Screenshots) */}
+      <div className="preview-theatre" style={{ marginBottom: "1.35rem" }}>
+        <div className="preview-toolbar">
+          <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+            <span style={{ fontWeight: 600, fontSize: "0.88rem" }}>{activeProject.title}</span>
+            <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
+              {activeProject.ownershipLabel}
+            </span>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+            {activeProject.image && mobileImg && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setViewport("desktop")}
+                  className="icon-btn"
+                  aria-label="Desktop screenshot"
+                  title="Desktop (1440×900)"
+                  style={{
+                    borderColor: viewport === "desktop" ? "var(--signal)" : undefined,
+                    color: viewport === "desktop" ? "var(--signal)" : undefined
+                  }}
+                >
+                  <Monitor size={13} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewport("mobile")}
+                  className="icon-btn"
+                  aria-label="Mobile screenshot"
+                  title="Mobile (390×844)"
+                  style={{
+                    borderColor: viewport === "mobile" ? "var(--signal)" : undefined,
+                    color: viewport === "mobile" ? "var(--signal)" : undefined
+                  }}
+                >
+                  <Smartphone size={13} aria-hidden="true" />
+                </button>
+              </>
             )}
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.75rem" }}>
-                <h3 style={{ fontSize: "1.28rem" }}>{chitchat.title}</h3>
-                <span className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text-secondary)" }}>
-                  Open source
-                </span>
-              </div>
+            {activeProject.links.demo && (
+              <a
+                href={activeProject.links.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-signal font-mono"
+                style={{ padding: "0.28rem 0.7rem", fontSize: "0.73rem" }}
+              >
+                <span>Open Live</span>
+                <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
 
-              <p style={{ margin: 0, fontSize: "0.95rem", color: "var(--text-secondary)" }}>
-                {chitchat.summary}
-              </p>
-
-              {/* Inline interactive message lifecycle */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", paddingTop: "0.25rem" }}>
-                <div className="underline-tablist" role="tablist" aria-label="Message retry lifecycle">
-                  {(Object.keys(DELIVERY_STEPS) as DeliveryStep[]).map((key) => (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={step === key}
-                      onClick={() => setStep(key)}
-                      className="underline-tab"
-                    >
-                      {DELIVERY_STEPS[key].label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="rule-callout" style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-                  <div className="font-mono" style={{ fontSize: "0.78rem", color: "var(--text-primary)" }}>
-                    {currentStep.state} · DB rows: {currentStep.rows}
-                  </div>
-                  <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)" }}>
-                    {currentStep.note}
-                  </div>
-                </div>
-              </div>
-
-              <div className="tech-inline-list" style={{ paddingTop: "0.25rem" }}>
-                {chitchat.stack.map((tech) => {
-                  const iconKey = matchTechIconKey(tech);
-                  return (
-                    <span key={tech} className="tech-inline-item font-mono">
-                      {iconKey && <TechBrandIcon icon={iconKey} size={15} />}
-                      <span>{tech}</span>
-                    </span>
-                  );
-                })}
-              </div>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "1.25rem", paddingTop: "0.25rem" }}>
-                <Link href={`/projects/${chitchat.id}`} prefetch={false} className="inline-link">
-                  <span>Case study</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-                {chitchat.links.repository && (
-                  <a
-                    href={chitchat.links.repository}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-link"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
+        {activeImg ? (
+          <div className="preview-stage">
+            <div className={`preview-viewport ${viewport === "mobile" && mobileImg ? "is-mobile" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={activeImg}
+                src={activeImg}
+                alt={`${activeProject.title} ${viewport} view`}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "top center",
+                  display: "block"
+                }}
+              />
             </div>
-          </article>
+          </div>
+        ) : (
+          <div style={{ padding: "1.5rem", background: "var(--page-bg)", fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+            {activeProject.summary}
+          </div>
         )}
 
-        <article
+        <div
           style={{
-            paddingTop: "2rem",
-            borderTop: "1px solid var(--border)",
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "space-between",
-            alignItems: "baseline",
-            gap: "0.85rem 2rem"
+            alignItems: "center",
+            gap: "0.5rem 1rem",
+            padding: "0.65rem 0.95rem",
+            borderTop: "1px solid var(--border)",
+            background: "var(--surface)",
+            fontSize: "0.8rem"
           }}
         >
-          <div style={{ flex: "1 1 460px" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.85rem", marginBottom: "0.4rem" }}>
-              <h3 style={{ fontSize: "1.1rem" }}>Portfolio</h3>
-              <span className="font-mono" style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
-                Next.js · TypeScript · Cloudflare Pages
-              </span>
-            </div>
-            <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--text-secondary)", maxWidth: "58ch" }}>
-              Static Next.js export with custom SVG architecture diagrams, keyboard command palette, and Light/Dark design tokens.
-            </p>
+          <span style={{ color: "var(--text-secondary)" }}>{activeProject.tagline}</span>
+          <div style={{ display: "flex", gap: "0.9rem", flexShrink: 0 }}>
+            {activeProject.links.repository && (
+              <a
+                href={activeProject.links.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-link font-mono"
+                style={{ fontSize: "0.75rem" }}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
+            <Link href={`/projects/${activeProject.id}`} prefetch={false} className="inline-link font-mono" style={{ fontSize: "0.75rem" }}>
+              <span>Specs</span>
+              <ArrowRight size={12} aria-hidden="true" />
+            </Link>
           </div>
+        </div>
+      </div>
 
-          <a
-            href="https://github.com/nikhilchandurkar/portfolio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-link"
-          >
-            <span>Source on GitHub</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </article>
+      {/* Single-Source Project Selector Rows (Zero Duplication) */}
+      <div className="project-list" role="listbox" aria-label="Select project to preview">
+        {visibleProjects.map((project) => {
+          const isSelected = project.id === activeProject.id;
+          return (
+            <button
+              key={project.id}
+              type="button"
+              role="option"
+              aria-selected={isSelected}
+              onClick={() => {
+                setSelectedId(project.id);
+                if (!MOBILE_SCREENSHOTS[project.id]) setViewport("desktop");
+              }}
+              className="project-row"
+              style={{
+                width: "100%",
+                textAlign: "left",
+                cursor: "pointer",
+                background: isSelected ? "var(--surface-hover)" : "transparent",
+                borderColor: isSelected ? "var(--signal)" : "transparent",
+                gridTemplateColumns: "minmax(0, 1fr) auto",
+                alignItems: "center",
+                padding: "0.75rem 0.95rem"
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+                  <span
+                    className="project-row-title"
+                    style={{
+                      fontWeight: 600,
+                      fontSize: "0.95rem",
+                      color: isSelected ? "var(--signal)" : "var(--text-primary)"
+                    }}
+                  >
+                    {project.title}
+                  </span>
+                  <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>
+                    {project.ownershipLabel}
+                  </span>
+                </div>
+                <span style={{ fontSize: "0.82rem", color: "var(--text-secondary)" }}>
+                  {project.stack.slice(0, 4).join(" · ")}
+                </span>
+              </div>
+
+              <span className="font-mono" style={{ fontSize: "0.74rem", color: isSelected ? "var(--signal)" : "var(--text-secondary)" }}>
+                {isSelected ? "Viewing" : "Inspect →"}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

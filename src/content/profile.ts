@@ -2,55 +2,55 @@ import type { ProfileContent } from "./types";
 
 /**
  * Primary profile and contact configuration.
- * Focuses on verified engineering domains without speculative or ATS-style counters.
+ * Positioned accurately for Python/Django Software Engineering & Freelance Web Builds.
  */
 export const profile: ProfileContent = {
   displayName: "Nikhil Chandurkar",
   shortName: "Nikhil",
   avatarUrl: "/nikhil-avatar.webp",
-  role: "Python Backend Developer",
-  headline: "I build Django APIs and tools that show what happens after a request is sent.",
+  role: "Software Engineer · Python & Django",
+  headline: "I build fast websites for businesses and reliable Python backends that don't break under load.",
   subheadline:
-    "Nikhil Chandurkar — Python backend developer in Pune building Django APIs, real-time systems, and cost-attribution tools.",
+    "Nikhil Chandurkar — Software Engineer in Pune building Python/Django APIs, real-time WebSocket systems, and production freelance websites.",
   githubBio:
-    "Systems feel simple on the surface only when retries, caching, indexes, and failure modes are handled properly underneath.",
+    "Python & Django Software Engineer in Pune. Building resilient APIs, real-time systems, and production client websites.",
   summary: [
-    "Backend & Systems Engineer building high-reliability banking and KYC API gateways, financial statement pipelines, and real-time WebSocket applications.",
-    "Focused on clean API contracts, predictable performance under load, and shipping production web software."
+    "Software Engineer specializing in Python, Django, DRF, PostgreSQL, MySQL, Redis, and Celery—building high-reliability APIs, real-time WebSocket platforms, and complete freelance web launches.",
+    "Focused on clean architecture, predictable performance under load, and shipping production software."
   ],
   location: "Pune, India",
   email: "nikhilchandurkar24@gmail.com",
-  phone: null,
+  phone: "+91 9373634824",
   availability: {
     openToWork: true,
     openToFreelance: true,
-    badgeText: "Available for Backend Roles & Select Builds",
+    badgeText: "Available for Software Engineering Roles & Freelance Builds",
     engagementTypes: [
       "Python / Django Backends",
-      "Banking & Verification APIs",
-      "Real-Time Web Systems"
+      "Real-Time & Async APIs",
+      "Freelance Client Websites"
     ]
   },
   highlights: [
     {
-      value: "Banking APIs",
-      label: "KYC, credit & compliance gateways",
-      context: "Multi-provider routing, failover & canonical schemas"
+      value: "Python & Django",
+      label: "REST APIs & backend systems",
+      context: "Clean schemas, auth & rate limiting"
     },
     {
-      value: "Data Pipelines",
-      label: "Statement OCR & risk workflows",
-      context: "Async Celery workers, Redis & structured Excel/JSON"
+      value: "Real-Time",
+      label: "Django Channels & Redis",
+      context: "WebSockets, outbox & Celery workers"
     },
     {
-      value: "ChitChat WS",
-      label: "Open-source real-time messaging",
-      context: "Django Channels, MySQL outbox & Redis Streams"
+      value: "Freelance",
+      label: "4+ live web launches",
+      context: "Asha Infinity Global, Grace Ville & more"
     },
     {
-      value: "Client Web",
-      label: "Live production deployments",
-      context: "AWS, Cloudflare Pages & Vercel web builds"
+      value: "Docker/AWS",
+      label: "Production deployments",
+      context: "Linux, Nginx, CI/CD & Vercel"
     }
   ],
   links: {

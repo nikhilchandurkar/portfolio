@@ -4,9 +4,9 @@ import "./globals.css";
 import "./portfolio.css";
 import { profile } from "@/content/profile";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
+import { PageSpotlight } from "@/components/PageSpotlight";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CommandPalette } from "@/components/CommandPalette";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -70,7 +70,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AtmosphereProvider>
-          <CommandPalette />
+          <PageSpotlight />
           <Header />
           <main id="main-content">{children}</main>
           <Footer />

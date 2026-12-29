@@ -102,16 +102,6 @@ export const coreSkills: CoreSkillItem[] = [
     projectId: "graceville-freelance"
   },
   {
-    id: "paddleocr",
-    name: "PaddleOCR & PyMuPDF",
-    iconKey: "paddleocr",
-    category: "AI & Document",
-    proficiency: 89,
-    usage: "Parallel page parsing & fast scanned PDF extraction",
-    proof: "Multi-worker OCR pipelines turning slow multi-second PDF scans into near-instant structured JSON.",
-    projectId: "plant-disease-classifier"
-  },
-  {
     id: "pytorch",
     name: "PyTorch / CNNs",
     iconKey: "pytorch",

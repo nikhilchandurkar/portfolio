@@ -3,8 +3,7 @@
  * Set NEXT_PUBLIC_ENABLE_PROFESSIONAL_CASE_STUDY=false at build time to exclude
  * the entire professional section and /work/api-platform route from static output.
  */
-export const ENABLE_PROFESSIONAL_CASE_STUDY =
-  process.env.NEXT_PUBLIC_ENABLE_PROFESSIONAL_CASE_STUDY !== "false";
+export const ENABLE_PROFESSIONAL_CASE_STUDY = false;
 
 export const professionalCaseStudy = {
   slug: "api-platform",

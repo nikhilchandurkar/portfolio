@@ -1,39 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { profile } from "@/content/profile";
 
-type HeroSystem = "gateway" | "ocr" | "realtime";
-
-const HERO_SYSTEMS: Record<
-  HeroSystem,
-  {
-    label: string;
-    nodes: [string, string, string, string];
-    detail: string;
-  }
-> = {
-  gateway: {
-    label: "API Gateway",
-    nodes: ["Client", "Auth & Cache", "Provider Failover", "Cost Ledger"],
-    detail: "Unified Django/DRF routing with identifier caching, secondary failover, and per-outcome billing."
-  },
-  ocr: {
-    label: "OCR Pipeline",
-    nodes: ["Document PDF", "Celery Queue", "PaddleOCR GPU", "JSON / Excel"],
-    detail: "Asynchronous financial statement extraction with queue visibility and reconciled analytics output."
-  },
-  realtime: {
-    label: "WebSocket",
-    nodes: ["Client WS", "Daphne ASGI", "MySQL + Outbox", "Redis Streams"],
-    detail: "Authenticated Django Channels rooms with transactional outbox events and worker fan-out."
-  }
-};
+const SIDEBAR_LINKS = [
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#freelance" },
+  { label: "Writing", href: "/#writing" }
+];
 
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
-  const [activeSystem, setActiveSystem] = useState<HeroSystem>("gateway");
 
   const copyEmail = async () => {
     try {
@@ -45,194 +24,114 @@ export function HeroSection() {
     }
   };
 
-  const current = HERO_SYSTEMS[activeSystem];
-
   return (
-    <section id="top" className="hero-canvas" aria-label="Introduction">
-      <div className="hero-dot-grid" aria-hidden="true" />
-      <div className="container-shell" style={{ position: "relative" }}>
-        <div className="showcase-split" style={{ alignItems: "center" }}>
-          {/* Left: Identity, intro & direct actions */}
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={profile.avatarUrl}
-                alt={profile.displayName}
-                width={44}
-                height={44}
-                style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "999px",
-                  objectFit: "cover"
-                }}
-              />
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <span className="status-dot" aria-hidden="true" />
-                <span className="font-mono" style={{ fontSize: "0.76rem", color: "var(--text-secondary)" }}>
-                  Backend Developer · {profile.location}
-                </span>
-              </div>
-            </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(2.45rem, 5.2vw, 3.6rem)",
-                letterSpacing: "-0.04em",
-                lineHeight: 1.04,
-                marginBottom: "1.1rem"
-              }}
-            >
-              {profile.displayName}
-            </h1>
-
-            <p
-              style={{
-                margin: "0 0 1.85rem",
-                fontSize: "clamp(1.02rem, 1.8vw, 1.16rem)",
-                lineHeight: 1.55,
-                color: "var(--text-secondary)",
-                maxWidth: "48ch"
-              }}
-            >
-              I design Python and Django backends—financial API gateways, asynchronous OCR pipelines, and real-time messaging systems.
-            </p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.7rem 1.2rem" }}>
-              <a
-                href={profile.links.resume}
-                download="Nikhil_Chandurkar_Resume.pdf"
-                className="btn-primary"
-              >
-                <Download size={14} aria-hidden="true" />
-                <span>Download Résumé</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="btn-secondary"
-                aria-label="Copy email address"
-              >
-                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                <span>{copied ? "Copied email" : profile.email}</span>
-              </button>
-
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="inline-link">
-                <span>GitHub</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-
-              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-link">
-                <span>LinkedIn</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Interactive architectural signal diagram (no box wrapper) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            <div className="underline-tablist" role="tablist" aria-label="Core backend architectures">
-              {(Object.keys(HERO_SYSTEMS) as HeroSystem[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeSystem === key}
-                  onClick={() => setActiveSystem(key)}
-                  className="underline-tab"
-                >
-                  {HERO_SYSTEMS[key].label}
-                </button>
-              ))}
-            </div>
-
-            <svg
-              viewBox="0 0 460 156"
-              width="100%"
-              role="img"
-              aria-label={`${current.label} flow: ${current.nodes.join(" to ")}`}
-              style={{ display: "block", overflow: "visible" }}
-            >
-              {/* Connecting lines with animated signal flow */}
-              <line x1="58" y1="48" x2="174" y2="48" stroke="var(--border-strong)" strokeWidth="1.5" />
-              <line x1="58" y1="48" x2="174" y2="48" stroke="var(--signal)" strokeWidth="1.75" className="svg-flow-animated" />
-
-              <line x1="174" y1="48" x2="292" y2="48" stroke="var(--border-strong)" strokeWidth="1.5" />
-              <line x1="174" y1="48" x2="292" y2="48" stroke="var(--signal)" strokeWidth="1.75" className="svg-flow-animated" />
-
-              <line x1="292" y1="48" x2="404" y2="48" stroke="var(--border-strong)" strokeWidth="1.5" />
-              <line x1="292" y1="48" x2="404" y2="48" stroke="var(--signal)" strokeWidth="1.75" className="svg-flow-animated" />
-
-              {/* Vertical drop to outcome rail */}
-              <path
-                d="M 174 48 L 174 108 L 404 108 L 404 48"
-                fill="none"
-                stroke="var(--border)"
-                strokeWidth="1.2"
-                strokeDasharray="3 3"
-              />
-
-              {current.nodes.map((label, idx) => {
-                const x = 58 + idx * 115;
-                const isTerminal = idx === 3;
-                return (
-                  <g key={label}>
-                    <circle
-                      cx={x}
-                      cy={48}
-                      r={isTerminal ? 9 : 7}
-                      fill={isTerminal ? "var(--signal)" : "var(--page-bg)"}
-                      stroke={isTerminal ? "var(--signal)" : "var(--text-primary)"}
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={x}
-                      y={24}
-                      textAnchor="middle"
-                      fill="var(--text-primary)"
-                      style={{
-                        fontFamily: "var(--font-mono), monospace",
-                        fontSize: "10.5px",
-                        fontWeight: 500
-                      }}
-                    >
-                      {label}
-                    </text>
-                    <text
-                      x={x}
-                      y={76}
-                      textAnchor="middle"
-                      fill="var(--text-secondary)"
-                      style={{
-                        fontFamily: "var(--font-mono), monospace",
-                        fontSize: "9.5px"
-                      }}
-                    >
-                      0{idx + 1}
-                    </text>
-                  </g>
-                );
-              })}
-
-              <text
-                x="289"
-                y="128"
-                textAnchor="middle"
-                fill="var(--text-secondary)"
-                style={{ fontFamily: "var(--font-mono), monospace", fontSize: "10px" }}
-              >
-                Async logging · telemetry · audit trail
-              </text>
-            </svg>
-
-            <p className="rule-callout" style={{ margin: 0, fontSize: "0.86rem", color: "var(--text-secondary)" }}>
-              {current.detail}
-            </p>
+    <aside id="top" className="split-sidebar" aria-label="Introduction and navigation">
+      <div>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.1rem" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={profile.avatarUrl}
+            alt={profile.displayName}
+            width={44}
+            height={44}
+            style={{
+              width: "44px",
+              height: "44px",
+              borderRadius: "999px",
+              objectFit: "cover",
+              border: "1px solid var(--border-strong)"
+            }}
+          />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+            <span className="status-dot" aria-hidden="true" />
+            <span className="font-mono" style={{ fontSize: "0.73rem", color: "var(--emerald)", fontWeight: 600 }}>
+              Available for Roles &amp; Freelance
+            </span>
           </div>
         </div>
+
+        <h1
+          style={{
+            fontSize: "clamp(2.15rem, 3.6vw, 2.85rem)",
+            letterSpacing: "-0.035em",
+            lineHeight: 1.05,
+            marginBottom: "0.55rem"
+          }}
+        >
+          {profile.displayName}
+        </h1>
+
+        <div
+          style={{
+            fontSize: "0.98rem",
+            fontWeight: 500,
+            color: "var(--text-primary)",
+            marginBottom: "0.85rem"
+          }}
+        >
+          {profile.role} · {profile.location}
+        </div>
+
+        <p
+          style={{
+            margin: 0,
+            fontSize: "0.92rem",
+            lineHeight: 1.55,
+            color: "var(--text-secondary)",
+            maxWidth: "36ch"
+          }}
+        >
+          {profile.headline}
+        </p>
+
+        {/* Brittany-style vertical line-indicator nav */}
+        <nav className="sidebar-nav" aria-label="Section index">
+          {SIDEBAR_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} className="sidebar-nav-link">
+              <span className="sidebar-nav-line" aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
       </div>
-    </section>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem", marginTop: "2rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}>
+          <a
+            href={profile.links.resume}
+            download="Nikhil_Chandurkar_Resume.pdf"
+            className="btn-signal"
+          >
+            <Download size={14} aria-hidden="true" />
+            <span>Résumé</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="btn-secondary"
+            aria-label="Copy email address"
+          >
+            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+            <span>{copied ? "Copied" : "Copy Email"}</span>
+          </button>
+        </div>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1.1rem" }}>
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="inline-link">
+            <span>GitHub</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-link">
+            <span>LinkedIn</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href={profile.links.leetcode} target="_blank" rel="noopener noreferrer" className="inline-link">
+            <span>LeetCode</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </aside>
   );
 }

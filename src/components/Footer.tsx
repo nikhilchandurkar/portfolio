@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export function Footer() {
   return (
-    <footer style={{ paddingBlock: "2.25rem" }}>
+    <footer className="site-footer">
       <div
         className="container-shell"
         style={{
