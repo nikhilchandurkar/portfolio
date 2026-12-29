@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Minimalist Personal Portfolio — Natural Light & Dark Tokens
+   Editorial Engineering Portfolio — Light & Dark Design Tokens
    ========================================================================== */
 
 *,
@@ -12,27 +12,31 @@
 [data-theme="light"] {
   color-scheme: light;
   --page-bg: #FAF9F6;
-  --surface: #F3F1EC;
+  --surface: #F2F0EA;
   --surface-raised: #FFFFFF;
-  --text-primary: #18181B;
+  --text-primary: #141417;
   --text-secondary: #52525B;
   --accent: #18181B;
   --accent-contrast: #FAF9F6;
-  --accent-soft: rgba(24, 24, 27, 0.06);
-  --border: rgba(24, 24, 27, 0.1);
-  --border-strong: rgba(24, 24, 27, 0.22);
+  --signal: #0F766E;
+  --signal-soft: rgba(15, 118, 110, 0.1);
+  --accent-soft: rgba(20, 20, 23, 0.05);
+  --border: rgba(20, 20, 23, 0.1);
+  --border-strong: rgba(20, 20, 23, 0.22);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #0C0C0E;
-  --surface: #141417;
-  --surface-raised: #19191D;
+  --page-bg: #09090B;
+  --surface: #121216;
+  --surface-raised: #18181D;
   --text-primary: #F4F4F5;
   --text-secondary: #A1A1AA;
   --accent: #F4F4F5;
-  --accent-contrast: #0C0C0E;
-  --accent-soft: rgba(244, 244, 245, 0.08);
+  --accent-contrast: #09090B;
+  --signal: #38BDF8;
+  --signal-soft: rgba(56, 189, 248, 0.12);
+  --accent-soft: rgba(244, 244, 245, 0.07);
   --border: rgba(244, 244, 245, 0.1);
   --border-strong: rgba(244, 244, 245, 0.22);
 }
@@ -54,22 +58,23 @@ h1, h2, h3, h4 {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.18;
   margin: 0;
 }
 
 code, pre, .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--signal);
   outline-offset: 2px;
 }
 
 .container-shell {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
@@ -91,10 +96,9 @@ code, pre, .font-mono {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
